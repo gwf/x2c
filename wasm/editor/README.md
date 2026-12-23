@@ -16,13 +16,11 @@ output changes from `together: 0; split: 2` to `together: 0; split: 5`.
 Run these commands from the root of a Git checkout. The build uses
 `git ls-files`. Install Python 3, Emscripten with `emcc` and `emar`, npm
 and tar. Use a browser with Memory64, modern Wasm exceptions, module
-workers and gzip decompression. For the site editor, also install
-[site dependencies](../../site/README.md) with Node and npm.
+workers and gzip decompression.
 
 For a standalone playground with user-defined meta functions, follow
 [the project helper instructions](meta.md) after preparing stage zero.
-For the [site editor](#build-the-site-editor), prepare stage zero and
-skip the standalone playground.
+For another project's page, build the [browser SDK](../README.md).
 
 ```sh
 mkdir -p debug
@@ -47,7 +45,7 @@ loads its source and waits for your next action.
 - **Run** or Command/Ctrl+Enter executes the current module in a fresh
   instance. It builds any missing stages first.
 - **Run All** always translates, compiles, links and runs from scratch.
-  In the [meta playground](meta.md) and site editor this also forces a
+  In the [meta playground](meta.md) this also forces a
   [new build of the project helper](meta.md) when one is needed.
 - **Stop** terminates the workers. **Reset** restores the selected
   example. Edits survive switching examples until the page reloads.
@@ -66,56 +64,15 @@ To build the smaller translator without npm, omit
 python3 -B wasm/compiler/build.py "$d/translator.html"
 ```
 
-## Build the site editor
+## Check SDK packaging
 
-Use [the prerequisites above](#build-and-run) and a fresh stage zero.
-Build in a separate checkout to leave existing package builds untouched.
-The editor lists console examples from the gallery manifest, so require
-precompilation before building the site. Keep preview assets in a new
-temporary directory. Set `npm_config_offline=true` to use cached npm
-archives only.
+The IDE at [x2c.build](https://x2c.build/) uses the same workers. The site
+no longer serves the original editor. To check SDK packaging with an empty
+Emscripten cache, prepare stage zero and run
+`python3 -B wasm/compiler/check-cold-site.py`.
 
-```sh
-npm ci --prefix site
-make -C packages/autodiff build
-d=$(mktemp -d /tmp/x2c-preview.XXXXXXXX)
-python3 -B wasm/compiler/build.py --site "$d/assets"
-make wasm-runtime
-(cd site && PLAYGROUND_REQUIRED=1 node scripts/playground-programs.mjs compile) &&
-(cd site && X2C_TRY_DIR="$d/assets" node_modules/.bin/astro build --outDir "$d/preview")
-python3 -B -m http.server 0 --bind 127.0.0.1 --directory "$d/preview"
-```
-
-For the graphical examples, use the [UI build](../ui/README.md#build-the-ui-editor).
-Without `X2C_TRY_DIR`, the site build omits the editor.
-
-Open `/try/` on the printed server for the [x2cui IDE](../../examples/ide/README.md).
-Open `/try/classic/` for the original editor. Change `gusts` to `wind` and click
-**Run All**. The output changes because the meta function reads the struct
-fields during translation. Opening an example loads only its source.
-
-To check the editable examples in headless Chromium, run
-`node site/tests/try-browser.mjs http://127.0.0.1:PORT/` with the printed
-port. To check SDK packaging with an empty Emscripten cache, run
-`python3 -B wasm/compiler/check-cold-site.py` after preparing stage zero.
-
-## Keep a program running
-
-Open `/try/?example=lisp` and press **Run All**. Evaluate each line in
-the same session.
-
-```lisp
-(defun square (x) (* x x))
-(square 7)
-(missing 1)
-(square 8)
-(print "hello")
-```
-
-The results include 49, an unbound-name error, 64 and a printed line.
-Use up and down arrows to recall recent expressions. **Restart** creates
-a fresh instance from the cached module. **Stop** terminates the worker.
-Editing or switching source clears the executable and ends the session.
+The [execution worker](execute.mjs) can also keep a Lisp program running
+between expressions. No current page offers that session.
 
 ## What runs where
 

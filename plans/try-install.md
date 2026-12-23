@@ -6,6 +6,9 @@
 > Decision: support offline development and an online first launch for each
 > new Home Screen app. Use source links for small apps. Keep file transfer
 > internal and the Safari experiment staging-only.
+> The IDE left this repository for the separate x2c.build project on
+> 2026-12-22. See [x2c-build.md](x2c-build.md). Its paths and `/try/` below are
+> historical, and links to its files name the last commit that held them.
 
 ## Current iPhone flow
 

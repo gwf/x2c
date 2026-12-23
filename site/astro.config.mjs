@@ -1,8 +1,5 @@
 import { defineConfig } from "astro/config";
 import { satteri } from "@astrojs/markdown-satteri";
-import { join } from "node:path";
-import { gzipSync } from "node:zlib";
-import { cpSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
@@ -51,50 +48,11 @@ const translateExamples = () => {
   execFileSync(process.execPath, [script], { stdio: "inherit" });
 };
 
-// The local preview and the website-only staging build opt in to the
-// experimental toolchain.
-const tryDir = process.env.X2C_TRY_DIR;
 export default defineConfig({
   integrations: [{
     name: "x2c-generated-examples",
     hooks: { "astro:build:start": translateExamples, "astro:server:setup": translateExamples },
-  }, tryDir && {
-    name: "x2c-try",
-    hooks: {
-      "astro:config:setup"({ injectRoute }) {
-        injectRoute({
-          pattern: "/try",
-          entrypoint: fileURLToPath(new URL("./src/components/Ide.astro", import.meta.url))
-        });
-        injectRoute({
-          pattern: "/try/classic",
-          entrypoint: fileURLToPath(new URL("./src/components/Try.astro", import.meta.url))
-        });
-      },
-      "astro:build:done"({ dir }) {
-        const target = new URL("try/", dir);
-        const core = join(tryDir, "clang/llvm.core.wasm");
-        cpSync(tryDir, target, { recursive: true, filter: path => path !== core });
-
-        execFileSync("make", ["-C", "packages/x2cui", "-f", "Makefile",
-          "-f", "../../examples/ide/build.mk", "ide", "PUBLIC=" + fileURLToPath(dir)],
-          { cwd: new URL("../", import.meta.url), stdio: "inherit" });
-
-        execFileSync(process.execPath, ["site/scripts/ide-apps.mjs", fileURLToPath(target)],
-          { cwd: new URL("../", import.meta.url), stdio: "inherit" });
-
-        // Keep the LLVM module below the staging Git blob upload limit.
-        const bundle = new URL("clang/bundle.js", target);
-        const loader = readFileSync(bundle, "utf8");
-        const request = 'fetch3(new URL("./llvm.core.wasm", import.meta.url))';
-        if (!loader.includes(request)) throw new Error("Unexpected YoWASP LLVM loader");
-        writeFileSync(new URL("clang/llvm.core.wasm.gz", target), gzipSync(readFileSync(core)));
-        writeFileSync(bundle, loader.replace(request,
-          'fetch3(new URL("./llvm.core.wasm.gz", import.meta.url)).then(r => new Response(' +
-          'r.body.pipeThrough(new DecompressionStream("gzip")), {headers: {"Content-Type": "application/wasm"}}))'));
-      }
-    }
-  }].filter(Boolean),
+  }],
   site: siteUrl,
   base: siteBase,
   output: "static",

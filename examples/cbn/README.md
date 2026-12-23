@@ -1,8 +1,8 @@
 # The Computational Beauty of Nature
 
-Open the CBN group in the [playground](../ide/README.md) at
-`/try/`. Select a file and press **Run**. Change an equation and run
-it again, or use the controls to explore the current build.
+Open the CBN group at [x2c.build](https://x2c.build/). Select a file and
+press **Run**. Change an equation and run it again, or use the controls to
+explore the current build.
 
 - **Parameters** opens the model or view settings. Drag a numeric field
   sideways. With the focus ring visible, use the arrow keys to adjust

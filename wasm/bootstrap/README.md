@@ -2,12 +2,14 @@
 
 ## Rebuild in a browser
 
-Follow the [site editor build](../editor/README.md#build-the-site-editor).
-After Astro finishes, run this command in the same shell before starting
-the preview server.
+Prepare stage zero, then build the [browser SDK](../README.md) and the
+rebuild page into one directory and serve it.
 
 ```sh
-python3 -B wasm/bootstrap/package.py "$d/preview/bootstrap"
+d=$(mktemp -d /tmp/x2c-rebuild.XXXXXXXX)
+make browser-sdk SDK="$d/sdk"
+python3 -B wasm/bootstrap/package.py "$d/bootstrap"
+python3 -m http.server 0 --bind 127.0.0.1 --directory "$d"
 ```
 
 Open `/bootstrap/` and click **Start rebuild**. The browser uses a separate
@@ -19,7 +21,7 @@ and gzip decompression.
 C and headers into a seed and reusable JavaScript bindings. It supplies
 the source tree, include links, system libraries, file lists, reference
 outputs and the files Make normally stages. The page also loads the
-preview's YoWASP distribution and system headers.
+SDK's YoWASP distribution and system headers.
 
 After that preparation, [the worker](cycle.mjs) runs two generations.
 The server only serves static files.

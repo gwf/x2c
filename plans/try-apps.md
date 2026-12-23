@@ -12,6 +12,9 @@
 > Scope: 39 Beauty of Nature programs and four Graphics examples at
 > 7432b4b44. Companion to plans/try-ide.md. Decisions below apply before
 > the affected work.
+> The IDE left this repository for the separate x2c.build project on
+> 2026-12-22. See [x2c-build.md](x2c-build.md). Its paths and `/try/` below are
+> historical, and links to its files name the last commit that held them.
 
 ## Outcome and ownership
 
