@@ -116,6 +116,10 @@ static List _with_assignment(List assignment, List body) {
       "with requires 'destination = expression' entries",
       "parenthesize a comma expression inside an entry");
   Type type = ((Code) place).type();
+  if (type ~= %(* (bitfield *) *))
+    x2c_diagnostic_fail(
+      "with cannot assign a bit-field",
+      "save the field in a local and restore it with defer");
   return $!{ {
     $type *address = &$place;
     $type previous = *address;
