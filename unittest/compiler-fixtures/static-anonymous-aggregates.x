@@ -20,14 +20,15 @@ static struct {
 
 int main(void) {
   static struct { String name; int size; } local[] = {{"k", 7}, {"l", 8}};
-  printf("%s %d %s %d %s %d\n", one.name, one.size, unsized[1].name,
+  printf(
+    "%s %d %s %d %s %d\n", one.name, one.size, unsized[1].name,
     unsized[0].size, bound[1].name, bound[0].size);
-  printf("%s %d %s %s\n", pair[0].name, pair[1].size, either.name,
-    fixed[1].name);
+  printf(
+    "%s %d %s %s\n", pair[0].name, pair[1].size, either.name, fixed[1].name);
   printf("%s %s %s\n", inner.value.repr(), inner.tail, shared.items.repr());
-  printf("%s %s %s %s %s\n", deep[0].name, deep[0].rows[0].value.repr(),
-    deep[0].rows[0].text, deep[1].rows[1].value.repr(),
-    deep[1].rows[1].text);
+  printf(
+    "%s %s %s %s %s\n", deep[0].name, deep[0].rows[0].value.repr(),
+    deep[0].rows[0].text, deep[1].rows[1].value.repr(), deep[1].rows[1].text);
   printf("%s %d\n", local[1].name, local[0].size);
   return 0;
 }
