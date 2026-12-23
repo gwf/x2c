@@ -512,6 +512,10 @@ Two more warnings come from the same check.
 `Scope` allocator returned. Findings are errors in a `meta` function or
 under `--strict-regions`. See [The Region Model](regions.md).
 
+The check can also warn about correct code that stores one `auto` local in
+another. See [Warnings about correct
+code](regions.md#warnings-about-correct-code).
+
 Code that follows the patterns in this chapter compiles without warnings:
 
 <div class="reading-wide">

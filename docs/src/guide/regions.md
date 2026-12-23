@@ -126,6 +126,42 @@ pointer cast back from that number is not followed. The exception is a
 `long double`. The `Var` boxes the number, and the pass tracks the box as
 fresh storage of the active region.
 
+## Warnings about correct code
+
+Each initializer `auto` local forms its own region. The checker does not
+compare the order in which those regions end. It therefore warns when you
+store one `auto` local in another object, even if that object is released
+first:
+
+```x2c
+Array inner = auto [];
+Array outer = auto [];
+outer.push(inner);
+```
+
+Cleanup runs in reverse order, so `outer` is released before `inner` and the
+program is correct. The checker still reports that `inner` can outlive its
+region. The same warning appears when `outer` is declared in a nested block,
+when you free `outer` yourself, and when a handle with a `$region.effect`
+contract keeps another `auto` handle.
+
+If you declare `outer` first, the warning is accurate: `outer` still holds
+`inner` after `inner` is released.
+
+When both objects can share a lifetime, allocate them in one region:
+
+```x2c
+auto {
+  Array inner = [];
+  Array outer = [];
+  outer.push(inner);
+}
+```
+
+Otherwise, check that the object that keeps the handle is released first.
+Ordinary translation continues after the warning. `--strict-regions` and
+`meta` functions reject the store, so there you must use one region.
+
 ## What the warnings do not cover
 
 Suppose you store an address from the current function's frame through a raw
