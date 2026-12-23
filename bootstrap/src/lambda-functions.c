@@ -17,6 +17,8 @@ static int __28 = 0;
 
 __attribute__((constructor, noinline, cold)) static void __29(void);
 
+static Type _lambda_bounds(Type type, List modifiers);
+
 static List _lambda_targets(List node);
 
 static int _lambda_mentions(Var item, Map cells);
@@ -30,18 +32,18 @@ static List _lambda_designated(Var value);
 static Map _lambda_shared(List params, List items);
 
 typedef struct __0{
-  const void * _165;
+  const void * _193;
 }
 __0;
 
-static void __1(void * _167);
+static void __1(void * _195);
 
 typedef struct __2{
-  const void * _188;
+  const void * _217;
 }
 __2;
 
-static void __3(void * _190);
+static void __3(void * _219);
 
 #include "exception.h"
 
@@ -78,26 +80,104 @@ __attribute__((constructor, noinline, cold)) static void __29(void){
   __27 = cons(__13, __26);
 }
 
+static Type _lambda_bounds(Type type, List modifiers){
+  Array parts = Array_new(), bounds = Array_new();
+  {
+    Var modifier;
+    List _4 = modifiers;
+    List _5 = _4;
+    Var _6;
+    while(List_try_next(_4, &(_5), &(_6))){
+      modifier = _6;
+      {
+        Var _162 = modifier;
+        int _161 = ! Var_is(_162, 806120);
+        List _160 = Var_list_payload(_162);
+        if(! _161){if(_160 && _160 ->car.u64 == 9224497936761627226ULL){
+          Array_push(bounds, modifier);
+        }
+
+      }
+
+    }
+
+  }
+
+}
+int index = 0;
+{
+  Var part;
+  Iter _7 = List_iter(type, &(struct Iter){
+    int_var(0)
+  }
+  );
+  Var _8;
+  while(Iter_try_next(_7, &(_8))){
+    part = _8;
+    {
+      {
+        Var _165 = part;
+        int _164 = ! Var_is(_165, 806120);
+        List _163 = Var_list_payload(_165);
+        if(! _164){if(_163 && _163 ->car.u64 == 9224497936761627226ULL){
+          {
+            {
+              Var _171 = part;
+              int _167 = ! Var_is(_171, 806120);
+              List _166 = Var_list_payload(_171);
+              if(! _167){List _168, _169, _170; if(_166 && _166 ->car.u64 == 9224497936761627226ULL &&(_168 = _166 ->cdr) &&(Var_is(_168 -> car, 806120) &&(_169 = Var_list_payload(_168 -> car), 1)) && _169 && _169 ->car.u64 == 9224497936761996324ULL && !(_170 = _168 ->cdr)){
+                if(index < Array_len(bounds)){
+                  Var _176 = Array_getindex(bounds, index);
+                  int _173 = ! Var_is(_176, 806120);
+                  List _172 = Var_list_payload(_176);
+                  if(! _173){List _174, _175; if(_172 && _172 ->car.u64 == 9224497936761627226ULL &&(_174 = _172 ->cdr) && !(_175 = _174 ->cdr)){
+                    part = Array_getindex(bounds, index);
+                  }
+
+                }
+
+              }
+
+            }
+
+          }
+
+        }
+        index ++;
+      }
+
+    }
+
+  }
+
+}
+Array_push(parts, part);
+}
+}
+}
+return Array_list_free(parts);
+}
+
 static List _lambda_targets(List node){
   Array targets = Array_new();
   {
-    List _149 = node;
-    switch(_149 ? _149 -> car.u64 : 0){
-      case 9224498253821913304ULL :{List _150, _151, _152, _153, _154; List _155; if(_149 && _149 ->car.u64 == 9224498253821913304ULL &&(_150 = _149 ->cdr) &&(Var_is(_150 -> car, 806120) &&(_151 = Var_list_payload(_150 -> car), 1)) && _151 && _151 ->car.u64 == 9224497937838639974ULL &&(_152 = _151 ->cdr, 1) &&(_155 = _152, 1) &&(_153 = _150 ->cdr) && !(_154 = _153 ->cdr)){{
+    List _177 = node;
+    switch(_177 ? _177 -> car.u64 : 0){
+      case 9224498253821913304ULL :{List _178, _179, _180, _181, _182; List _183; if(_177 && _177 ->car.u64 == 9224498253821913304ULL &&(_178 = _177 ->cdr) &&(Var_is(_178 -> car, 806120) &&(_179 = Var_list_payload(_178 -> car), 1)) && _179 && _179 ->car.u64 == 9224497937838639974ULL &&(_180 = _179 ->cdr, 1) &&(_183 = _180, 1) &&(_181 = _178 ->cdr) && !(_182 = _181 ->cdr)){{
         List params;
-        params = _155;
+        params = _183;
         {
           List param;
-          List _4 = params;
-          List _5 = _4;
-          Var _6;
-          while(List_try_next(_4, &(_5), &(_6))){
-            param = Var_list_payload(_6);
+          List _15 = params;
+          List _16 = _15;
+          Var _17;
+          while(List_try_next(_15, &(_16), &(_17))){
+            param = Var_list_payload(_17);
             {
-              List _157 = param;
-              {List _158, _159, _160, _161, _162, _163, _164; Var _155; if(_157 && _157 ->car.u64 == 9224497936795275354ULL &&(_158 = _157 ->cdr) &&(_159 = _158 ->cdr) &&(Var_is(_159 -> car, 806120) &&(_160 = Var_list_payload(_159 -> car), 1)) && _160 && _160 ->car.u64 == 9224497936761768840ULL &&(_161 = _160 ->cdr) &&(_155 = _161 ->car, 1) &&(_162 = _161 ->cdr) && !(_163 = _162 ->cdr) && !(_164 = _159 ->cdr)){
+              List _185 = param;
+              {List _186, _187, _188, _189, _190, _191, _192; Var _183; if(_185 && _185 ->car.u64 == 9224497936795275354ULL &&(_186 = _185 ->cdr) &&(_187 = _186 ->cdr) &&(Var_is(_187 -> car, 806120) &&(_188 = Var_list_payload(_187 -> car), 1)) && _188 && _188 ->car.u64 == 9224497936761768840ULL &&(_189 = _188 ->cdr) &&(_183 = _189 ->car, 1) &&(_190 = _189 ->cdr) && !(_191 = _190 ->cdr) && !(_192 = _187 ->cdr)){
                 Var binding;
-                binding = _155;
+                binding = _183;
                 Array_push(targets, binding);
               }
 
@@ -110,9 +190,9 @@ static List _lambda_targets(List node){
       }
 
     }
-    break;}}{List _150, _151, _152, _153, _154, _156; List _155; if(_149 && _149 ->car.u64 == 9224498253821913304ULL &&(_150 = _149 ->cdr) &&(_151 = _150 ->cdr) &&(Var_is(_151 -> car, 806120) &&(_152 = Var_list_payload(_151 -> car), 1)) && _152 && _152 ->car.u64 == 9224497979816619302ULL &&(_153 = _152 ->cdr, 1) &&(_155 = _153, 1) &&(_154 = _151 ->cdr) && !(_156 = _154 ->cdr)){{
+    break;}}{List _178, _179, _180, _181, _182, _184; List _183; if(_177 && _177 ->car.u64 == 9224498253821913304ULL &&(_178 = _177 ->cdr) &&(_179 = _178 ->cdr) &&(Var_is(_179 -> car, 806120) &&(_180 = Var_list_payload(_179 -> car), 1)) && _180 && _180 ->car.u64 == 9224497979816619302ULL &&(_181 = _180 ->cdr, 1) &&(_183 = _181, 1) &&(_182 = _179 ->cdr) && !(_184 = _182 ->cdr)){{
       List names;
-      names = _155;
+      names = _183;
       return names;
     }
     break;}} default: break;
@@ -124,45 +204,45 @@ return Array_list_free(targets);
 
 static int _lambda_mentions(Var item, Map cells){
   List node;
-  Array _13 = Array_update_n(Array_new(), 1, item);
-  const Array _16 = _13;
+  Array _24 = Array_update_n(Array_new(), 1, item);
+  const Array _27 = _24;
   {
-    __0 _171 ={
+    __0 _199 ={
       0
     }
     ;
-    _171._165 =(const void *) & _16;
-    X2CCleanup _168 ={
-      .fn = __1, .env = & _171
+    _199._193 =(const void *) & _27;
+    X2CCleanup _196 ={
+      .fn = __1, .env = & _199
     }
     ;
-    x2c_cleanup_push(& _168);
+    x2c_cleanup_push(& _196);
     {
-      while(Array_len(_13)){
-        Var _14 = Array_take_last(_13);
-        if(! Var_is_row(_14, 9, 7, 4) || Var_is_nil(_14)) continue;
-        node = Var_list_payload(_14);
+      while(Array_len(_24)){
+        Var _25 = Array_take_last(_24);
+        if(! Var_is_row(_25, 9, 7, 4) || Var_is_nil(_25)) continue;
+        node = Var_list_payload(_25);
         if(x2c_var_identical(List_car(node), Symbol_var(4928588686)) && Map_contains(cells, List_var(node))){
-          int _169 = 1;
+          int _197 = 1;
           {
-            x2c_cleanup_leave(& _168);
-            return _169;
+            x2c_cleanup_leave(& _196);
+            return _197;
           }
 
         }
-        for(List _15 = node;  List_truth(_15);  _15 = List_cdr(_15)) if(Var_is_row(List_car(_15), 9, 7, 4)) Array_push(_13, List_car(_15));
+        for(List _26 = node;  List_truth(_26);  _26 = List_cdr(_26)) if(Var_is_row(List_car(_26), 9, 7, 4)) Array_push(_24, List_car(_26));
       }
       {
-        int _170 = 0;
+        int _198 = 0;
         {
-          x2c_cleanup_leave(& _168);
-          return _170;
+          x2c_cleanup_leave(& _196);
+          return _198;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _168);
+    x2c_cleanup_leave(& _196);
   }
 
 }
@@ -171,15 +251,15 @@ static List _lambda_params(List params){
   Array out = Array_new();
   {
     List param;
-    List _48 = params;
-    List _49 = _48;
-    Var _50;
-    while(List_try_next(_48, &(_49), &(_50))){
-      param = Var_list_payload(_50);
+    List _59 = params;
+    List _60 = _59;
+    Var _61;
+    while(List_try_next(_59, &(_60), &(_61))){
+      param = Var_list_payload(_61);
       {
-        List _172 = param;
-        switch(_172 ? _172 -> car.u64 : 0){
-          case 9224497941690207118ULL :{List _173, _174, _175; if(_172 && _172 ->car.u64 == 9224497941690207118ULL &&(_173 = _172 ->cdr) &&(_174 = _173 ->cdr) && !(_175 = _174 ->cdr)){Array_push(out, List_var(cons(__4, cons(__8, cons(List_var(cons(__9, cons(List_var(param), __11))), NULL)))));
+        List _200 = param;
+        switch(_200 ? _200 -> car.u64 : 0){
+          case 9224497941690207118ULL :{List _201, _202, _203; if(_200 && _200 ->car.u64 == 9224497941690207118ULL &&(_201 = _200 ->cdr) &&(_202 = _201 ->cdr) && !(_203 = _202 ->cdr)){Array_push(out, List_var(cons(__4, cons(__8, cons(List_var(cons(__9, cons(List_var(param), __11))), NULL)))));
           break;}} default:{Array_push(out, List_var(param));
           break;}
         }
@@ -199,34 +279,30 @@ static List _lambda_member(int index){
 static List _lambda_designated(Var value){
   for(; ; ){
     {
-      Var _187 = value;
-      int _177 = ! Var_is(_187, 806120);
-      List _176 = Var_list_payload(_187);
-      switch(_176 ? _176 -> car.u64 : 0){
-        case 9224497936761996324ULL : if(! _177){List _178, _179, _180; Var _155; if(_176 && _176 ->car.u64 == 9224497936761996324ULL &&(_178 = _176 ->cdr) &&(_179 = _178 ->cdr) &&(_155 = _179 ->car, 1) && !(_180 = _179 ->cdr)){{
+      Var _216 = value;
+      int _205 = ! Var_is(_216, 806120);
+      List _204 = Var_list_payload(_216);
+      switch(_204 ? _204 -> car.u64 : 0){
+        case 9224497936761996324ULL : if(! _205){List _206, _207, _208, _209, _210, _211, _212, _213, _214, _215; if(_204 && _204 ->car.u64 == 9224497936761996324ULL &&(_206 = _204 ->cdr) &&(_207 = _206 ->cdr) &&(Var_is(_207 -> car, 806120) &&(_208 = Var_list_payload(_207 -> car), 1)) && _208 && _208 ->car.u64 == 9224497936780766120ULL &&(_209 = _208 ->cdr) &&(Var_is(_209 -> car, 806120) &&(_210 = Var_list_payload(_209 -> car), 1)) && _210 && _210 ->car.u64 == 9224497941690207118ULL &&(_211 = _210 ->cdr) &&(_212 = _211 ->cdr) && !(_213 = _212 ->cdr) && !(_214 = _209 ->cdr) && !(_215 = _207 ->cdr)){return Var_list_payload(value);
+        break;}} if(! _205){List _206, _207, _208; Var _183; if(_204 && _204 ->car.u64 == 9224497936761996324ULL &&(_206 = _204 ->cdr) &&(_207 = _206 ->cdr) &&(_183 = _207 ->car, 1) && !(_208 = _207 ->cdr)){{
           Var inner;
-          inner = _155;
+          inner = _183;
           value = inner;
         }
-        break;}} case 9224497937838648230ULL : if(! _177){List _178, _179; Var _155; if(_176 && _176 ->car.u64 == 9224497937838648230ULL &&(_178 = _176 ->cdr) &&(_155 = _178 ->car, 1) && !(_179 = _178 ->cdr)){{
+        break;}} case 9224497937838648230ULL : if(! _205){List _206, _207; Var _183; if(_204 && _204 ->car.u64 == 9224497937838648230ULL &&(_206 = _204 ->cdr) &&(_183 = _206 ->car, 1) && !(_207 = _206 ->cdr)){{
           Var inner;
-          inner = _155;
+          inner = _183;
           value = inner;
         }
-        break;}} case 9224497936781418864ULL : if(! _177){List _178, _179, _180, _181, _182, _183, _184, _185, _186; Var _155; if(_176 && _176 ->car.u64 == 9224497936781418864ULL &&(_178 = _176 ->cdr) &&(_155 = _178 ->car, 1) &&((Var_is(_178 -> car, 806120) &&(_179 = Var_list_payload(_178 -> car), 1)) && _179 && _179 ->car.u64 == 9224497936761996324ULL &&(_180 = _179 ->cdr) &&(Var_is(_180 -> car, 806120) &&(_181 = Var_list_payload(_180 -> car), 1)) && _181 &&(Var_is(_181 -> car, 806120) &&(_182 = Var_list_payload(_181 -> car), 1)) && _182 && _182 ->car.u64 == 9224497936761627226ULL &&(_183 = _180 ->cdr) && !(_184 = _183 ->cdr)) &&(_185 = _178 ->cdr) && !(_186 = _185 ->cdr)){{
+        break;}} case 9224497936781418864ULL : if(! _205){List _206, _207, _208, _209, _210, _211, _212, _213, _214; Var _183; if(_204 && _204 ->car.u64 == 9224497936781418864ULL &&(_206 = _204 ->cdr) &&(_183 = _206 ->car, 1) &&((Var_is(_206 -> car, 806120) &&(_207 = Var_list_payload(_206 -> car), 1)) && _207 && _207 ->car.u64 == 9224497936761996324ULL &&(_208 = _207 ->cdr) &&(Var_is(_208 -> car, 806120) &&(_209 = Var_list_payload(_208 -> car), 1)) && _209 &&(Var_is(_209 -> car, 806120) &&(_210 = Var_list_payload(_209 -> car), 1)) && _210 && _210 ->car.u64 == 9224497936761627226ULL &&(_211 = _208 ->cdr) && !(_212 = _211 ->cdr)) &&(_213 = _206 ->cdr) && !(_214 = _213 ->cdr)){{
           Var base;
-          base = _155;
+          base = _183;
           value = base;
         }
-        break;}} case 9224497936761619424ULL : if(! _177){List _178, _179; Var _155; if(_176 && _176 ->car.u64 == 9224497936761619424ULL &&(_178 = _176 ->cdr) && _178 ->car.u64 == 9224497936761618525ULL &&(_179 = _178 ->cdr) &&(_155 = _179 ->car, 1)){{
+        break;}} case 9224497936761619424ULL : if(! _205){List _206, _207; Var _183; if(_204 && _204 ->car.u64 == 9224497936761619424ULL &&(_206 = _204 ->cdr) && _206 ->car.u64 == 9224497936761618525ULL &&(_207 = _206 ->cdr) &&(_183 = _207 ->car, 1)){{
           Var base;
-          base = _155;
+          base = _183;
           value = base;
-        }
-        break;}} case 9224497936780766120ULL : if(! _177){List _178, _179, _180, _181, _182, _183; Var _155; if(_176 && _176 ->car.u64 == 9224497936780766120ULL &&(_178 = _176 ->cdr) &&(_155 = _178 ->car, 1) &&((Var_is(_178 -> car, 806120) &&(_179 = Var_list_payload(_178 -> car), 1)) && _179 && _179 ->car.u64 == 9224497941690207118ULL &&(_180 = _179 ->cdr) &&(_181 = _180 ->cdr) && !(_182 = _181 ->cdr)) && !(_183 = _178 ->cdr)){{
-          Var binding;
-          binding = _155;
-          return Var_list_payload(binding);
         }
         break;}} default:{return NULL;
         break;}
@@ -242,16 +318,16 @@ static Map _lambda_shared(List params, List items){
   Map declared = Map_new(), shared = Map_new(), cells = Map_new();
   {
     List param;
-    List _105 = params;
-    List _106 = _105;
-    Var _107;
-    while(List_try_next(_105, &(_106), &(_107))){
-      param = Var_list_payload(_107);
+    List _116 = params;
+    List _117 = _116;
+    Var _118;
+    while(List_try_next(_116, &(_117), &(_118))){
+      param = Var_list_payload(_118);
       {
-        List _191 = param;
-        {List _192, _193, _194, _195, _196; Var _155; if(_191 && _191 ->car.u64 == 9224497936795275354ULL &&(_192 = _191 ->cdr) &&(_193 = _192 ->cdr) &&(Var_is(_193 -> car, 806120) &&(_194 = Var_list_payload(_193 -> car), 1)) && _194 && _194 ->car.u64 == 9224497936761768840ULL &&(_195 = _194 ->cdr) &&(_155 = _195 ->car, 1) && !(_196 = _193 ->cdr)){
+        List _220 = param;
+        {List _221, _222, _223, _224, _225; Var _183; if(_220 && _220 ->car.u64 == 9224497936795275354ULL &&(_221 = _220 ->cdr) &&(_222 = _221 ->cdr) &&(Var_is(_222 -> car, 806120) &&(_223 = Var_list_payload(_222 -> car), 1)) && _223 && _223 ->car.u64 == 9224497936761768840ULL &&(_224 = _223 ->cdr) &&(_183 = _224 ->car, 1) && !(_225 = _222 ->cdr)){
           Var binding;
-          binding = _155;
+          binding = _183;
           Map_setindex(declared, binding, int_var(1));
         }
 
@@ -263,69 +339,74 @@ static Map _lambda_shared(List params, List items){
 
 }
 List node;
-Array _126 = Array_update_n(Array_new(), 1, List_var(items));
-const Array _129 = _126;
+Array _137 = Array_update_n(Array_new(), 1, List_var(items));
+const Array _140 = _137;
 {
-  __2 _223 ={
+  __2 _258 ={
     0
   }
   ;
-  _223._188 =(const void *) & _129;
-  X2CCleanup _221 ={
-    .fn = __3, .env = & _223
+  _258._217 =(const void *) & _140;
+  X2CCleanup _256 ={
+    .fn = __3, .env = & _258
   }
   ;
-  x2c_cleanup_push(& _221);
+  x2c_cleanup_push(& _256);
   {
-    while(Array_len(_126)){
-      Var _127 = Array_take_last(_126);
-      if(! Var_is_row(_127, 9, 7, 4) || Var_is_nil(_127)) continue;
-      node = Var_list_payload(_127);
+    while(Array_len(_137)){
+      Var _138 = Array_take_last(_137);
+      if(! Var_is_row(_138, 9, 7, 4) || Var_is_nil(_138)) continue;
+      node = Var_list_payload(_138);
       {
-        List _197 = node;
-        Var _200[1];
-        MatchCaptureBuffer _199 ={
-          .values = _200, .capacity = 1
+        List _226 = node;
+        Var _229[1];
+        MatchCaptureBuffer _228 ={
+          .values = _229, .capacity = 1
         }
         ;
-        switch(_197 ? _197 -> car.u64 : 0){
-          case 9224497945694178442ULL :{static MatchCaptureSite _201; if(x2c_match_site_try_capture(& _201, _197, List_var(__27), & _199)){Var _155 =(_200[0]);{{
-            Var base;  base = _155;  continue;
+        switch(_226 ? _226 -> car.u64 : 0){
+          case 9224497945694178442ULL :{static MatchCaptureSite _230; if(x2c_match_site_try_capture(& _230, _226, List_var(__27), & _228)){Var _183 =(_229[0]);{{
+            Var base;  base = _183;  continue;
           }
-          break;}}} case 9224497936761768840ULL :{List _202; Var _155; if(_197 && _197 ->car.u64 == 9224497936761768840ULL &&(_202 = _197 ->cdr) &&(_155 = _202 ->car, 1)){{
-            Var binding;  binding = _155;  Map_setindex(declared, binding, int_var(1));
+          break;}}} case 9224497936761768840ULL :{List _231; Var _183; if(_226 && _226 ->car.u64 == 9224497936761768840ULL &&(_231 = _226 ->cdr) &&(_183 = _231 ->car, 1)){{
+            Var binding;  binding = _183;  Map_setindex(declared, binding, int_var(1));
           }
-          break;}} case 9224498253821913304ULL :{if(_197 && _197 ->car.u64 == 9224498253821913304ULL){{
-            List binding;  List _111 = _lambda_targets(node);  List _112 = _111;  Var _113;  while(List_try_next(_111, &(_112), &(_113))){
-              binding = Var_list_payload(_113);  Map_setindex(declared, List_var(binding), int_var(1));
+          break;}} case 9224498253821913304ULL :{if(_226 && _226 ->car.u64 == 9224498253821913304ULL){{
+            List binding;  List _122 = _lambda_targets(node);  List _123 = _122;  Var _124;  while(List_try_next(_122, &(_123), &(_124))){
+              binding = Var_list_payload(_124);  Map_setindex(declared, List_var(binding), int_var(1));
             }
 
           }
-          break;}} case 9224497937569878274ULL :{List _202; List _155; if(_197 && _197 ->car.u64 == 9224497937569878274ULL &&(_202 = _197 ->cdr, 1) &&(_155 = _202, 1)){{
-            List parts;  parts = _155; {
+          break;}} case 9224497937569878274ULL :{List _231; List _183; if(_226 && _226 ->car.u64 == 9224497937569878274ULL &&(_231 = _226 ->cdr, 1) &&(_183 = _231, 1)){{
+            List parts;  parts = _183; {
               {
-                List part;  List _123 = parts;  List _124 = _123;  Var _125;  while(List_try_next(_123, &(_124), &(_125))){
-                  part = Var_list_payload(_125); {
-                    List _203 = part; {List _204; List _155; if(_203 && _203 ->car.u64 == 9224498146184630630ULL &&(_204 = _203 ->cdr, 1) &&(_155 = _204, 1)){
+                List part;  List _134 = parts;  List _135 = _134;  Var _136;  while(List_try_next(_134, &(_135), &(_136))){
+                  part = Var_list_payload(_136); {
+                    List _232 = part; {List _233; List _183; if(_232 && _232 ->car.u64 == 9224498146184630630ULL &&(_233 = _232 ->cdr, 1) &&(_183 = _233, 1)){
                       List rows;
-                      rows = _155;
+                      rows = _183;
                       {
                         List row;
-                        List _117 = rows;
-                        List _118 = _117;
-                        Var _119;
-                        while(List_try_next(_117, &(_118), &(_119))){
-                          row = Var_list_payload(_119);
+                        List _128 = rows;
+                        List _129 = _128;
+                        Var _130;
+                        while(List_try_next(_128, &(_129), &(_130))){
+                          row = Var_list_payload(_130);
                           {
-                            List _205 = row;
-                            {List _206, _207, _208, _209, _210, _211, _212, _213, _214, _215, _216, _217, _218, _219; Var _220; List _155; if(_205 && _205 ->car.u64 == 9224497943306087562ULL &&(_206 = _205 ->cdr) &&(_207 = _206 ->cdr) &&(Var_is(_207 -> car, 806120) &&(_208 = Var_list_payload(_207 -> car), 1)) && _208 && _208 ->car.u64 == 9224497936761618509ULL &&(_209 = _208 ->cdr, 1) &&(_155 = _209, 1) &&(_210 = _207 ->cdr) &&(Var_is(_210 -> car, 806120) &&(_211 = Var_list_payload(_210 -> car), 1)) && _211 && _211 ->car.u64 == 9224497936761996324ULL &&(_212 = _211 ->cdr) &&(_213 = _212 ->cdr) &&(Var_is(_213 -> car, 806120) &&(_214 = Var_list_payload(_213 -> car), 1)) && _214 && _214 ->car.u64 == 9224497936761619424ULL &&(_215 = _214 ->cdr) && _215 ->car.u64 == 9224497936761618509ULL &&(_216 = _215 ->cdr) &&(_220 = _216 ->car, 1) && !(_217 = _216 ->cdr) && !(_218 = _213 ->cdr) && !(_219 = _210 ->cdr)){
-                              List type;
-                              type = _155;
+                            List _234 = row;
+                            {List _235, _236, _237, _238, _239, _240, _241, _242, _243, _244, _245, _246, _247; Var _183; if(_234 && _234 ->car.u64 == 9224497943306087562ULL &&(_235 = _234 ->cdr) &&(_236 = _235 ->cdr) &&(Var_is(_236 -> car, 806120) &&(_237 = Var_list_payload(_236 -> car), 1)) && _237 && _237 ->car.u64 == 9224497936761618509ULL &&(_238 = _236 ->cdr) &&(Var_is(_238 -> car, 806120) &&(_239 = Var_list_payload(_238 -> car), 1)) && _239 && _239 ->car.u64 == 9224497936761996324ULL &&(_240 = _239 ->cdr) &&(_241 = _240 ->cdr) &&(Var_is(_241 -> car, 806120) &&(_242 = Var_list_payload(_241 -> car), 1)) && _242 && _242 ->car.u64 == 9224497936761619424ULL &&(_243 = _242 ->cdr) && _243 ->car.u64 == 9224497936761618509ULL &&(_244 = _243 ->cdr) &&(_183 = _244 ->car, 1) && !(_245 = _244 ->cdr) && !(_246 = _241 ->cdr) && !(_247 = _238 ->cdr)){
                               Var target;
-                              target = _220;
+                              target = _183;
                               {
-                                List binding = _lambda_designated(target);
-                                if(List_truth(binding)) Map_setindex(shared, List_var(binding), List_var(type));
+                                List _248 = _lambda_designated(target);
+                                {List _249, _250, _251, _252, _253, _254; Var _183, _255; if(_248 && _248 ->car.u64 == 9224497936761996324ULL &&(_249 = _248 ->cdr) &&(_183 = _249 ->car, 1) &&(_250 = _249 ->cdr) &&(Var_is(_250 -> car, 806120) &&(_251 = Var_list_payload(_250 -> car), 1)) && _251 && _251 ->car.u64 == 9224497936780766120ULL &&(_252 = _251 ->cdr) &&(_255 = _252 ->car, 1) && !(_253 = _252 ->cdr) && !(_254 = _250 ->cdr)){
+                                  Var type;
+                                  type = _183;
+                                  Var binding;
+                                  binding = _255;
+                                  Map_setindex(shared, binding, type);
+                                }
+
                               }
 
                             }
@@ -347,50 +428,52 @@ const Array _129 = _126;
             }
 
           }
-          continue;
+
         }
-
+        continue;
       }
-      break;}} default: break;
-    }
 
+    }
+    break;}} default: break;
   }
-  for(List _128 = node;  List_truth(_128);  _128 = List_cdr(_128)) if(Var_is_row(List_car(_128), 9, 7, 4)) Array_push(_126, List_car(_128));
+
+}
+for(List _139 = node;  List_truth(_139);  _139 = List_cdr(_139)) if(Var_is_row(List_car(_139), 9, 7, 4)) Array_push(_137, List_car(_139));
 }
 {
   List binding;
   Type type;
-  Map _133 = shared;
-  unsigned _134 = 0;
-  Var _135;
-  Var _136;
-  while(Map_try_next(_133, &(_134), &(_135), &(_136))){
-    binding = Var_list_payload(_135);
-    type = Var_list_payload(_136);
+  Map _144 = shared;
+  unsigned _145 = 0;
+  Var _146;
+  Var _147;
+  while(Map_try_next(_144, &(_145), &(_146), &(_147))){
+    binding = Var_list_payload(_146);
+    type = Var_list_payload(_147);
     if(Map_contains(declared, List_var(binding))) Map_setindex(cells, List_var(binding), List_var(cons(int_var(0), cons(List_var(type), NULL))));
   }
 
 }
 {
-  Map _222 = cells;
+  Map _257 = cells;
   {
-    x2c_cleanup_leave(& _221);
-    return _222;
+    x2c_cleanup_leave(& _256);
+    return _257;
   }
 
 }
 }
-x2c_cleanup_leave(& _221);
+x2c_cleanup_leave(& _256);
 }
 }
 
-static void __1(void * _167){
-  __0 * _166 =(__0 *) _167;
-  Array_cleanup((*(const Array *) _166->_165));
+static void __1(void * _195){
+  __0 * _194 =(__0 *) _195;
+  Array_cleanup((*(const Array *) _194->_193));
 }
 
-static void __3(void * _190){
-  __2 * _189 =(__2 *) _190;
-  Array_cleanup((*(const Array *) _189->_188));
+static void __3(void * _219){
+  __2 * _218 =(__2 *) _219;
+  Array_cleanup((*(const Array *) _218->_217));
 }
 

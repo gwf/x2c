@@ -17,6 +17,8 @@ Map Type_var_tag_rows(void);
 
 Type List_type_from_ast(List ast);
 
+int Type_has_enumerator(Type definition, String name);
+
 List Type_declaration_ast(Type type, List binding);
 
 List Type_parameter_ast(Type type, List binding);

@@ -66,6 +66,8 @@ List Compiler_postfix_completions(Compiler c, Type receiver, Symbol access);
 
 List Compiler_resolve_postfix_member(Compiler c, Type receiver_type, List field, Symbol access, int call_context, List * binding);
 
+int Compiler_names_enumerator(Compiler c, List binding, Type type);
+
 List _x2c_func_call_arguments(List function, List storage, List arguments);
 
 List Compiler_complete_iter_chain(Compiler c, List expression);
