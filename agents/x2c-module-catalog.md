@@ -289,10 +289,10 @@ x2c semantic types.
 
 Public functions:
 
-`List.type_from_ast`, `Type.declaration_ast`, `Type.parameter_ast`,
-`Type.parts`, `Type.var_tag`, `Type.var_converter`, `Type.var_tag_row`,
-`Type.register_var_tag`, `Type.register_var_adoption`, `Type.fixed_var_tag`,
-`Type.begin_unit`, `Type.end_unit`
+`List.type_from_ast`, `Type.has_enumerator`, `Type.declaration_ast`,
+`Type.parameter_ast`, `Type.parts`, `Type.var_tag`, `Type.var_converter`,
+`Type.var_tag_row`, `Type.register_var_tag`, `Type.register_var_adoption`,
+`Type.fixed_var_tag`, `Type.begin_unit`, `Type.end_unit`
 
 ### [src/utils.x](../src/utils.x)
 
@@ -577,12 +577,12 @@ Public functions:
 `Compiler.needs_resolution`, `Compiler.var_tag_expression`,
 `Compiler.reveal_binding`, `_x2c_nominal_getindex`,
 `Compiler.postfix_completions`, `Compiler.resolve_postfix_member`,
-`_x2c_func_call_arguments`, `Compiler.complete_iter_chain`,
-`Compiler.printf_static_format`, `_x2c_indexed_builtin_helper`,
-`Compiler.is_operator_temporary`, `Compiler.check_explicit_converter`,
-`Compiler.promote_string_literal`, `Compiler.convert_segment_to_string`,
-`Compiler.convert_expression`, `Compiler.converter_call`,
-`Compiler.is_builtin_converter_call`
+`Compiler.names_enumerator`, `_x2c_func_call_arguments`,
+`Compiler.complete_iter_chain`, `Compiler.printf_static_format`,
+`_x2c_indexed_builtin_helper`, `Compiler.is_operator_temporary`,
+`Compiler.check_explicit_converter`, `Compiler.promote_string_literal`,
+`Compiler.convert_segment_to_string`, `Compiler.convert_expression`,
+`Compiler.converter_call`, `Compiler.is_builtin_converter_call`
 
 ### [src/generate/generate.x](../src/generate/generate.x)
 

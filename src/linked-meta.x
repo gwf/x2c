@@ -1432,6 +1432,11 @@ static Code _lambda_cell_read(Var node, Map cells) {
 static Code _lambda_cell(List name, Type type, Code value) {
   Type bytes = %(* void), pointer = cons(<*>, type), literal = type;
   Code allocated = $!($bytes){ Scope_malloc(sizeof($type)) };
+  // The cell's own type holds a variable bound that was evaluated once.
+  if (type ~= %((dim (expr *)) *)) {
+    Code object = %(expr $type (op * (expr $pointer (ident $name))));
+    allocated = $!($bytes){ Scope_malloc(sizeof($object)) };
+  }
   if (value) {
     if (!(type ~= %((dim *) *)) &&
         !(value ~= %(expr ? (composite ?)))) {
@@ -1449,10 +1454,28 @@ static Code _lambda_cell(List name, Type type, Code value) {
     (bindings (op = (bind $name $modifiers) $allocated)));
 }
 
-static Code _lambda_declared_cell(List binding, Code value, Map cells) {
+static Type _lambda_bounds(Type type, List modifiers) {
+  Array parts = [], bounds = [];
+  foreach (Var modifier in modifiers)
+    if (modifier ~= %(dim *)) bounds.push(modifier);
+  int index = 0;
+  foreach (Var part in type) {
+    if (part ~= %(dim *)) {
+      if (part ~= %(dim (expr *)) && index < bounds.len() &&
+          bounds[index] ~= %(dim ?))
+        part = bounds[index];
+      index++;
+    }
+    parts.push(part);
+  }
+  return parts.list_free();
+}
+
+static Code _lambda_declared_cell(
+  List binding, List modifiers, Code value, Map cells) {
   Var cell;
   if (!cells.try_get(binding, cell)) return NULL;
-  Type type = cell.list().cadr();
+  Type type = _lambda_bounds(cell.list().cadr(), modifiers);
   return _lambda_cell(_lambda_cell_name(binding, cells), type, value);
 }
 
@@ -1507,10 +1530,10 @@ static Code _lambda_declare_cells(List node, Map cells) {
       foreach (List item in bindings) {
         Code cell = NULL;
         match (item) {
-          case %(bind ?binding *):
-            cell = _lambda_declared_cell(binding, NULL, cells);
-          case %(op = (bind ?binding *) ?value):
-            cell = _lambda_declared_cell(binding, value, cells);
+          case %(bind ?binding ?modifiers):
+            cell = _lambda_declared_cell(binding, modifiers, NULL, cells);
+          case %(op = (bind ?binding ?modifiers) ?value):
+            cell = _lambda_declared_cell(binding, modifiers, value, cells);
         }
         celled |= !!cell;
         items.push(
@@ -1664,6 +1687,8 @@ Code lambda_lift(Code node) {
 static List _lambda_member(int index) => $(%"_$index");
 
 static Type _lambda_field_type(Type type) {
+  if (type ~= %(& * (dim (expr ? (ident (binding ? ?)))) *))
+    return %(* void);
   if (type.car() == <&>) return cons(<*>, type.cdr());
   return type.resolve().car() == <struct> ? type : %("Var");
 }
@@ -1687,6 +1712,8 @@ static Code _lambda_adapter(
   List local = x2c_binding_fresh("record");
   Code record = %(expr $pointer (ident $local));
   Array items = [], arguments = [];
+  List formals = declared;
+  Array signature = [];
   foreach (List read in reads) {
     (Type type, Code value) = read;
     List name = x2c_binding_fresh("argument");
@@ -1700,6 +1727,8 @@ static Code _lambda_adapter(
       default: arguments.push(local);
     }
     params = params.cdr();
+    signature.push(formals.car());
+    formals = formals.cdr();
   }
   Code context_read = %(expr (* const void)
     (call (expr ((func (("Func"))) * const void) (ident ("Func_context")))
@@ -1716,11 +1745,20 @@ static Code _lambda_adapter(
     Type resolved = type.resolve();
     if (resolved ~= %((dim *) *) && resolved.is_text())
       field = field.convert(%("String"));
-    arguments.push(
-      type.car() == <&> ? %(expr $(type.cdr()) (op * $field)) : field);
+    // An untyped address passes as it is; C gives it the parameter's type.
+    if (stored === %(* void)) {
+      signature.push(%(param (void) (bind () (*))));
+      arguments.push(field);
+    }
+    else {
+      signature.push(formals.car());
+      arguments.push(
+        type.car() == <&> ? %(expr $(type.cdr()) (op * $field)) : field);
+    }
+    formals = formals.cdr();
   }
   Code call = %(expr ("Var")
-    (call (expr ((func $declared) "Var") (ident $lifted))
+    (call (expr ((func $(signature.list_free())) "Var") (ident $lifted))
       (args @(arguments.list_free()))));
   items.push(%(return $call));
   return Code.bound(
@@ -1759,6 +1797,8 @@ static Code _lambda_value(
       Type stored = _lambda_field_type(type);
       (List base, List modifiers) = stored.parts();
       List local = x2c_binding_fresh("lambda_capture_value");
+      if (stored === %(* void))
+        value = value.convert(cons(<*>, type.cdr()));
       Code converted = value.convert(stored);
       setup.push(
         %(declare $base
@@ -1831,11 +1871,11 @@ Code lambda_closure(Code node) {
 static List _lambda_designated(Var value) {
   for (;;) {
     match (value) {
+      case %(expr ? (ident (binding ? ?))): return value;
       case %(expr ? ?inner): value = inner;
       case %(parens ?inner): value = inner;
       case %(index (!set ?base (expr ((dim *) *) ?)) ?): value = base;
       case %(op . ?base *): value = base;
-      case %(ident (!set ?binding (binding ? ?))): return binding;
       default: return NULL;
     }
   }
@@ -1855,10 +1895,9 @@ static Map _lambda_shared(List params, List items) {
       foreach (List part in parts)
         if (part ~= %(captures *rows))
           foreach (List row in rows)
-            if (row ~= %(capture ? (& *type) (expr ? (op & ?target)))) {
-              List binding = _lambda_designated(target);
-              if (binding) shared[binding] = type;
-            }
+            if (row ~= %(capture ? (& *) (expr ? (op & ?target))) &&
+                _lambda_designated(target) ~= %(expr ?type (ident ?binding)))
+              shared[binding] = type;
       continue;
     }
   }
@@ -3478,6 +3517,7 @@ Map linked_meta_targets(void) {
   $linked.row(rows, "_lambda_cell_name", _lambda_cell_name);
   $linked.row(rows, "_lambda_cell_read", _lambda_cell_read);
   $linked.row(rows, "_lambda_cell", _lambda_cell);
+  $linked.row(rows, "_lambda_bounds", _lambda_bounds);
   $linked.row(rows, "_lambda_declared_cell", _lambda_declared_cell);
   $linked.row(rows, "_lambda_copied_cell", _lambda_copied_cell);
   $linked.row(rows, "_lambda_targets", _lambda_targets);
