@@ -107,7 +107,7 @@ List Compiler.zero_initializer(Compiler c, List value) {
         List zero = c.zero_initializer(input);
         match (zero)
           case %(expr ?type (!set ?body (composite *))):
-            zero = _composite_value(type, body);
+            zero = _composite_value(type, body, input);
         zeroed.push($(condition, path, destination, zero));
       }
       return %(expr $type (initval @(zeroed.list_free())));
@@ -417,10 +417,10 @@ static List _array_assignment(
   // A string fills a char array only as an initializer, so braces give it
   // the array's whole object to copy.
   if (array) inner = %(composite (commas $value));
-  if (inner) rhs = _composite_value(type, inner);
+  if (inner) rhs = _composite_value(type, inner, slot);
   if (condition) {
     List zero = _composite_value(
-      type, %(composite (commas (expr (int) (literal (int) "0")))));
+      type, %(composite (commas (expr (int) (literal (int) "0")))), slot);
     rhs = $!($type){ __builtin_choose_expr($condition, $rhs, $zero) };
   }
   if (array)
@@ -461,7 +461,7 @@ static List _array_input(
   List initial = source;
   if (!unconditional) {
     List zero = _composite_value(
-      type, %(composite (commas (expr (int) (literal (int) "0")))));
+      type, %(composite (commas (expr (int) (literal (int) "0")))), source);
     initial = %(expr $type (op ? $applicable $source $zero));
   }
   List declaration =
@@ -474,13 +474,18 @@ static List _initializer_rhs(
   if (!(value ~= %(composite *))) return %(expr $type $value);
   List bound = %(bind $binding $mods);
   List decl_ast = %(declare $decltype (bindings $bound));
-  return _composite_value(decl_ast.type_from_ast(), value);
+  Type declared = decl_ast.type_from_ast();
+  return _composite_value(
+    declared, value, %(expr $declared (ident $binding)));
 }
 
-// A compound literal of `type`, spelled through its declarator.
-static List _composite_value(Type type, List value) {
+/* A compound literal of `type`, spelled through its declarator. An
+   anonymous struct or union has no spelling, so C takes it from `object`. */
+static List _composite_value(Type type, List value, List object) {
   if (type) type = type.canonicalize();
-  return %(expr $type (cast $type (expr () $value)));
+  Type native = Type.tag(type) ~= %((gensym *))
+    ? %("__typeof__" (parens $object)) : type;
+  return %(expr $type (cast $native (expr () $value)));
 }
 
 // initializer batches
