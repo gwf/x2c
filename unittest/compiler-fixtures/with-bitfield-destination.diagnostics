@@ -1,0 +1,5 @@
+unittest/compiler-fixtures/with-bitfield-destination.x:8:3: macro: with cannot assign a bit-field
+    with (view->on = 1) { flags.on = 0; }
+    ^^^^
+  note: save the field in a local and restore it with defer
+

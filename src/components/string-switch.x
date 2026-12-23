@@ -24,6 +24,11 @@ macro Stmt $report.string_switch_case(Expr $site) =>
     $site, <xform>, "a case in a String switch takes a string literal",
     "compare computed values with an if chain or match");
 
+macro Stmt $report.string_switch_duplicate(Expr $site) =>
+  x2c_diagnostic_error_at(
+    $site, <xform>, "duplicate case in a String switch",
+    "an earlier case in this switch has an equal label");
+
 /* Whether `type` is the type of a C string literal. `lib/type.x` spells it
    `Type.is_char_pointer_like`, which a component cannot include; see
    `Compiler.prelude_sources`. */
@@ -41,10 +46,9 @@ meta static Code _string_case_literal(List label) {
   return NULL;
 }
 
-/* The index of `label` among `labels`. Equal labels share an index, so C
-   rejects a duplicate as it rejects a duplicate integer label. Another
-   label is reported at `site`, and the translation continues to report
-   the rest. */
+/* The index of `label` among `labels`. A label equal to an earlier one, or
+   one that is no string literal, is reported at `site`, and the translation
+   continues to report the rest. */
 meta static List _string_case_index(
   List label, Map indices, Array labels, List site) {
   Code literal = _string_case_literal(label);
@@ -62,7 +66,8 @@ meta static List _string_case_index(
     if (value.format()) key = value.value().repr();
     else key = value;
   }
-  if (!(key in indices)) {
+  if (key in indices) $report.string_switch_duplicate(site);
+  else {
     labels.push(value);
     indices[key] = labels.len();
   }

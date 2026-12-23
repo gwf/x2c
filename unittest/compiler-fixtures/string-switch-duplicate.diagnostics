@@ -1,0 +1,10 @@
+unittest/compiler-fixtures/string-switch-duplicate.x:8:5: xform: duplicate case in a String switch
+      case "a": return 3;
+      ^^^^
+  note: an earlier case in this switch has an equal label
+
+unittest/compiler-fixtures/string-switch-duplicate.x:9:5: xform: duplicate case in a String switch
+      case ("" "b"): return 5;
+      ^^^^
+  note: an earlier case in this switch has an equal label
+
