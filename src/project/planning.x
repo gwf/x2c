@@ -194,7 +194,9 @@ static CliRequest _target_request(Project p, ProjectTarget target) {
   CliRequest request = xmalloc(sizeof(struct CliRequest));
   *request = *command;
   _set_product(p, target, request);
-  request.inputs = _target_inputs(p, target, request.kind);
+  List libraries = _target_libraries(p, target);
+  request.inputs = _target_inputs(p, target, request.kind, libraries);
+  request.libraries = _library_sources(p, libraries);
   request.native_modules =
     %(@(command.native_modules) @(_target_modules(p, target)));
   request.include_dirs =
@@ -220,21 +222,44 @@ static void _set_product(Project p, ProjectTarget target, CliRequest request) {
   request.kind = chosen && command.kind_explicit ? command.kind : target.kind;
   request.output = chosen && command.output ?
     command.output : _target_output(p, target, request.kind);
-  request.build_dir = %"$(p.build_root)/.x2c/$(target.name)";
+  request.build_dir = _target_build_dir(p, target);
   request.save_temps = 0;
 }
 
-/* A target's sources, then the archives of the libraries it links. */
-static List _target_inputs(Project p, ProjectTarget target, Symbol kind) {
+static String _target_build_dir(Project p, ProjectTarget target) =>
+  %"$(p.build_root)/.x2c/$(target.name)";
+
+/* The names of the library targets `target` reaches, in link order. */
+static List _target_libraries(Project p, ProjectTarget target) {
   foreach (String name in target.dependencies)
     if (_target(p, name).kind != <static-lib>)
       _error_name(p, 0, "dependency target is not a static library", name);
-  List sources = _target_sources(p, target).list_free();
-  if (kind == <static-lib> || !target.dependencies) return sources;
   void *project = p;
-  List names = ProjectBuild.link_order(
+  return ProjectBuild.link_order(
     target.dependencies,
     %!(String name) => _target((Project) project, name).dependencies);
+}
+
+/* Where the generated headers of `names` come from, as `(BUILD-DIR
+   SOURCE...)` rows. */
+static List _library_sources(Project p, List names) {
+  Array rows = [];
+  foreach (String name in names) {
+    ProjectTarget library = _target(p, name);
+    rows.push(
+      cons(
+        _target_build_dir(p, library),
+        _target_sources(p, library).list_free()));
+  }
+  return rows.list_free();
+}
+
+/* A target's sources, then the archives of the libraries `names` it
+   links. */
+static List _target_inputs(
+  Project p, ProjectTarget target, Symbol kind, List names) {
+  List sources = _target_sources(p, target).list_free();
+  if (kind == <static-lib>) return sources;
   Array archives = [];
   foreach (String name in names)
     archives.push(_target_output(p, _target(p, name), <static-lib>));

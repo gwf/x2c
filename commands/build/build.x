@@ -154,6 +154,10 @@ static String _key(String path) {
 static String _unit_dir(Build b, String unit) =>
   %"$(b.gen_root)/$(_key(unit))";
 
+/* Where the build of a library target in `build_dir` put `unit`'s files. */
+static String _library_unit_dir(String build_dir, String unit) =>
+  %"$build_dir/gen/$(_key(unit))";
+
 /* A unit's generated C, header, interface, and depfile share its stem. */
 static String _unit_file(String directory, String unit, String suffix) =>
   %"$directory/$(Path.stem(unit))$suffix";
@@ -788,6 +792,7 @@ int Build.finish(Build b) {
   List packages = b.request.link_packages(b.packages);
   foreach (String package in packages) _link_package(b, package);
   _place_unit_headers(b);
+  _add_library_dirs(b);
   if (_compile_sources(b)) return 1;
   if (b.request.compile_only) return 0;
   int status = _finish_product(b);
@@ -835,15 +840,30 @@ static int _finish_product(Build b) {
   return 0;
 }
 
+/* The generated headers of library targets follow the build's own. */
+static void _add_library_dirs(Build b) {
+  foreach (List library, b.request.libraries)
+    foreach (String unit, library.cdr())
+      if (Path.is_x2c_source(unit))
+        b.gen_dirs.push(_library_unit_dir(library.car(), unit));
+}
+
 /* A unit that includes another unit through a directory, as in
    `#include "lib/inner.x"`, names that unit's generated header by the same
    path from its own generated directory. Copying the header to that path
-   lets the include resolve as it does beside the sources. */
+   lets the include resolve as it does beside the sources. The included unit
+   may belong to a library target. */
 static void _place_unit_headers(Build b) {
-  if (b.request.dry_run || b.units.len() < 2) return;
+  if (b.request.dry_run) return;
   Map headers = {};
+  foreach (List library, b.request.libraries)
+    foreach (String unit, library.cdr())
+      if (Path.is_x2c_source(unit))
+        headers[Path.absolute(unit)] =
+          _unit_file(_library_unit_dir(library.car(), unit), unit, ".h");
   foreach (String unit, b.units)
     headers[Path.absolute(unit)] = _unit_file(_unit_dir(b, unit), unit, ".h");
+  if (headers.len() < 2) return;
   foreach (String unit, b.units) _place_includes(b, headers, unit);
 }
 

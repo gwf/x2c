@@ -19,6 +19,8 @@
 typedef struct CliRequest {
   Symbol command, List inputs, run_args, include_dirs, package_dirs, cpp_args;
   List cc_args, ld_args, native_modules, extensions;
+  // Each linked library target's build directory, then its sources.
+  List libraries;
   // Package roots for generated registration units during collection.
   Map collection_packages;
   String out_dir, dep_file, dep_target, manifest, loader, function_report;

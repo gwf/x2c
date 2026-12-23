@@ -661,6 +661,13 @@ Static libraries can depend on other static libraries. Each archive holds
 the target's own objects. An executable or module links each reachable
 archive once, before the libraries it uses.
 
+A target can also include the x2c sources of each library it reaches. The C
+compiler finds their generated headers without further settings. The include
+itself resolves like any other, so name the library's source directory in the
+including target's `include-dirs`, or use a path relative to the including
+file. With `include-dirs = ["src/core"]` in `demo` above, `src/main.x` can use
+`#include "core.x"`.
+
 The manifest accepts these keys:
 
 | Table | Keys |
