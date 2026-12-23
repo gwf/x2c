@@ -116,7 +116,10 @@ static String _frame(Server &server) {
         malformed = 1;
       length = parsed;
     }
-    if (Stdin.readline_buffer(line) != <data>) { server.eof = 1; raise %(lsp-frame); }
+    if (Stdin.readline_buffer(line) != <data>) {
+      server.eof = 1;
+      raise %(lsp-frame);
+    }
   }
   if (malformed || length < 0 || length > INT_MAX)
     raise %(lsp-frame);
@@ -250,7 +253,8 @@ static void _change(Server &server, Map params) {
 
 /* Each range addresses the text left by the preceding change. Retain only
    the final document when the intermediate strings leave scope. */
-static String _changed_text(LspWorkspace workspace, String path, Array changes) {
+static String _changed_text(
+  LspWorkspace workspace, String path, Array changes) {
   auto Context edits = Context.open_isolated_named("language server edits");
   Map first = changes[0];
   String text = "range" in first ? workspace.document(path) : "";

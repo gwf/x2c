@@ -36,9 +36,9 @@ Rule
     syntax, where rules about braces, semicolons, and wrapped statements do
     not apply. `edits` holds the replacements that fixable findings
     propose, as `(START END TEXT CODE LINE MESSAGE)` with byte offsets into
-    `text`. `functions` holds the authored functions the compiler parsed, as `(NAME START BODY END)`
-    raw token indexes mapped from the compiler's physical source spans
-    for a unit in brace syntax. `allowances` maps a source line to its
+    `text`. `functions` holds the authored functions the compiler parsed, as
+    `(NAME START BODY END)` raw token indexes mapped from the compiler's
+    physical source spans for a unit in brace syntax. `allowances` maps a source line to its
     `(CODE MATCHED)` Array, updated when that finding is suppressed.
     `unused` holds static definitions without bound references as
     `(NAME DISPLAY EMITTED LINE FIRST-LINE LAST-LINE)` for corpus review.

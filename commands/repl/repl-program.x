@@ -613,7 +613,7 @@ static String _program_native_build(
   if (kind == <module>) {
     command.push("-Wl,-t");
 #ifdef __linux__
-    // Header exports are weak so declarations without providers stay inspectable.
+    // Weak header exports keep declarations without providers inspectable.
     command.push("-Wl,--push-state,--no-as-needed");
 #endif
     foreach (String option, request.ld_args) command.push(option);
@@ -963,7 +963,8 @@ ReplProgram repl_program_build_selected(
     program.ld_args = request.ld_args;
     derived = request.inputs;
   }
-  List units = roots.append(derived).filter(%!(String path) => Path.is_x2c_source(path));
+  List units = roots.append(derived).filter(
+    %!(String path) => Path.is_x2c_source(path));
   if (units) frontend.prepare_meta(units);
   _program_native_dependencies(program, request);
   if (requested)

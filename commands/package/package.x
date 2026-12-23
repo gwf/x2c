@@ -198,7 +198,8 @@ static typedef struct Resolution {
     The operand is a local directory, a local `.tar.gz`, a URL with
     `--sha256`, or a name resolved through the package index. A bundle is
     verified against this compiler's version unless `--force`; the compiler
-    builds source packages with their pinned dependencies. Failures exit with status 2.
+    builds source packages with their pinned dependencies. Failures exit with
+    status 2.
 */
 int PackageOptions.install(PackageOptions request) {
   Install i = _locked_install(request, request.inputs.car());

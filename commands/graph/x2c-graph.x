@@ -308,7 +308,8 @@ static void _collect_walk_calls(
        cursor loop, so the copy's initializer is the walked value. */
     case %(op = (bind (!set ?binding (binding ? ?)) ?) ?collection): {
       List root = _walk_argument_root(collection);
-      if (root && %(foreach-object $binding) in compiler.semantic_binding_facts())
+      if (root &&
+          %(foreach-object $binding) in compiler.semantic_binding_facts())
         calls.push(
           %(foreach $(project_location(compiler, path, origin)) $root));
     }
@@ -1249,7 +1250,8 @@ static List _resolve_graph(List units, Map attributes) {
 
 $set.of(StringSet, String);
 
-static int _reachable(String from, String target, Map adjacency, StringSet seen) {
+static int _reachable(
+  String from, String target, Map adjacency, StringSet seen) {
   if (from == target) return 1;
   if (!seen.insert(from)) return 0;
   List next = adjacency.getdefault(from, NULL);
@@ -1271,7 +1273,8 @@ static List _dependency_cycles(Array paths, Map adjacency) {
       seen.clear();
       if (!_reachable(path, candidate, adjacency, seen)) continue;
       seen.clear();
-      if (_reachable(candidate, path, adjacency, seen)) component.push(candidate);
+      if (_reachable(candidate, path, adjacency, seen))
+        component.push(candidate);
     }
     if (component.len() > 1) {
       component.sort();
