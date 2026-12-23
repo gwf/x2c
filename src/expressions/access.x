@@ -102,14 +102,6 @@ static List _method_member(
     ? NULL : _package_static_method(c, method, signature);
   int rejected =
     c.protocol_rejects_direct_member(type, field.car().str());
-  if (signature && rejected == 2) {
-    String name = %"$(type.base_type().car()).$(field.car())";
-    String hidden = %"method '$name' is hidden by an inherited protocol";
-    c.report_error(
-      <type>,
-      hidden + " conformance; adopt the protocol for this type to use it",
-      NULL);
-  }
   if (signature && !rejected) {
     if (!binding) binding = c.sym.reference($(method), NULL);
     signature = _receiver_relative_signature(
@@ -118,7 +110,7 @@ static List _method_member(
   }
   List imported = rejected ? NULL : _imported_method(c, method, receiver_type);
   if (imported) return imported;
-  List resolved = c.resolve_protocol_member(type, field.car().str());
+  List resolved = c.exact_protocol_member(type, field.car().str());
   if (!resolved) return NULL;
   (List method_binding, Type method_signature) = resolved;
   return %(method $method_binding $method_signature);

@@ -73,7 +73,7 @@ int main(void){
   int inherited_total = 0, overridden_total = 0;
   {
     int value;
-    Iter _0 = IterParent_iter(inherited, &(struct Iter){
+    Iter _0 = IterInherited_iter(inherited, &(struct Iter){
       int_var(0)
     }
     );
@@ -98,6 +98,6 @@ int main(void){
 
   }
   printf("%d %d %d %d %d\n", inherited_total, overridden_total, parent_calls, inherited_calls, override_calls);
-  return inherited_total == 6 && overridden_total == 6 && parent_calls == 2 && inherited_calls == 0 && override_calls == 1 ? 0 : 1;
+  return inherited_total == 6 && overridden_total == 6 && parent_calls == 1 && inherited_calls == 1 && override_calls == 1 ? 0 : 1;
 }
 
