@@ -661,8 +661,17 @@ Static libraries can depend on other static libraries. Each archive holds
 the target's own objects. An executable or module links each reachable
 archive once, before the libraries it uses.
 
-A target can set defines, C flags, library directories, libraries, link
-flags, package directories, and an output. To build a native module, set
+The manifest accepts these keys:
+
+| Table | Keys |
+| --- | --- |
+| `[project]` | `name`, `default-target`, `build-dir` |
+| `[target.NAME]` strings | `kind`, `output` |
+| `[target.NAME]` arrays | `sources`, `exclude`, `dependencies`, `native-modules`, `include-dirs`, `package-dirs`, `defines`, `c-flags`, `library-dirs`, `libraries`, `link-flags` |
+| `[target.NAME.profile.PROFILE]` | `optimization`, `debug`, `defines`, `c-flags`, `link-flags` |
+
+In a profile, `optimization` is a string, `debug` is a boolean, and the
+other keys are arrays. To build a native module, set
 `kind = "meta-module"`. A target's `native-modules` field lists the module
 targets to load during translation. Like `dependencies`, those modules build
 first. If a module changes, x2c retranslates every target that loads it.
@@ -1195,8 +1204,9 @@ Eight codes are reported as warnings:
   `Scope.free`, `Array.free`, or `cleanup`.
 - `bad-free` reports that `Scope.free` or `Scope.realloc` was given a literal, a
   local's address, or other storage no Scope allocator returned.
-- `literal` reports that a bare word inside a macro is a `Symbol` where a value was
-  probably meant, and shows the unquoted spelling that inserts the value.
+- `literal` reports that a bare word in quoted data has the name of an
+  object-like `#define`. The word is a `Symbol` there. The warning shows the
+  unquoted spelling that inserts the macro's value.
 - `macro` carries what a macro reported through `x2c_diagnostic_warn`, at the
   invocation, with the notes the macro supplied.
 - `conversion` reports that a cast or explicit converter call spells a conversion

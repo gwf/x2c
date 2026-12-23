@@ -11,8 +11,8 @@ Choose where to compile the program.
   the tools for compiling generated C. Browser workers translate, compile,
   link and run each program. [Project helpers](editor/meta.md) handle
   compile-time calls.
-- To edit graphical programs and export an offline application, add the
-  [x2cui SDK](ui/README.md) to the editor.
+- To compile graphical programs from another project's page, use the
+  [x2cui SDK](ui/README.md). No page here has the screen or export controls.
 - To check that the Wasm compiler can regenerate x2c, run the optional
   [bootstrap checks](bootstrap/README.md).
 
@@ -26,8 +26,9 @@ with `make build-safe` and uses these parts.
 | --- | --- |
 | `make browser-sdk SDK=DIR` | Writes the browser compiler, C toolchain and [x2cui SDK](ui/README.md) to `DIR`. It needs Emscripten, Node and npm. |
 | `make -C packages/x2cui APP_DIR=DIR builds/web/NAME.js` | Builds `DIR/NAME.x` as a browser program in `packages/x2cui/builds/web/`. Run `make wasm-runtime` first. |
-| [Home Screen packager](../tools/app-package/README.md) | `writeApp` in `package.mjs` and `workerScript` in `bundle.mjs` create installable pages. |
+| [Home Screen packager](../tools/app-package/README.md) | `writeApp` in `package.mjs` and `workerScript` in `bundle.mjs` create installable pages. `writeApp` accepts a `dynamicManifest` option. |
 | `examples/manifest.txt` and `examples/cbn/labels.json` | The order and short titles of the example programs. |
+| `wasm/terminal/hello.x` and `packages/x2cui/examples/` | Programs that the project includes in its own catalog. |
 
 Give a program its own C files or link options in a second makefile.
 Set `WEB_NATIVE` to the objects and append options to `WASM_LINK` for
@@ -44,6 +45,4 @@ They refuse a module that imports any other name.
 ## Website gallery
 
 The [website gallery](../site/scripts/playground-programs.mjs) precompiles
-examples on the build machine. Adding the editor to the site is optional.
-The editor uses the compiler in [src](../src/) and runtime in [lib](../lib/).
-Use trusted programs and assets.
+examples on the build machine. Use trusted programs and assets.

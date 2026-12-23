@@ -1,7 +1,7 @@
 # Device Lab
 
-[WebMCP and the planned agent-driven IDE](WEBMCP.md) records the working
-MCP experiment, browser requirements and first IDE deliverable.
+[Device Lab and WebMCP](WEBMCP.md) records the working MCP experiment, the
+browser requirements and the original proposal for an agent-driven IDE.
 
 This optional example combines an [x2cui app](../examples/device.x),
 a [Wasm bridge](../web/device.c) and [browser operations](public/host.js).

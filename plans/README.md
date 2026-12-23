@@ -17,8 +17,13 @@ forbid a different design or a new workload-supported investigation.
 
 ## Current work
 
-The [0.17.0 mitigation plan](0.17.0-mitigation.md) tracks the three
-initial reviews, two follow-up reviews, verification and deferrals.
+The [x2c.build split](x2c-build.md) records the interface that the separate
+project uses. The plans for [the IDE](try-ide.md), [its programs](try-apps.md)
+and [installation](try-install.md) are historical.
+
+The [0.17.0 mitigation record](0.17.0-mitigation.md) is finished. Release
+0.17.0 was published on 2026-12-14. The record keeps the review
+dispositions, verification and deferrals.
 
 The [release and development history](HISTORY.md#016-releases-and-subsequent-development)
 records the published 0.16 series, installed-package evidence, and completed

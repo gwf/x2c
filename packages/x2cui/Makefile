@@ -58,7 +58,7 @@ refused-literal: build | builds
 
 short-example: builds/todo
 
-example: builds/gallery builds/mail builds/orders
+example: builds/gallery builds/mail builds/orders builds/particle-studio
 
 # The gated runs draw off screen and write PNGs. A window needs a
 # WindowServer connection, which no gate has.

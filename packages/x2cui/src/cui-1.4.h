@@ -10,7 +10,8 @@
 #error "the x2c CUI client requires CUI 1.4"
 #endif
 
-/* The IDE consumes the field name with the following property call. */
+/* A build with X2C_IDE_PARAMETERS, such as wasm/ui/toolchain.mjs with
+   inspection on, reads the field name with the next property call. */
 #ifdef X2C_IDE_PARAMETERS
 void x2cui_parameter_field(const char *name);
 #else

@@ -24,10 +24,6 @@ added features where they help and keep ordinary C elsewhere.
    x2c new hello && cd hello && x2c run && x2c test
    ```
 
-   If your installed release creates only the program, save the first
-   [test example](docs/src/guide/testing.md) as `tests/main_test.x` in a new
-   `tests/` directory and run `x2c test` again.
-
 3. Open the native playground to try expressions interactively.
 
    ```sh

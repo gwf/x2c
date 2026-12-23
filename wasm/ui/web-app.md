@@ -5,7 +5,10 @@ The browser can start the app offline after the first installation.
 The app uses ordinary files to save data on the device. Opening it does
 not download the editor, x2c, Clang or LLD.
 
-## Try Pocket Counter on iPhone
+## Try an exported app on iPhone
+
+These steps use an app that the [exporter](#create-your-own) wrote from
+`wasm/examples/pocket-counter.x`.
 
 1. Open the HTTPS address of your [Pocket Counter export](#create-your-own) in Safari.
 2. Tap **Share**, then **Add to Home Screen**. Enable **Open as Web App**
@@ -36,8 +39,9 @@ chooses its window title with `App.open`.
    last. Open while online and reopen after the update message.
    Keep the URL stable to retain access to saved files.
 
-**Export Application** still creates a [single HTML file](export.md)
-with a temporary filesystem. Both exports reuse the linked program.
+The [single-file exporter](export.md) writes one HTML file with a
+temporary filesystem. No site serves its control either.
+Both exports reuse the linked program.
 Neither copies the editor session or its files into the download.
 The optional SDK build installs fflate 0.8.2 in a temporary directory.
 Only the web export action loads the ZIP writer.

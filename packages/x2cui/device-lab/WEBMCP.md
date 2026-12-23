@@ -1,6 +1,10 @@
 # From Device Lab to an agent-driven x2c IDE
 
-**Intended deliverable.** Extend this experiment into the x2c IDE so a
+> The IDE moved to the separate [x2c.build](https://x2c.build/) project on
+> 2026-12-22, and its work continues there. The IDE sections below are the
+> original proposal. The Device Lab experiment remains in this repository.
+
+**Original goal.** Extend this experiment into the x2c IDE so a
 developer and an agent can work in the same open project. The agent should
 be able to explain a compiler error, propose an edit, run the revised program
 and check its behavior while the developer watches and can intervene.
@@ -8,8 +12,7 @@ Keep editing, compilation and execution in the browser. Require no x2c
 application server. Device Lab remains a working example.
 
 This is an internal engineering record. Update it as we test actual browser
-and agent combinations. The IDE integration is planned. No IDE tools ship
-with this example.
+and agent combinations. No IDE tools ship with this example.
 
 ## What ran on the iPhone
 
@@ -85,8 +88,8 @@ nor opens a network endpoint for a desktop MCP client.
 
 ## First IDE delivery
 
-These are proposed operations. The source references below use x2c dev
-at `d8dd930a4`. The original Device Lab prototype at bc9783d predates this IDE.
+This section is historical. These were proposed operations. The source
+references below use x2c dev at `d8dd930a4`. The original Device Lab prototype at bc9783d predates this IDE.
 The IDE has since moved to the separate x2c.build project, which provides
 agent access. This repository no longer holds those paths. The staging
 deployment was not inspected for parity.

@@ -361,6 +361,13 @@ Close or Command-W closes it through the existing close delegate. Pass false to
 restore the native style. An X11 window, browser canvas or fixed-size Cocoa
 window keeps its frame and returns false for a frameless request.
 
+## Live parameters
+
+`ui.parameters("controls", p, ...)` draws an inspector row for each field of
+the writable struct `p` and returns true when a visible row changed it. The
+book's [live parameter editor](../../docs/src/guide/x2cui.md#live-parameter-editor)
+lists the field types and options. `examples/particle-studio.x` uses it.
+
 ## Drawing without a window
 
 `Offscreen` draws frames with CUI's software renderer into pixels:
@@ -844,7 +851,7 @@ window waits for the display, so the rate stops at the display's rate;
 with the software renderer and prints the means.
 
 `examples/scenes.x` is a check, not an application. It has one small
-scene for each of CUI's 232 component entries, named for the component and
+scene for each of CUI's 233 component entries, named for the component and
 grouped into families under `examples/scenes/`. `scenes --shots DIR`
 draws every scene off screen to `DIR/NAME.png`, and `scenes --list` prints
 the names. `scenes --check HEADER` compares the names with the

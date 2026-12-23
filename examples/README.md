@@ -85,7 +85,7 @@ x2c run -q examples/power/counting.x -- examples/data/docs-words.txt
   with editable Lisp policies.
 - [Shipped macros](magic/derive.x): derive nested record conversions,
   equality, and printing.
-- [Templates](magic/macros.x): generate JSON writer and reader functions.
+- [Macros](magic/macros.x): generate JSON writer and reader functions.
 - [Decorators](magic/decorators.x): trace a function's entry and exit.
 - [Keywords](magic/keywords.x): release a mutex when an exception leaves a
   block.
