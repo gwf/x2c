@@ -18845,7 +18845,7 @@ __attribute__((noinline, cold)) static void __24665(void){
   __15902 = String_var(__15901);
   __15903 = String_new("lib/tokenizer.x");
   __15904 = String_var(__15903);
-  __15905 = String_new("e3ff93f3");
+  __15905 = String_new("1ba0c487");
   __15906 = String_var(__15905);
   __15907 = cons(__15906, NULL);
   __15908 = cons(__15904, __15907);
@@ -18895,7 +18895,7 @@ __attribute__((noinline, cold)) static void __24665(void){
 __attribute__((noinline, cold)) static void __24666(void){
   __15950 = String_new("lib/json.x");
   __15951 = String_var(__15950);
-  __15952 = String_new("79ce9545");
+  __15952 = String_new("15bfde63");
   __15953 = String_var(__15952);
   __15954 = cons(__15953, NULL);
   __15955 = cons(__15951, __15954);
@@ -20474,7 +20474,7 @@ __attribute__((noinline, cold)) static void __24669(void){
   __17519 = List_var(__17518);
   __17520 = String_new("lib/process.x");
   __17521 = String_var(__17520);
-  __17522 = String_new("83162fec");
+  __17522 = String_new("8ade6c42");
   __17523 = String_var(__17522);
   __17524 = cons(__17523, NULL);
   __17525 = cons(__17521, __17524);
@@ -20820,7 +20820,7 @@ __attribute__((noinline, cold)) static void __24669(void){
   __17865 = List_var(__17864);
   __17866 = String_new("lib/scope/allocation.x");
   __17867 = String_var(__17866);
-  __17868 = String_new("a1ae41eb");
+  __17868 = String_new("13e12579");
   __17869 = String_var(__17868);
   __17870 = cons(__17869, NULL);
   __17871 = cons(__17867, __17870);
@@ -22223,7 +22223,7 @@ __attribute__((noinline, cold)) static void __24672(void){
   __19259 = cons(__1021, __19258);
   __19260 = String_new("src/ast.x");
   __19261 = String_var(__19260);
-  __19262 = String_new("e39c6394");
+  __19262 = String_new("0a6d951f");
   __19263 = String_var(__19262);
   __19264 = cons(__19257, NULL);
   __19265 = cons(__19255, __19264);
@@ -22294,7 +22294,7 @@ __attribute__((noinline, cold)) static void __24672(void){
   __19330 = cons(__1021, __19329);
   __19331 = String_new("src/cache.x");
   __19332 = String_var(__19331);
-  __19333 = String_new("e9dd81ed");
+  __19333 = String_new("9df5e171");
   __19334 = String_var(__19333);
   __19335 = String_new("cwd:./logger.x");
   __19336 = String_var(__19335);
@@ -22316,7 +22316,7 @@ __attribute__((noinline, cold)) static void __24672(void){
   __19352 = List_var(__19351);
   __19353 = String_new("src/compiler/compiler.x");
   __19354 = String_var(__19353);
-  __19355 = String_new("00c1f604");
+  __19355 = String_new("cb3389c5");
   __19356 = String_var(__19355);
   __19357 = cons(__19356, NULL);
   __19358 = cons(__19354, __19357);
@@ -22345,7 +22345,7 @@ __attribute__((noinline, cold)) static void __24672(void){
   __19381 = List_var(__19380);
   __19382 = String_new("src/type.x");
   __19383 = String_var(__19382);
-  __19384 = String_new("be7fa175");
+  __19384 = String_new("0d2f8db5");
   __19385 = String_var(__19384);
   __19386 = cons(__19385, NULL);
   __19387 = cons(__19383, __19386);
@@ -22561,7 +22561,7 @@ __attribute__((noinline, cold)) static void __24673(void){
   __19594 = List_var(__19593);
   __19595 = String_new("src/lambdas.x");
   __19596 = String_var(__19595);
-  __19597 = String_new("fb108f12");
+  __19597 = String_new("3f210aa7");
   __19598 = String_var(__19597);
   __19599 = cons(__19598, NULL);
   __19600 = cons(__19596, __19599);
@@ -23360,7 +23360,7 @@ __attribute__((noinline, cold)) static void __24674(void){
   __20390 = List_var(__20389);
   __20391 = String_new("src/preprocess.x");
   __20392 = String_var(__20391);
-  __20393 = String_new("eab58f20");
+  __20393 = String_new("d93eddc4");
   __20394 = String_var(__20393);
   __20395 = cons(__20394, NULL);
   __20396 = cons(__20392, __20395);
@@ -23839,7 +23839,7 @@ __attribute__((noinline, cold)) static void __24675(void){
   __20866 = List_var(__20865);
   __20867 = String_new("src/emit/initialization.x");
   __20868 = String_var(__20867);
-  __20869 = String_new("78da75da");
+  __20869 = String_new("7ee2f6b2");
   __20870 = String_var(__20869);
   __20871 = cons(__20870, NULL);
   __20872 = cons(__20868, __20871);
@@ -23950,7 +23950,7 @@ __attribute__((noinline, cold)) static void __24675(void){
   __20977 = List_var(__20976);
   __20978 = String_new("src/expressions/conversions.x");
   __20979 = String_var(__20978);
-  __20980 = String_new("702a8061");
+  __20980 = String_new("e5850016");
   __20981 = String_var(__20980);
   __20982 = cons(__20981, NULL);
   __20983 = cons(__20979, __20982);
@@ -24302,7 +24302,7 @@ __attribute__((noinline, cold)) static void __24676(void){
   __21326 = List_var(__21325);
   __21327 = String_new("src/initializers/conversion.x");
   __21328 = String_var(__21327);
-  __21329 = String_new("bd067fe8");
+  __21329 = String_new("aad9e62e");
   __21330 = String_var(__21329);
   __21331 = cons(__21330, NULL);
   __21332 = cons(__21328, __21331);
@@ -24325,7 +24325,7 @@ __attribute__((noinline, cold)) static void __24676(void){
   __21349 = List_var(__21348);
   __21350 = String_new("src/initializers/subobjects.x");
   __21351 = String_var(__21350);
-  __21352 = String_new("9b2d4359");
+  __21352 = String_new("f776b9c1");
   __21353 = String_var(__21352);
   __21354 = cons(__21353, NULL);
   __21355 = cons(__21351, __21354);
@@ -24748,7 +24748,7 @@ __attribute__((noinline, cold)) static void __24677(void){
   __21769 = List_var(__21768);
   __21770 = String_new("src/macros/aliases.x");
   __21771 = String_var(__21770);
-  __21772 = String_new("1d41f89f");
+  __21772 = String_new("bde088a9");
   __21773 = String_var(__21772);
   __21774 = cons(__21773, NULL);
   __21775 = cons(__21771, __21774);
@@ -25360,7 +25360,7 @@ __attribute__((noinline, cold)) static void __24678(void){
   __22378 = List_var(__22377);
   __22379 = String_new("src/meta-native/modules.x");
   __22380 = String_var(__22379);
-  __22381 = String_new("71845cdc");
+  __22381 = String_new("2c8a8e2f");
   __22382 = String_var(__22381);
   __22383 = cons(__22382, NULL);
   __22384 = cons(__22380, __22383);
@@ -25681,7 +25681,7 @@ __attribute__((noinline, cold)) static void __24679(void){
   __22696 = List_var(__22695);
   __22697 = String_new("src/parse/types.x");
   __22698 = String_var(__22697);
-  __22699 = String_new("b1c9a7ce");
+  __22699 = String_new("85649847");
   __22700 = String_var(__22699);
   __22701 = cons(__22700, NULL);
   __22702 = cons(__22698, __22701);

@@ -2263,67 +2263,69 @@ static Var _worker(Var value){
           ;
           x2c_cleanup_push(& _329);
           {
-            Socket peer = Socket_adopt(fd);
-            const Socket _95 = peer;
             {
-              __89 _336 ={
-                0
+              ExceptionFrame _330;
+              static MatchCaptureSite _333[1];
+              Var _334[1];
+              static ErrorCatchSite _335 ={
+                _333, -1, 1, ERROR_CATCH_PENDING, - 1
               }
               ;
-              _336._323 =(const void *) & _95;
-              X2CCleanup _330 ={
-                .fn = __90, .env = & _336
+              if(x2c_error_catch_site_pending(& _335)){
+                _334[0] = List_var(cons(Symbol_var(20399393368), cons(Symbol_var(54), NULL)));
               }
-              ;
-              x2c_cleanup_push(& _330);
-              {
-                Socket_set_timeout(peer, s -> idle_ms);
+              volatile ErrorHandler _96 = x2c_error_catch_site_push(& _330, & _335, _334);
+              x2c_exception_push(& _330);
+              if(! sigsetjmp(_330.env, 0)){
+                Socket peer = Socket_adopt(fd);
+                const Socket _95 = peer;
                 {
-                  ExceptionFrame _331;
-                  static MatchCaptureSite _332[1];
-                  Var _333[1];
-                  static ErrorCatchSite _334 ={
-                    _332, -1, 1, ERROR_CATCH_PENDING, - 1
+                  __89 _332 ={
+                    0
                   }
                   ;
-                  if(x2c_error_catch_site_pending(& _334)){
-                    _333[0] = List_var(cons(Symbol_var(20399393368), cons(Symbol_var(54), NULL)));
+                  _332._323 =(const void *) & _95;
+                  X2CCleanup _331 ={
+                    .fn = __90, .env = & _332
                   }
-                  volatile ErrorHandler _96 = x2c_error_catch_site_push(& _331, & _334, _333);
-                  x2c_exception_push(& _331);
-                  if(! sigsetjmp(_331.env, 0)) _connection(s, peer);
-                  else{
-                    x2c_exception_landed(& _331);
-                    if(x2c_exception_is_error_target(& _331)){
-                      int _335 = x2c_error_catch_selected(_96);
-                      x2c_error_catch_detach(_96);
-                      x2c_exception_mark_handled(& _331);
-                      if(_335 == 0){
-                        {
-                          {
+                  ;
+                  x2c_cleanup_push(& _331);
+                  {
+                    Socket_set_timeout(peer, s -> idle_ms);
+                    _connection(s, peer);
+                  }
+                  x2c_cleanup_leave(& _331);
+                }
 
-                          }
-
-                        }
+              }
+              else{
+                x2c_exception_landed(& _330);
+                if(x2c_exception_is_error_target(& _330)){
+                  int _336 = x2c_error_catch_selected(_96);
+                  x2c_error_catch_detach(_96);
+                  x2c_exception_mark_handled(& _330);
+                  if(_336 == 0){
+                    {
+                      {
 
                       }
 
                     }
-                    else{
-                      x2c_error_catch_close(_96);
-                      _96 = NULL;
-                      x2c_exception_leave(& _331);
-                      __builtin_unreachable();
-                    }
 
                   }
+
+                }
+                else{
                   x2c_error_catch_close(_96);
                   _96 = NULL;
-                  x2c_exception_leave(& _331);
+                  x2c_exception_leave(& _330);
+                  __builtin_unreachable();
                 }
 
               }
-              x2c_cleanup_leave(& _330);
+              x2c_error_catch_close(_96);
+              _96 = NULL;
+              x2c_exception_leave(& _330);
             }
 
           }

@@ -10595,7 +10595,7 @@ static void f7_aliases____declare(Compiler c, AliasHead * head, int collecting){
   if(f7_aliases____same_scope(c, f7_aliases____entry(c, (* head).name, NULL))) Compiler_report_error(c, 33658058, String_join(NULL, cons(String_var(__1127), cons(String_var((* head).name), cons(String_var(__1128), NULL)))), (* head).start, cons(String_var(String_join(NULL, cons(String_var(__1129), cons(String_var((* head).name), cons(String_var(__159), NULL))))), NULL));
   int depth = Sym_scope_count(c -> sym), level = c -> alias_level;
   int file_scope = ! level && Sym_at_file_scope(c -> sym);
-  if(collecting && file_scope && ! c -> interface_provider && List_truth(Sym_get(c -> sym, cons(String_var((* head).name), NULL)))) Compiler_report_error(c, 33658058, String_join(NULL, cons(String_var(__1127), cons(String_var((* head).name), cons(String_var(__1128), NULL)))), (* head).start, cons(String_var(String_join(NULL, cons(String_var(__1129), cons(String_var((* head).name), cons(String_var(__159), NULL))))), NULL));
+  if(collecting && file_scope && ! c -> interface_provider && c -> collect_protocols && List_truth(Sym_get(c -> sym, cons(String_var((* head).name), NULL)))) Compiler_report_error(c, 33658058, String_join(NULL, cons(String_var(__1127), cons(String_var((* head).name), cons(String_var(__1128), NULL)))), (* head).start, cons(String_var(String_join(NULL, cons(String_var(__1129), cons(String_var((* head).name), cons(String_var(__159), NULL))))), NULL));
   Var key =(* head).storage ? List_var(f7_aliases____private_key(c, (* head).name)) : String_var((* head).name);
   f7_aliases____install(c, key, ({
     Var _1891 = int_var(depth);  Var _1892 = int_var(level);  Var _1893 = List_var((* head).expression);  cons(__1141, cons(_1891, cons(_1892, cons(_1893, NULL))));
@@ -10681,7 +10681,7 @@ static List f7_aliases____visible(Compiler c, Map table, Var key, List entry, in
     expression = _898;
     Var _687 = depth;
     {
-      int depth = Var_int(Var_convert_at(_687, 3453797, ({ static const X2CErrorSite _1939 = {.file = "../../src/macros/aliases.x",.function = "f7_aliases____visible",.line = 507}; & _1939; })));
+      int depth = Var_int(Var_convert_at(_687, 3453797, ({ static const X2CErrorSite _1939 = {.file = "../../src/macros/aliases.x",.function = "f7_aliases____visible",.line = 509}; & _1939; })));
       if(depth > scope) return Var_list_payload(expression);
     }
 

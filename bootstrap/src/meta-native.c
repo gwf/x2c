@@ -3574,7 +3574,7 @@ static int f7_modules____module_stamp(String path){
     }
     ;
     if(x2c_error_catch_site_pending(& _1937)){
-      _1936[0] = List_var(cons(Symbol_var(20399393368), cons(Symbol_var(54), NULL)));
+      _1936[0] = List_var(cons(List_var(cons(Symbol_var(62436), cons(Symbol_var(31862161386376), cons(Symbol_var(20399393368), NULL)))), cons(Symbol_var(58262293080), NULL)));
     }
     volatile ErrorHandler _7 = x2c_error_catch_site_push(& _1934, & _1937, _1936);
     x2c_exception_push(& _1934);
@@ -3586,10 +3586,16 @@ static int f7_modules____module_stamp(String path){
         x2c_error_catch_detach(_7);
         x2c_exception_mark_handled(& _1934);
         if(_1938 == 0){
-          Diagnostics_driver_error(({
-            Var _1932 = String_var(path);  Var _1933 = String_var(String_new(strerror(errno)));  String_join(NULL, cons(String_var(__2269), cons(_1932, cons(String_var(__2270), cons(_1933, NULL)))));
+          List volatile detail;
+          detail = Var_list_payload(x2c_error_catch_capture(_7, 0));
+          {
+            long error = Var_long_at(List_assoc(detail, Symbol_var(11703198)), ({ static const X2CErrorSite _2295 = {.file = "../../src/meta-native/modules.x",.function = "f7_modules____module_stamp",.line = 249}; & _2295; }));
+            Diagnostics_driver_error(({
+              Var _1932 = String_var(path);  Var _1933 = String_var(String_new(strerror(error)));  String_join(NULL, cons(String_var(__2269), cons(_1932, cons(String_var(__2270), cons(_1933, NULL)))));
+            }
+            ));
           }
-          ));
+
         }
 
       }
@@ -4212,8 +4218,8 @@ static Var f9_functions____meta_stub(Func function, const FuncArg * argv){
 
   }
   if(Compiler_meta_calls_wait(c)){
-    static const X2CErrorSite _2295 = {.file = "../../src/meta-native/functions.x",.function = "f9_functions____meta_stub",.line = 140};
-    x2c_error_raise_n(& _2295, 927167433253220, 1, Symbol_var(920394), String_var(name));
+    static const X2CErrorSite _2296 = {.file = "../../src/meta-native/functions.x",.function = "f9_functions____meta_stub",.line = 140};
+    x2c_error_raise_n(& _2296, 927167433253220, 1, Symbol_var(920394), String_var(name));
   }
   List rows = f9_functions____subject_rows(c, values);
   Var previous = Macro_subject();
@@ -4751,7 +4757,7 @@ static Var f5_calls____run_meta(Compiler c, List expression, String name, List a
         }
         if(_2145 == 1){
           Var volatile category;  category = x2c_error_catch_capture(_88, 0); {
-            static const X2CErrorSite _2296 = {.file = "../../src/meta-native/calls.x",.function = "f5_calls____run_meta",.line = 137};  x2c_error_raise_n(& _2296, 28682226919752, 1, Symbol_var(209659067570), category);  __builtin_unreachable();
+            static const X2CErrorSite _2297 = {.file = "../../src/meta-native/calls.x",.function = "f5_calls____run_meta",.line = 137};  x2c_error_raise_n(& _2297, 28682226919752, 1, Symbol_var(209659067570), category);  __builtin_unreachable();
           }
 
         }
@@ -4910,8 +4916,8 @@ static Var f5_calls____meta_function(Compiler c, String name, Token site){
   if(! Compiler_meta_binding(c, name, &(function)) && _bind_project_meta(c, name)) Compiler_meta_binding(c, name, &(function));
   if(! Compiler_meta_binding(c, name, &(function)) && Compiler_bind_native_meta(c, name)) Compiler_meta_binding(c, name, &(function));
   if(Var_is_void(function) && c -> meta_build){
-    static const X2CErrorSite _2297 = {.file = "../../src/meta-native/calls.x",.function = "f5_calls____meta_function",.line = 243};
-    x2c_error_raise_n(& _2297, 927167433253220, 1, Symbol_var(920394), String_var(name));
+    static const X2CErrorSite _2298 = {.file = "../../src/meta-native/calls.x",.function = "f5_calls____meta_function",.line = 243};
+    x2c_error_raise_n(& _2298, 927167433253220, 1, Symbol_var(920394), String_var(name));
   }
   if(Var_is_void(function)) Compiler_report_error(c, 27335838, __2378, site, cons(String_var(String_join(NULL, cons(String_var(__2381), cons(String_var(name), NULL)))), NULL));
   return function;
@@ -5134,8 +5140,8 @@ int Compiler_native_meta_accepts(Compiler c, Var function, List signature){
         List parameters = Var_list_payload(_134);
         {
           if(List_equal(target, f8_bindings____native_signature_type(c, signature))) return 1;
-          List boxed =({ static MatchCaptureSite _2298;
-          x2c_match_site_search_replace(& _2298, parameters, List_var(__1205), List_var(__573)); });
+          List boxed =({ static MatchCaptureSite _2299;
+          x2c_match_site_search_replace(& _2299, parameters, List_var(__1205), List_var(__573)); });
           return List_equal(target, f8_bindings____native_signature_type(c, ({
             Var _2207 = List_var(cons(__556, cons(List_var(boxed), NULL)));  cons(_2207, result);
           }
@@ -5709,7 +5715,7 @@ static Var __37(Func _321, const FuncArg * _322){
 }
 
 static Var __38(Func _324, const FuncArg * _325){
-  Type _326 = Var_type(x2c_func_value_argument(_324, _325, 0, 806120));  String _327 = Var_as_string(x2c_func_value_argument(_324, _325, 1, 1318210446));  int _328 = Var_int(Var_convert_at(x2c_func_value_argument(_324, _325, 2, 3453797), 3453797, ({ static const X2CErrorSite _2299 = {.file = "../../src/meta-native/meta-native.x",.function = "__38",.line = 0}; & _2299; })));  return List_var(Type_resolve_member(_326, _327, _328)); ;
+  Type _326 = Var_type(x2c_func_value_argument(_324, _325, 0, 806120));  String _327 = Var_as_string(x2c_func_value_argument(_324, _325, 1, 1318210446));  int _328 = Var_int(Var_convert_at(x2c_func_value_argument(_324, _325, 2, 3453797), 3453797, ({ static const X2CErrorSite _2300 = {.file = "../../src/meta-native/meta-native.x",.function = "__38",.line = 0}; & _2300; })));  return List_var(Type_resolve_member(_326, _327, _328)); ;
 }
 
 static Var __39(Func _329, const FuncArg * _330){
@@ -5958,16 +5964,16 @@ static Var __82(Func _469, const FuncArg * _470){
 
 static Var __83(Func _472, const FuncArg * _473){
   Array _474 = Var_array_payload(x2c_func_value_argument(_472, _473, 0, 3313778));
-  int _475 = Var_int(Var_convert_at(x2c_func_value_argument(_472, _473, 1, 3453797), 3453797, ({ static const X2CErrorSite _2300 = {.file = "../../src/meta-native/meta-native.x",.function = "__83",.line = 0}; & _2300; })));
+  int _475 = Var_int(Var_convert_at(x2c_func_value_argument(_472, _473, 1, 3453797), 3453797, ({ static const X2CErrorSite _2301 = {.file = "../../src/meta-native/meta-native.x",.function = "__83",.line = 0}; & _2301; })));
   return Array_getindex(_474, _475);
   ;
 }
 
 static Var __84(Func _476, const FuncArg * _477){
   Array _478 = Var_array_payload(x2c_func_value_argument(_476, _477, 0, 3313778));
-  int _479 = Var_int(Var_convert_at(x2c_func_value_argument(_476, _477, 1, 3453797), 3453797, ({ static const X2CErrorSite _2301 = {.file = "../../src/meta-native/meta-native.x",.function = "__84",.line = 0}; & _2301; })));
-  int _480 = Var_int(Var_convert_at(x2c_func_value_argument(_476, _477, 2, 3453797), 3453797, ({ static const X2CErrorSite _2302 = {.file = "../../src/meta-native/meta-native.x",.function = "__84",.line = 0}; & _2302; })));
-  int _481 = Var_int(Var_convert_at(x2c_func_value_argument(_476, _477, 3, 3453797), 3453797, ({ static const X2CErrorSite _2303 = {.file = "../../src/meta-native/meta-native.x",.function = "__84",.line = 0}; & _2303; })));
+  int _479 = Var_int(Var_convert_at(x2c_func_value_argument(_476, _477, 1, 3453797), 3453797, ({ static const X2CErrorSite _2302 = {.file = "../../src/meta-native/meta-native.x",.function = "__84",.line = 0}; & _2302; })));
+  int _480 = Var_int(Var_convert_at(x2c_func_value_argument(_476, _477, 2, 3453797), 3453797, ({ static const X2CErrorSite _2303 = {.file = "../../src/meta-native/meta-native.x",.function = "__84",.line = 0}; & _2303; })));
+  int _481 = Var_int(Var_convert_at(x2c_func_value_argument(_476, _477, 3, 3453797), 3453797, ({ static const X2CErrorSite _2304 = {.file = "../../src/meta-native/meta-native.x",.function = "__84",.line = 0}; & _2304; })));
   return Array_var(Array_getslice(_478, _479, _480, _481));
   ;
 }
@@ -6026,7 +6032,7 @@ static Var __92(Func _507, const FuncArg * _508){
 
 static Var __93(Func _510, const FuncArg * _511){
   Array _512 = Var_array_payload(x2c_func_value_argument(_510, _511, 0, 3313778));
-  int _513 = Var_int(Var_convert_at(x2c_func_value_argument(_510, _511, 1, 3453797), 3453797, ({ static const X2CErrorSite _2304 = {.file = "../../src/meta-native/meta-native.x",.function = "__93",.line = 0}; & _2304; })));
+  int _513 = Var_int(Var_convert_at(x2c_func_value_argument(_510, _511, 1, 3453797), 3453797, ({ static const X2CErrorSite _2305 = {.file = "../../src/meta-native/meta-native.x",.function = "__93",.line = 0}; & _2305; })));
   Symbol _514 = Var_symbol(x2c_func_value_argument(_510, _511, 2, 1328354264));
   return Array_postfixindex(_512, _513, _514);
   ;
@@ -6034,8 +6040,8 @@ static Var __93(Func _510, const FuncArg * _511){
 
 static Var __94(Func _515, const FuncArg * _516){
   Array _517 = Var_array_payload(x2c_func_value_argument(_515, _516, 0, 3313778));
-  int _518 = Var_int(Var_convert_at(x2c_func_value_argument(_515, _516, 1, 3453797), 3453797, ({ static const X2CErrorSite _2305 = {.file = "../../src/meta-native/meta-native.x",.function = "__94",.line = 0}; & _2305; })));
-  int _519 = Var_int(Var_convert_at(x2c_func_value_argument(_515, _516, 2, 3453797), 3453797, ({ static const X2CErrorSite _2306 = {.file = "../../src/meta-native/meta-native.x",.function = "__94",.line = 0}; & _2306; })));
+  int _518 = Var_int(Var_convert_at(x2c_func_value_argument(_515, _516, 1, 3453797), 3453797, ({ static const X2CErrorSite _2306 = {.file = "../../src/meta-native/meta-native.x",.function = "__94",.line = 0}; & _2306; })));
+  int _519 = Var_int(Var_convert_at(x2c_func_value_argument(_515, _516, 2, 3453797), 3453797, ({ static const X2CErrorSite _2307 = {.file = "../../src/meta-native/meta-native.x",.function = "__94",.line = 0}; & _2307; })));
   return Array_var(Array_remslice(_517, _518, _519));
   ;
 }
@@ -6048,7 +6054,7 @@ static Var __95(Func _520, const FuncArg * _521){
 
 static Var __96(Func _523, const FuncArg * _524){
   Array _525 = Var_array_payload(x2c_func_value_argument(_523, _524, 0, 3313778));
-  size_t _526 = Var_ulong_at(x2c_func_value_argument(_523, _524, 1, 44858254), ({ static const X2CErrorSite _2307 = {.file = "../../src/meta-native/meta-native.x",.function = "__96",.line = 0}; & _2307; }));
+  size_t _526 = Var_ulong_at(x2c_func_value_argument(_523, _524, 1, 44858254), ({ static const X2CErrorSite _2308 = {.file = "../../src/meta-native/meta-native.x",.function = "__96",.line = 0}; & _2308; }));
   Array_resize(_525, _526);
   return((void) 0, Void);
 }
@@ -6061,7 +6067,7 @@ static Var __97(Func _527, const FuncArg * _528){
 
 static Var __98(Func _530, const FuncArg * _531){
   Array _532 = Var_array_payload(x2c_func_value_argument(_530, _531, 0, 3313778));
-  int _533 = Var_int(Var_convert_at(x2c_func_value_argument(_530, _531, 1, 3453797), 3453797, ({ static const X2CErrorSite _2308 = {.file = "../../src/meta-native/meta-native.x",.function = "__98",.line = 0}; & _2308; })));
+  int _533 = Var_int(Var_convert_at(x2c_func_value_argument(_530, _531, 1, 3453797), 3453797, ({ static const X2CErrorSite _2309 = {.file = "../../src/meta-native/meta-native.x",.function = "__98",.line = 0}; & _2309; })));
   Var _534 = x2c_func_value_argument(_530, _531, 2, 45156);
   return Array_setindex(_532, _533, _534);
   ;
@@ -6069,8 +6075,8 @@ static Var __98(Func _530, const FuncArg * _531){
 
 static Var __99(Func _535, const FuncArg * _536){
   Array _537 = Var_array_payload(x2c_func_value_argument(_535, _536, 0, 3313778));
-  int _538 = Var_int(Var_convert_at(x2c_func_value_argument(_535, _536, 1, 3453797), 3453797, ({ static const X2CErrorSite _2309 = {.file = "../../src/meta-native/meta-native.x",.function = "__99",.line = 0}; & _2309; })));
-  int _539 = Var_int(Var_convert_at(x2c_func_value_argument(_535, _536, 2, 3453797), 3453797, ({ static const X2CErrorSite _2310 = {.file = "../../src/meta-native/meta-native.x",.function = "__99",.line = 0}; & _2310; })));
+  int _538 = Var_int(Var_convert_at(x2c_func_value_argument(_535, _536, 1, 3453797), 3453797, ({ static const X2CErrorSite _2310 = {.file = "../../src/meta-native/meta-native.x",.function = "__99",.line = 0}; & _2310; })));
+  int _539 = Var_int(Var_convert_at(x2c_func_value_argument(_535, _536, 2, 3453797), 3453797, ({ static const X2CErrorSite _2311 = {.file = "../../src/meta-native/meta-native.x",.function = "__99",.line = 0}; & _2311; })));
   Array _540 = Var_array_payload(x2c_func_value_argument(_535, _536, 3, 3313778));
   return Array_var(Array_setslice(_537, _538, _539, _540));
   ;
@@ -6084,8 +6090,8 @@ static Var __100(Func _541, const FuncArg * _542){
 
 static Var __101(Func _544, const FuncArg * _545){
   Array _546 = Var_array_payload(x2c_func_value_argument(_544, _545, 0, 3313778));
-  int _547 = Var_int(Var_convert_at(x2c_func_value_argument(_544, _545, 1, 3453797), 3453797, ({ static const X2CErrorSite _2311 = {.file = "../../src/meta-native/meta-native.x",.function = "__101",.line = 0}; & _2311; })));
-  int _548 = Var_int(Var_convert_at(x2c_func_value_argument(_544, _545, 2, 3453797), 3453797, ({ static const X2CErrorSite _2312 = {.file = "../../src/meta-native/meta-native.x",.function = "__101",.line = 0}; & _2312; })));
+  int _547 = Var_int(Var_convert_at(x2c_func_value_argument(_544, _545, 1, 3453797), 3453797, ({ static const X2CErrorSite _2312 = {.file = "../../src/meta-native/meta-native.x",.function = "__101",.line = 0}; & _2312; })));
+  int _548 = Var_int(Var_convert_at(x2c_func_value_argument(_544, _545, 2, 3453797), 3453797, ({ static const X2CErrorSite _2313 = {.file = "../../src/meta-native/meta-native.x",.function = "__101",.line = 0}; & _2313; })));
   Array _549 = Var_array_payload(x2c_func_value_argument(_544, _545, 3, 3313778));
   return Array_var(Array_splice(_546, _547, _548, _549));
   ;
@@ -6099,7 +6105,7 @@ static Var __102(Func _550, const FuncArg * _551){
 
 static Var __103(Func _553, const FuncArg * _554){
   Array _555 = Var_array_payload(x2c_func_value_argument(_553, _554, 0, 3313778));
-  size_t _556 = Var_ulong_at(x2c_func_value_argument(_553, _554, 1, 44858254), ({ static const X2CErrorSite _2313 = {.file = "../../src/meta-native/meta-native.x",.function = "__103",.line = 0}; & _2313; }));
+  size_t _556 = Var_ulong_at(x2c_func_value_argument(_553, _554, 1, 44858254), ({ static const X2CErrorSite _2314 = {.file = "../../src/meta-native/meta-native.x",.function = "__103",.line = 0}; & _2314; }));
   Array_truncate(_555, _556);
   return((void) 0, Void);
 }
@@ -6119,7 +6125,7 @@ static Var __105(Func _560, const FuncArg * _561){
 
 static Var __106(Func _564, const FuncArg * _565){
   Array _566 = Var_array_payload(x2c_func_value_argument(_564, _565, 0, 3313778));
-  int _567 = Var_int(Var_convert_at(x2c_func_value_argument(_564, _565, 1, 3453797), 3453797, ({ static const X2CErrorSite _2314 = {.file = "../../src/meta-native/meta-native.x",.function = "__106",.line = 0}; & _2314; })));
+  int _567 = Var_int(Var_convert_at(x2c_func_value_argument(_564, _565, 1, 3453797), 3453797, ({ static const X2CErrorSite _2315 = {.file = "../../src/meta-native/meta-native.x",.function = "__106",.line = 0}; & _2315; })));
   Symbol _568 = Var_symbol(x2c_func_value_argument(_564, _565, 2, 1328354264));
   Var _569 = x2c_func_value_argument(_564, _565, 3, 45156);
   return Array_updateindex(_566, _567, _568, _569);
@@ -6148,7 +6154,7 @@ static Var __109(Func _578, const FuncArg * _579){
 
 static Var __110(Func _581, const FuncArg * _582){
   Buffer _583 = Var_buffer_payload(x2c_func_value_argument(_581, _582, 0, 178663780));
-  int _584 = Var_int(Var_convert_at(x2c_func_value_argument(_581, _582, 1, 3453797), 3453797, ({ static const X2CErrorSite _2315 = {.file = "../../src/meta-native/meta-native.x",.function = "__110",.line = 0}; & _2315; })));
+  int _584 = Var_int(Var_convert_at(x2c_func_value_argument(_581, _582, 1, 3453797), 3453797, ({ static const X2CErrorSite _2316 = {.file = "../../src/meta-native/meta-native.x",.function = "__110",.line = 0}; & _2316; })));
   return int_var(Buffer_getindex(_583, _584));
   ;
 }
@@ -6203,7 +6209,7 @@ static Var __118(Func _606, const FuncArg * _607){
 
 static Var __119(Func _609, const FuncArg * _610){
   Buffer _611 = Var_buffer_payload(x2c_func_value_argument(_609, _610, 0, 178663780));
-  size_t _612 = Var_ulong_at(x2c_func_value_argument(_609, _610, 1, 44858254), ({ static const X2CErrorSite _2316 = {.file = "../../src/meta-native/meta-native.x",.function = "__119",.line = 0}; & _2316; }));
+  size_t _612 = Var_ulong_at(x2c_func_value_argument(_609, _610, 1, 44858254), ({ static const X2CErrorSite _2317 = {.file = "../../src/meta-native/meta-native.x",.function = "__119",.line = 0}; & _2317; }));
   return Buffer_var(Buffer_reserve(_611, _612));
   ;
 }
@@ -6222,7 +6228,7 @@ static Var __121(Func _616, const FuncArg * _617){
 
 static Var __122(Func _619, const FuncArg * _620){
   Buffer _621 = Var_buffer_payload(x2c_func_value_argument(_619, _620, 0, 178663780));
-  size_t _622 = Var_ulong_at(x2c_func_value_argument(_619, _620, 1, 44858254), ({ static const X2CErrorSite _2317 = {.file = "../../src/meta-native/meta-native.x",.function = "__122",.line = 0}; & _2317; }));
+  size_t _622 = Var_ulong_at(x2c_func_value_argument(_619, _620, 1, 44858254), ({ static const X2CErrorSite _2318 = {.file = "../../src/meta-native/meta-native.x",.function = "__122",.line = 0}; & _2318; }));
   return Buffer_var(Buffer_unwrite(_621, _622));
   ;
 }
@@ -6243,7 +6249,7 @@ static Var __124(Func _627, const FuncArg * _628){
 
 static Var __125(Func _631, const FuncArg * _632){
   Buffer _633 = Var_buffer_payload(x2c_func_value_argument(_631, _632, 0, 178663780));
-  char _634 = Var_char(Var_convert_at(x2c_func_value_argument(_631, _632, 1, 26993), 26993, ({ static const X2CErrorSite _2318 = {.file = "../../src/meta-native/meta-native.x",.function = "__125",.line = 0}; & _2318; })));
+  char _634 = Var_char(Var_convert_at(x2c_func_value_argument(_631, _632, 1, 26993), 26993, ({ static const X2CErrorSite _2319 = {.file = "../../src/meta-native/meta-native.x",.function = "__125",.line = 0}; & _2319; })));
   return Buffer_var(Buffer_write_char(_633, _634));
   ;
 }
@@ -6251,15 +6257,15 @@ static Var __125(Func _631, const FuncArg * _632){
 static Var __126(Func _635, const FuncArg * _636){
   Buffer _637 = Var_buffer_payload(x2c_func_value_argument(_635, _636, 0, 178663780));
   const char * _638 = x2c_func_pointer_argument(_635, _636, 1);
-  size_t _639 = Var_ulong_at(x2c_func_value_argument(_635, _636, 2, 44858254), ({ static const X2CErrorSite _2319 = {.file = "../../src/meta-native/meta-native.x",.function = "__126",.line = 0}; & _2319; }));
+  size_t _639 = Var_ulong_at(x2c_func_value_argument(_635, _636, 2, 44858254), ({ static const X2CErrorSite _2320 = {.file = "../../src/meta-native/meta-native.x",.function = "__126",.line = 0}; & _2320; }));
   return Buffer_var(Buffer_write_len(_637, _638, _639));
   ;
 }
 
 static Var __127(Func _640, const FuncArg * _641){
   Buffer _642 = Var_buffer_payload(x2c_func_value_argument(_640, _641, 0, 178663780));
-  char _643 = Var_char(Var_convert_at(x2c_func_value_argument(_640, _641, 1, 26993), 26993, ({ static const X2CErrorSite _2320 = {.file = "../../src/meta-native/meta-native.x",.function = "__127",.line = 0}; & _2320; })));
-  size_t _644 = Var_ulong_at(x2c_func_value_argument(_640, _641, 2, 44858254), ({ static const X2CErrorSite _2321 = {.file = "../../src/meta-native/meta-native.x",.function = "__127",.line = 0}; & _2321; }));
+  char _643 = Var_char(Var_convert_at(x2c_func_value_argument(_640, _641, 1, 26993), 26993, ({ static const X2CErrorSite _2321 = {.file = "../../src/meta-native/meta-native.x",.function = "__127",.line = 0}; & _2321; })));
+  size_t _644 = Var_ulong_at(x2c_func_value_argument(_640, _641, 2, 44858254), ({ static const X2CErrorSite _2322 = {.file = "../../src/meta-native/meta-native.x",.function = "__127",.line = 0}; & _2322; }));
   return Buffer_var(Buffer_write_repeat(_642, _643, _644));
   ;
 }
@@ -6339,7 +6345,7 @@ static Var __138(Func _682, const FuncArg * _683){
 
 static Var __139(Func _685, const FuncArg * _686){
   Iter _687 = Var_iter_payload(x2c_func_value_argument(_685, _686, 0, 631140));
-  int _688 = Var_int(Var_convert_at(x2c_func_value_argument(_685, _686, 1, 3453797), 3453797, ({ static const X2CErrorSite _2322 = {.file = "../../src/meta-native/meta-native.x",.function = "__139",.line = 0}; & _2322; })));
+  int _688 = Var_int(Var_convert_at(x2c_func_value_argument(_685, _686, 1, 3453797), 3453797, ({ static const X2CErrorSite _2323 = {.file = "../../src/meta-native/meta-native.x",.function = "__139",.line = 0}; & _2323; })));
   Iter _689 = Var_iter_payload(x2c_func_value_argument(_685, _686, 2, 631140));
   return Iter_var(Iter_enumerate(_687, _688, _689));
   ;
@@ -6355,7 +6361,7 @@ static Var __140(Func _690, const FuncArg * _691){
 
 static Var __141(Func _695, const FuncArg * _696){
   Iter _697 = Var_iter_payload(x2c_func_value_argument(_695, _696, 0, 631140));
-  int _698 = Var_int(Var_convert_at(x2c_func_value_argument(_695, _696, 1, 3453797), 3453797, ({ static const X2CErrorSite _2323 = {.file = "../../src/meta-native/meta-native.x",.function = "__141",.line = 0}; & _2323; })));
+  int _698 = Var_int(Var_convert_at(x2c_func_value_argument(_695, _696, 1, 3453797), 3453797, ({ static const X2CErrorSite _2324 = {.file = "../../src/meta-native/meta-native.x",.function = "__141",.line = 0}; & _2324; })));
   Iter _699 = Var_iter_payload(x2c_func_value_argument(_695, _696, 2, 631140));
   return Iter_var(Iter_head(_697, _698, _699));
   ;
@@ -6415,7 +6421,7 @@ static Var __149(Func _725, const FuncArg * _726){
 
 static Var __150(Func _728, const FuncArg * _729){
   Var _730 = x2c_func_value_argument(_728, _729, 0, 45156);
-  int _731 = Var_int(Var_convert_at(x2c_func_value_argument(_728, _729, 1, 3453797), 3453797, ({ static const X2CErrorSite _2324 = {.file = "../../src/meta-native/meta-native.x",.function = "__150",.line = 0}; & _2324; })));
+  int _731 = Var_int(Var_convert_at(x2c_func_value_argument(_728, _729, 1, 3453797), 3453797, ({ static const X2CErrorSite _2325 = {.file = "../../src/meta-native/meta-native.x",.function = "__150",.line = 0}; & _2325; })));
   Iter _732 = Var_iter_payload(x2c_func_value_argument(_728, _729, 2, 631140));
   return Iter_var(Iter_repeat(_730, _731, _732));
   ;
@@ -6499,9 +6505,9 @@ static Var __161(Func _773, const FuncArg * _774){
 
 static Var __162(Func _776, const FuncArg * _777){
   List _778 = Var_list_payload(x2c_func_value_argument(_776, _777, 0, 806120));
-  int _779 = Var_int(Var_convert_at(x2c_func_value_argument(_776, _777, 1, 3453797), 3453797, ({ static const X2CErrorSite _2325 = {.file = "../../src/meta-native/meta-native.x",.function = "__162",.line = 0}; & _2325; })));
-  int _780 = Var_int(Var_convert_at(x2c_func_value_argument(_776, _777, 2, 3453797), 3453797, ({ static const X2CErrorSite _2326 = {.file = "../../src/meta-native/meta-native.x",.function = "__162",.line = 0}; & _2326; })));
-  int _781 = Var_int(Var_convert_at(x2c_func_value_argument(_776, _777, 3, 3453797), 3453797, ({ static const X2CErrorSite _2327 = {.file = "../../src/meta-native/meta-native.x",.function = "__162",.line = 0}; & _2327; })));
+  int _779 = Var_int(Var_convert_at(x2c_func_value_argument(_776, _777, 1, 3453797), 3453797, ({ static const X2CErrorSite _2326 = {.file = "../../src/meta-native/meta-native.x",.function = "__162",.line = 0}; & _2326; })));
+  int _780 = Var_int(Var_convert_at(x2c_func_value_argument(_776, _777, 2, 3453797), 3453797, ({ static const X2CErrorSite _2327 = {.file = "../../src/meta-native/meta-native.x",.function = "__162",.line = 0}; & _2327; })));
+  int _781 = Var_int(Var_convert_at(x2c_func_value_argument(_776, _777, 3, 3453797), 3453797, ({ static const X2CErrorSite _2328 = {.file = "../../src/meta-native/meta-native.x",.function = "__162",.line = 0}; & _2328; })));
   return List_var(List_getslice(_778, _779, _780, _781));
   ;
 }
@@ -6514,7 +6520,7 @@ static Var __163(Func _782, const FuncArg * _783){
 
 static Var __164(Func _785, const FuncArg * _786){
   List _787 = Var_list_payload(x2c_func_value_argument(_785, _786, 0, 806120));
-  unsigned _788 = Var_uint(Var_convert_at(x2c_func_value_argument(_785, _786, 1, 3847013), 3847013, ({ static const X2CErrorSite _2328 = {.file = "../../src/meta-native/meta-native.x",.function = "__164",.line = 0}; & _2328; })));
+  unsigned _788 = Var_uint(Var_convert_at(x2c_func_value_argument(_785, _786, 1, 3847013), 3847013, ({ static const X2CErrorSite _2329 = {.file = "../../src/meta-native/meta-native.x",.function = "__164",.line = 0}; & _2329; })));
   return List_var(List_head(_787, _788));
   ;
 }
@@ -6549,7 +6555,7 @@ static Var __168(Func _800, const FuncArg * _801){
 
 static Var __169(Func _805, const FuncArg * _806){
   List _807 = Var_list_payload(x2c_func_value_argument(_805, _806, 0, 806120));
-  int _808 = Var_int(Var_convert_at(x2c_func_value_argument(_805, _806, 1, 3453797), 3453797, ({ static const X2CErrorSite _2329 = {.file = "../../src/meta-native/meta-native.x",.function = "__169",.line = 0}; & _2329; })));
+  int _808 = Var_int(Var_convert_at(x2c_func_value_argument(_805, _806, 1, 3453797), 3453797, ({ static const X2CErrorSite _2330 = {.file = "../../src/meta-native/meta-native.x",.function = "__169",.line = 0}; & _2330; })));
   return List_var(List_nth_cdr(_807, _808));
   ;
 }
@@ -6576,16 +6582,16 @@ static Var __172(Func _816, const FuncArg * _817){
 
 static Var __173(Func _820, const FuncArg * _821){
   List _822 = Var_list_payload(x2c_func_value_argument(_820, _821, 0, 806120));
-  int _823 = Var_int(Var_convert_at(x2c_func_value_argument(_820, _821, 1, 3453797), 3453797, ({ static const X2CErrorSite _2330 = {.file = "../../src/meta-native/meta-native.x",.function = "__173",.line = 0}; & _2330; })));
-  int _824 = Var_int(Var_convert_at(x2c_func_value_argument(_820, _821, 2, 3453797), 3453797, ({ static const X2CErrorSite _2331 = {.file = "../../src/meta-native/meta-native.x",.function = "__173",.line = 0}; & _2331; })));
-  int _825 = Var_int(Var_convert_at(x2c_func_value_argument(_820, _821, 3, 3453797), 3453797, ({ static const X2CErrorSite _2332 = {.file = "../../src/meta-native/meta-native.x",.function = "__173",.line = 0}; & _2332; })));
+  int _823 = Var_int(Var_convert_at(x2c_func_value_argument(_820, _821, 1, 3453797), 3453797, ({ static const X2CErrorSite _2331 = {.file = "../../src/meta-native/meta-native.x",.function = "__173",.line = 0}; & _2331; })));
+  int _824 = Var_int(Var_convert_at(x2c_func_value_argument(_820, _821, 2, 3453797), 3453797, ({ static const X2CErrorSite _2332 = {.file = "../../src/meta-native/meta-native.x",.function = "__173",.line = 0}; & _2332; })));
+  int _825 = Var_int(Var_convert_at(x2c_func_value_argument(_820, _821, 3, 3453797), 3453797, ({ static const X2CErrorSite _2333 = {.file = "../../src/meta-native/meta-native.x",.function = "__173",.line = 0}; & _2333; })));
   return List_var(List_subseq(_822, _823, _824, _825));
   ;
 }
 
 static Var __174(Func _826, const FuncArg * _827){
   List _828 = Var_list_payload(x2c_func_value_argument(_826, _827, 0, 806120));
-  unsigned _829 = Var_uint(Var_convert_at(x2c_func_value_argument(_826, _827, 1, 3847013), 3847013, ({ static const X2CErrorSite _2333 = {.file = "../../src/meta-native/meta-native.x",.function = "__174",.line = 0}; & _2333; })));
+  unsigned _829 = Var_uint(Var_convert_at(x2c_func_value_argument(_826, _827, 1, 3847013), 3847013, ({ static const X2CErrorSite _2334 = {.file = "../../src/meta-native/meta-native.x",.function = "__174",.line = 0}; & _2334; })));
   return List_var(List_tail(_828, _829));
   ;
 }
@@ -6663,7 +6669,7 @@ static Var __185(Func _863, const FuncArg * _864){
 static Var __186(Func _867, const FuncArg * _868){
   Map _869 = Var_map_payload(x2c_func_value_argument(_867, _868, 0, 26720));
   Var _870 = x2c_func_value_argument(_867, _868, 1, 45156);
-  unsigned _871 = Var_uint(Var_convert_at(x2c_func_value_argument(_867, _868, 2, 3847013), 3847013, ({ static const X2CErrorSite _2334 = {.file = "../../src/meta-native/meta-native.x",.function = "__186",.line = 0}; & _2334; })));
+  unsigned _871 = Var_uint(Var_convert_at(x2c_func_value_argument(_867, _868, 2, 3847013), 3847013, ({ static const X2CErrorSite _2335 = {.file = "../../src/meta-native/meta-native.x",.function = "__186",.line = 0}; & _2335; })));
   return Map_get_hashed(_869, _870, _871);
   ;
 }
@@ -6741,7 +6747,7 @@ static Var __197(Func _907, const FuncArg * _908){
 }
 
 static Var __198(Func _911, const FuncArg * _912){
-  unsigned _913 = Var_uint(Var_convert_at(x2c_func_value_argument(_911, _912, 0, 3847013), 3847013, ({ static const X2CErrorSite _2335 = {.file = "../../src/meta-native/meta-native.x",.function = "__198",.line = 0}; & _2335; })));
+  unsigned _913 = Var_uint(Var_convert_at(x2c_func_value_argument(_911, _912, 0, 3847013), 3847013, ({ static const X2CErrorSite _2336 = {.file = "../../src/meta-native/meta-native.x",.function = "__198",.line = 0}; & _2336; })));
   return Map_var(Map_new_capacity(_913));
   ;
 }
@@ -6861,8 +6867,8 @@ static Var __213(Func _970, const FuncArg * _971){
 }
 
 static Var __214(Func _973, const FuncArg * _974){
-  size_t _975 = Var_ulong_at(x2c_func_value_argument(_973, _974, 0, 44858254), ({ static const X2CErrorSite _2336 = {.file = "../../src/meta-native/meta-native.x",.function = "__214",.line = 0}; & _2336; }));
-  size_t _976 = Var_ulong_at(x2c_func_value_argument(_973, _974, 1, 44858254), ({ static const X2CErrorSite _2337 = {.file = "../../src/meta-native/meta-native.x",.function = "__214",.line = 0}; & _2337; }));
+  size_t _975 = Var_ulong_at(x2c_func_value_argument(_973, _974, 0, 44858254), ({ static const X2CErrorSite _2337 = {.file = "../../src/meta-native/meta-native.x",.function = "__214",.line = 0}; & _2337; }));
+  size_t _976 = Var_ulong_at(x2c_func_value_argument(_973, _974, 1, 44858254), ({ static const X2CErrorSite _2338 = {.file = "../../src/meta-native/meta-native.x",.function = "__214",.line = 0}; & _2338; }));
   return Var_new(3683441, Scope_calloc(_975, _976));
   ;
 }
@@ -6891,14 +6897,14 @@ static Var __218(Func _985, const FuncArg * _986){
 }
 
 static Var __219(Func _988, const FuncArg * _989){
-  size_t _990 = Var_ulong_at(x2c_func_value_argument(_988, _989, 0, 44858254), ({ static const X2CErrorSite _2338 = {.file = "../../src/meta-native/meta-native.x",.function = "__219",.line = 0}; & _2338; }));
+  size_t _990 = Var_ulong_at(x2c_func_value_argument(_988, _989, 0, 44858254), ({ static const X2CErrorSite _2339 = {.file = "../../src/meta-native/meta-native.x",.function = "__219",.line = 0}; & _2339; }));
   return Var_new(3683441, Scope_malloc(_990));
   ;
 }
 
 static Var __220(Func _991, const FuncArg * _992){
   const void * _993 = Var_pointer(x2c_func_value_argument(_991, _992, 0, 3683441));
-  size_t _994 = Var_ulong_at(x2c_func_value_argument(_991, _992, 1, 44858254), ({ static const X2CErrorSite _2339 = {.file = "../../src/meta-native/meta-native.x",.function = "__220",.line = 0}; & _2339; }));
+  size_t _994 = Var_ulong_at(x2c_func_value_argument(_991, _992, 1, 44858254), ({ static const X2CErrorSite _2340 = {.file = "../../src/meta-native/meta-native.x",.function = "__220",.line = 0}; & _2340; }));
   return Var_new(3683441, Scope_memdup(_993, _994));
   ;
 }
@@ -6955,7 +6961,7 @@ static Var __229(Func _1015, const FuncArg * _1016){
 
 static Var __230(Func _1018, const FuncArg * _1019){
   void * _1020 = Var_pointer(x2c_func_value_argument(_1018, _1019, 0, 3683441));
-  size_t _1021 = Var_ulong_at(x2c_func_value_argument(_1018, _1019, 1, 44858254), ({ static const X2CErrorSite _2340 = {.file = "../../src/meta-native/meta-native.x",.function = "__230",.line = 0}; & _2340; }));
+  size_t _1021 = Var_ulong_at(x2c_func_value_argument(_1018, _1019, 1, 44858254), ({ static const X2CErrorSite _2341 = {.file = "../../src/meta-native/meta-native.x",.function = "__230",.line = 0}; & _2341; }));
   return Var_new(3683441, Scope_realloc(_1020, _1021));
   ;
 }
@@ -7029,8 +7035,8 @@ static Var __240(Func _1054, const FuncArg * _1055){
 static Var __241(Func _1058, const FuncArg * _1059){
   String _1060 = Var_as_string(x2c_func_value_argument(_1058, _1059, 0, 1318210446));
   String _1061 = Var_as_string(x2c_func_value_argument(_1058, _1059, 1, 1318210446));
-  int _1062 = Var_int(Var_convert_at(x2c_func_value_argument(_1058, _1059, 2, 3453797), 3453797, ({ static const X2CErrorSite _2341 = {.file = "../../src/meta-native/meta-native.x",.function = "__241",.line = 0}; & _2341; })));
-  int _1063 = Var_int(Var_convert_at(x2c_func_value_argument(_1058, _1059, 3, 3453797), 3453797, ({ static const X2CErrorSite _2342 = {.file = "../../src/meta-native/meta-native.x",.function = "__241",.line = 0}; & _2342; })));
+  int _1062 = Var_int(Var_convert_at(x2c_func_value_argument(_1058, _1059, 2, 3453797), 3453797, ({ static const X2CErrorSite _2342 = {.file = "../../src/meta-native/meta-native.x",.function = "__241",.line = 0}; & _2342; })));
+  int _1063 = Var_int(Var_convert_at(x2c_func_value_argument(_1058, _1059, 3, 3453797), 3453797, ({ static const X2CErrorSite _2343 = {.file = "../../src/meta-native/meta-native.x",.function = "__241",.line = 0}; & _2343; })));
   return List_var(String_find_all(_1060, _1061, _1062, _1063));
   ;
 }
@@ -7038,8 +7044,8 @@ static Var __241(Func _1058, const FuncArg * _1059){
 static Var __242(Func _1064, const FuncArg * _1065){
   String _1066 = Var_as_string(x2c_func_value_argument(_1064, _1065, 0, 1318210446));
   String _1067 = Var_as_string(x2c_func_value_argument(_1064, _1065, 1, 1318210446));
-  int _1068 = Var_int(Var_convert_at(x2c_func_value_argument(_1064, _1065, 2, 3453797), 3453797, ({ static const X2CErrorSite _2343 = {.file = "../../src/meta-native/meta-native.x",.function = "__242",.line = 0}; & _2343; })));
-  int _1069 = Var_int(Var_convert_at(x2c_func_value_argument(_1064, _1065, 3, 3453797), 3453797, ({ static const X2CErrorSite _2344 = {.file = "../../src/meta-native/meta-native.x",.function = "__242",.line = 0}; & _2344; })));
+  int _1068 = Var_int(Var_convert_at(x2c_func_value_argument(_1064, _1065, 2, 3453797), 3453797, ({ static const X2CErrorSite _2344 = {.file = "../../src/meta-native/meta-native.x",.function = "__242",.line = 0}; & _2344; })));
+  int _1069 = Var_int(Var_convert_at(x2c_func_value_argument(_1064, _1065, 3, 3453797), 3453797, ({ static const X2CErrorSite _2345 = {.file = "../../src/meta-native/meta-native.x",.function = "__242",.line = 0}; & _2345; })));
   return int_var(String_find_within(_1066, _1067, _1068, _1069));
   ;
 }
@@ -7052,9 +7058,9 @@ static Var __243(Func _1070, const FuncArg * _1071){
 
 static Var __244(Func _1073, const FuncArg * _1074){
   String _1075 = Var_as_string(x2c_func_value_argument(_1073, _1074, 0, 1318210446));
-  int _1076 = Var_int(Var_convert_at(x2c_func_value_argument(_1073, _1074, 1, 3453797), 3453797, ({ static const X2CErrorSite _2345 = {.file = "../../src/meta-native/meta-native.x",.function = "__244",.line = 0}; & _2345; })));
-  int _1077 = Var_int(Var_convert_at(x2c_func_value_argument(_1073, _1074, 2, 3453797), 3453797, ({ static const X2CErrorSite _2346 = {.file = "../../src/meta-native/meta-native.x",.function = "__244",.line = 0}; & _2346; })));
-  int _1078 = Var_int(Var_convert_at(x2c_func_value_argument(_1073, _1074, 3, 3453797), 3453797, ({ static const X2CErrorSite _2347 = {.file = "../../src/meta-native/meta-native.x",.function = "__244",.line = 0}; & _2347; })));
+  int _1076 = Var_int(Var_convert_at(x2c_func_value_argument(_1073, _1074, 1, 3453797), 3453797, ({ static const X2CErrorSite _2346 = {.file = "../../src/meta-native/meta-native.x",.function = "__244",.line = 0}; & _2346; })));
+  int _1077 = Var_int(Var_convert_at(x2c_func_value_argument(_1073, _1074, 2, 3453797), 3453797, ({ static const X2CErrorSite _2347 = {.file = "../../src/meta-native/meta-native.x",.function = "__244",.line = 0}; & _2347; })));
+  int _1078 = Var_int(Var_convert_at(x2c_func_value_argument(_1073, _1074, 3, 3453797), 3453797, ({ static const X2CErrorSite _2348 = {.file = "../../src/meta-native/meta-native.x",.function = "__244",.line = 0}; & _2348; })));
   return String_var(String_getslice(_1075, _1076, _1077, _1078));
   ;
 }
@@ -7171,32 +7177,32 @@ static Var __262(Func _1133, const FuncArg * _1134){
 }
 
 static Var __263(Func _1136, const FuncArg * _1137){
-  char _1138 = Var_char(Var_convert_at(x2c_func_value_argument(_1136, _1137, 0, 26993), 26993, ({ static const X2CErrorSite _2348 = {.file = "../../src/meta-native/meta-native.x",.function = "__263",.line = 0}; & _2348; })));
-  int _1139 = Var_int(Var_convert_at(x2c_func_value_argument(_1136, _1137, 1, 3453797), 3453797, ({ static const X2CErrorSite _2349 = {.file = "../../src/meta-native/meta-native.x",.function = "__263",.line = 0}; & _2349; })));
+  char _1138 = Var_char(Var_convert_at(x2c_func_value_argument(_1136, _1137, 0, 26993), 26993, ({ static const X2CErrorSite _2349 = {.file = "../../src/meta-native/meta-native.x",.function = "__263",.line = 0}; & _2349; })));
+  int _1139 = Var_int(Var_convert_at(x2c_func_value_argument(_1136, _1137, 1, 3453797), 3453797, ({ static const X2CErrorSite _2350 = {.file = "../../src/meta-native/meta-native.x",.function = "__263",.line = 0}; & _2350; })));
   return String_var(String_new_fill(_1138, _1139));
   ;
 }
 
 static Var __264(Func _1140, const FuncArg * _1141){
   String _1142 = Var_as_string(x2c_func_value_argument(_1140, _1141, 0, 1318210446));
-  int _1143 = Var_int(Var_convert_at(x2c_func_value_argument(_1140, _1141, 1, 3453797), 3453797, ({ static const X2CErrorSite _2350 = {.file = "../../src/meta-native/meta-native.x",.function = "__264",.line = 0}; & _2350; })));
-  char _1144 = Var_char(Var_convert_at(x2c_func_value_argument(_1140, _1141, 2, 26993), 26993, ({ static const X2CErrorSite _2351 = {.file = "../../src/meta-native/meta-native.x",.function = "__264",.line = 0}; & _2351; })));
+  int _1143 = Var_int(Var_convert_at(x2c_func_value_argument(_1140, _1141, 1, 3453797), 3453797, ({ static const X2CErrorSite _2351 = {.file = "../../src/meta-native/meta-native.x",.function = "__264",.line = 0}; & _2351; })));
+  char _1144 = Var_char(Var_convert_at(x2c_func_value_argument(_1140, _1141, 2, 26993), 26993, ({ static const X2CErrorSite _2352 = {.file = "../../src/meta-native/meta-native.x",.function = "__264",.line = 0}; & _2352; })));
   return String_var(String_pad_center(_1142, _1143, _1144));
   ;
 }
 
 static Var __265(Func _1145, const FuncArg * _1146){
   String _1147 = Var_as_string(x2c_func_value_argument(_1145, _1146, 0, 1318210446));
-  int _1148 = Var_int(Var_convert_at(x2c_func_value_argument(_1145, _1146, 1, 3453797), 3453797, ({ static const X2CErrorSite _2352 = {.file = "../../src/meta-native/meta-native.x",.function = "__265",.line = 0}; & _2352; })));
-  char _1149 = Var_char(Var_convert_at(x2c_func_value_argument(_1145, _1146, 2, 26993), 26993, ({ static const X2CErrorSite _2353 = {.file = "../../src/meta-native/meta-native.x",.function = "__265",.line = 0}; & _2353; })));
+  int _1148 = Var_int(Var_convert_at(x2c_func_value_argument(_1145, _1146, 1, 3453797), 3453797, ({ static const X2CErrorSite _2353 = {.file = "../../src/meta-native/meta-native.x",.function = "__265",.line = 0}; & _2353; })));
+  char _1149 = Var_char(Var_convert_at(x2c_func_value_argument(_1145, _1146, 2, 26993), 26993, ({ static const X2CErrorSite _2354 = {.file = "../../src/meta-native/meta-native.x",.function = "__265",.line = 0}; & _2354; })));
   return String_var(String_pad_left(_1147, _1148, _1149));
   ;
 }
 
 static Var __266(Func _1150, const FuncArg * _1151){
   String _1152 = Var_as_string(x2c_func_value_argument(_1150, _1151, 0, 1318210446));
-  int _1153 = Var_int(Var_convert_at(x2c_func_value_argument(_1150, _1151, 1, 3453797), 3453797, ({ static const X2CErrorSite _2354 = {.file = "../../src/meta-native/meta-native.x",.function = "__266",.line = 0}; & _2354; })));
-  char _1154 = Var_char(Var_convert_at(x2c_func_value_argument(_1150, _1151, 2, 26993), 26993, ({ static const X2CErrorSite _2355 = {.file = "../../src/meta-native/meta-native.x",.function = "__266",.line = 0}; & _2355; })));
+  int _1153 = Var_int(Var_convert_at(x2c_func_value_argument(_1150, _1151, 1, 3453797), 3453797, ({ static const X2CErrorSite _2355 = {.file = "../../src/meta-native/meta-native.x",.function = "__266",.line = 0}; & _2355; })));
+  char _1154 = Var_char(Var_convert_at(x2c_func_value_argument(_1150, _1151, 2, 26993), 26993, ({ static const X2CErrorSite _2356 = {.file = "../../src/meta-native/meta-native.x",.function = "__266",.line = 0}; & _2356; })));
   return String_var(String_pad_right(_1152, _1153, _1154));
   ;
 }
@@ -7243,7 +7249,7 @@ static Var __272(Func _1173, const FuncArg * _1174){
 
 static Var __273(Func _1177, const FuncArg * _1178){
   String _1179 = Var_as_string(x2c_func_value_argument(_1177, _1178, 0, 1318210446));
-  int _1180 = Var_int(Var_convert_at(x2c_func_value_argument(_1177, _1178, 1, 3453797), 3453797, ({ static const X2CErrorSite _2356 = {.file = "../../src/meta-native/meta-native.x",.function = "__273",.line = 0}; & _2356; })));
+  int _1180 = Var_int(Var_convert_at(x2c_func_value_argument(_1177, _1178, 1, 3453797), 3453797, ({ static const X2CErrorSite _2357 = {.file = "../../src/meta-native/meta-native.x",.function = "__273",.line = 0}; & _2357; })));
   return String_var(String_repeat(_1179, _1180));
   ;
 }
@@ -7261,7 +7267,7 @@ static Var __275(Func _1187, const FuncArg * _1188){
   String _1189 = Var_as_string(x2c_func_value_argument(_1187, _1188, 0, 1318210446));
   String _1190 = Var_as_string(x2c_func_value_argument(_1187, _1188, 1, 1318210446));
   String _1191 = Var_as_string(x2c_func_value_argument(_1187, _1188, 2, 1318210446));
-  int _1192 = Var_int(Var_convert_at(x2c_func_value_argument(_1187, _1188, 3, 3453797), 3453797, ({ static const X2CErrorSite _2357 = {.file = "../../src/meta-native/meta-native.x",.function = "__275",.line = 0}; & _2357; })));
+  int _1192 = Var_int(Var_convert_at(x2c_func_value_argument(_1187, _1188, 3, 3453797), 3453797, ({ static const X2CErrorSite _2358 = {.file = "../../src/meta-native/meta-native.x",.function = "__275",.line = 0}; & _2358; })));
   return String_var(String_replace_n(_1189, _1190, _1191, _1192));
   ;
 }
@@ -7298,7 +7304,7 @@ static Var __279(Func _1206, const FuncArg * _1207){
 static Var __280(Func _1210, const FuncArg * _1211){
   String _1212 = Var_as_string(x2c_func_value_argument(_1210, _1211, 0, 1318210446));
   String _1213 = Var_as_string(x2c_func_value_argument(_1210, _1211, 1, 1318210446));
-  int _1214 = Var_int(Var_convert_at(x2c_func_value_argument(_1210, _1211, 2, 3453797), 3453797, ({ static const X2CErrorSite _2358 = {.file = "../../src/meta-native/meta-native.x",.function = "__280",.line = 0}; & _2358; })));
+  int _1214 = Var_int(Var_convert_at(x2c_func_value_argument(_1210, _1211, 2, 3453797), 3453797, ({ static const X2CErrorSite _2359 = {.file = "../../src/meta-native/meta-native.x",.function = "__280",.line = 0}; & _2359; })));
   return List_var(String_split_n(_1212, _1213, _1214));
   ;
 }
@@ -7358,8 +7364,8 @@ static Var __288(Func _1241, const FuncArg * _1242){
 
 static Var __289(Func _1244, const FuncArg * _1245){
   String _1246 = Var_as_string(x2c_func_value_argument(_1244, _1245, 0, 1318210446));
-  int _1247 = Var_int(Var_convert_at(x2c_func_value_argument(_1244, _1245, 1, 3453797), 3453797, ({ static const X2CErrorSite _2359 = {.file = "../../src/meta-native/meta-native.x",.function = "__289",.line = 0}; & _2359; })));
-  char _1248 = Var_char(Var_convert_at(x2c_func_value_argument(_1244, _1245, 2, 26993), 26993, ({ static const X2CErrorSite _2360 = {.file = "../../src/meta-native/meta-native.x",.function = "__289",.line = 0}; & _2360; })));
+  int _1247 = Var_int(Var_convert_at(x2c_func_value_argument(_1244, _1245, 1, 3453797), 3453797, ({ static const X2CErrorSite _2360 = {.file = "../../src/meta-native/meta-native.x",.function = "__289",.line = 0}; & _2360; })));
+  char _1248 = Var_char(Var_convert_at(x2c_func_value_argument(_1244, _1245, 2, 26993), 26993, ({ static const X2CErrorSite _2361 = {.file = "../../src/meta-native/meta-native.x",.function = "__289",.line = 0}; & _2361; })));
   return String_var(String_withindex(_1246, _1247, _1248));
   ;
 }
@@ -7873,93 +7879,93 @@ static Var __370(Func _1511, const FuncArg * _1512){
 }
 
 static Var __371(Func _1514, const FuncArg * _1515){
-  int _1516 = Var_int(Var_convert_at(x2c_func_value_argument(_1514, _1515, 0, 3453797), 3453797, ({ static const X2CErrorSite _2361 = {.file = "../../src/meta-native/meta-native.x",.function = "__371",.line = 0}; & _2361; })));
+  int _1516 = Var_int(Var_convert_at(x2c_func_value_argument(_1514, _1515, 0, 3453797), 3453797, ({ static const X2CErrorSite _2362 = {.file = "../../src/meta-native/meta-native.x",.function = "__371",.line = 0}; & _2362; })));
   return int_var(abs(_1516));
   ;
 }
 
 static Var __372(Func _1517, const FuncArg * _1518){
-  double _1519 = Var_floating(Var_convert_at(x2c_func_value_argument(_1517, _1518, 0, 3356265), 3356265, ({ static const X2CErrorSite _2362 = {.file = "../../src/meta-native/meta-native.x",.function = "__372",.line = 0}; & _2362; })));
+  double _1519 = Var_floating(Var_convert_at(x2c_func_value_argument(_1517, _1518, 0, 3356265), 3356265, ({ static const X2CErrorSite _2363 = {.file = "../../src/meta-native/meta-native.x",.function = "__372",.line = 0}; & _2363; })));
   return double_var(acos(_1519));
   ;
 }
 
 static Var __373(Func _1520, const FuncArg * _1521){
-  float _1522 = Var_float(Var_convert_at(x2c_func_value_argument(_1520, _1521, 0, 3355493), 3355493, ({ static const X2CErrorSite _2363 = {.file = "../../src/meta-native/meta-native.x",.function = "__373",.line = 0}; & _2363; })));
+  float _1522 = Var_float(Var_convert_at(x2c_func_value_argument(_1520, _1521, 0, 3355493), 3355493, ({ static const X2CErrorSite _2364 = {.file = "../../src/meta-native/meta-native.x",.function = "__373",.line = 0}; & _2364; })));
   return float_var(acosf(_1522));
   ;
 }
 
 static Var __374(Func _1523, const FuncArg * _1524){
-  double _1525 = Var_floating(Var_convert_at(x2c_func_value_argument(_1523, _1524, 0, 3356265), 3356265, ({ static const X2CErrorSite _2364 = {.file = "../../src/meta-native/meta-native.x",.function = "__374",.line = 0}; & _2364; })));
+  double _1525 = Var_floating(Var_convert_at(x2c_func_value_argument(_1523, _1524, 0, 3356265), 3356265, ({ static const X2CErrorSite _2365 = {.file = "../../src/meta-native/meta-native.x",.function = "__374",.line = 0}; & _2365; })));
   return double_var(acosh(_1525));
   ;
 }
 
 static Var __375(Func _1526, const FuncArg * _1527){
-  float _1528 = Var_float(Var_convert_at(x2c_func_value_argument(_1526, _1527, 0, 3355493), 3355493, ({ static const X2CErrorSite _2365 = {.file = "../../src/meta-native/meta-native.x",.function = "__375",.line = 0}; & _2365; })));
+  float _1528 = Var_float(Var_convert_at(x2c_func_value_argument(_1526, _1527, 0, 3355493), 3355493, ({ static const X2CErrorSite _2366 = {.file = "../../src/meta-native/meta-native.x",.function = "__375",.line = 0}; & _2366; })));
   return float_var(acoshf(_1528));
   ;
 }
 
 static Var __376(Func _1529, const FuncArg * _1530){
-  double _1531 = Var_floating(Var_convert_at(x2c_func_value_argument(_1529, _1530, 0, 3356265), 3356265, ({ static const X2CErrorSite _2366 = {.file = "../../src/meta-native/meta-native.x",.function = "__376",.line = 0}; & _2366; })));
+  double _1531 = Var_floating(Var_convert_at(x2c_func_value_argument(_1529, _1530, 0, 3356265), 3356265, ({ static const X2CErrorSite _2367 = {.file = "../../src/meta-native/meta-native.x",.function = "__376",.line = 0}; & _2367; })));
   return double_var(asin(_1531));
   ;
 }
 
 static Var __377(Func _1532, const FuncArg * _1533){
-  float _1534 = Var_float(Var_convert_at(x2c_func_value_argument(_1532, _1533, 0, 3355493), 3355493, ({ static const X2CErrorSite _2367 = {.file = "../../src/meta-native/meta-native.x",.function = "__377",.line = 0}; & _2367; })));
+  float _1534 = Var_float(Var_convert_at(x2c_func_value_argument(_1532, _1533, 0, 3355493), 3355493, ({ static const X2CErrorSite _2368 = {.file = "../../src/meta-native/meta-native.x",.function = "__377",.line = 0}; & _2368; })));
   return float_var(asinf(_1534));
   ;
 }
 
 static Var __378(Func _1535, const FuncArg * _1536){
-  double _1537 = Var_floating(Var_convert_at(x2c_func_value_argument(_1535, _1536, 0, 3356265), 3356265, ({ static const X2CErrorSite _2368 = {.file = "../../src/meta-native/meta-native.x",.function = "__378",.line = 0}; & _2368; })));
+  double _1537 = Var_floating(Var_convert_at(x2c_func_value_argument(_1535, _1536, 0, 3356265), 3356265, ({ static const X2CErrorSite _2369 = {.file = "../../src/meta-native/meta-native.x",.function = "__378",.line = 0}; & _2369; })));
   return double_var(asinh(_1537));
   ;
 }
 
 static Var __379(Func _1538, const FuncArg * _1539){
-  float _1540 = Var_float(Var_convert_at(x2c_func_value_argument(_1538, _1539, 0, 3355493), 3355493, ({ static const X2CErrorSite _2369 = {.file = "../../src/meta-native/meta-native.x",.function = "__379",.line = 0}; & _2369; })));
+  float _1540 = Var_float(Var_convert_at(x2c_func_value_argument(_1538, _1539, 0, 3355493), 3355493, ({ static const X2CErrorSite _2370 = {.file = "../../src/meta-native/meta-native.x",.function = "__379",.line = 0}; & _2370; })));
   return float_var(asinhf(_1540));
   ;
 }
 
 static Var __380(Func _1541, const FuncArg * _1542){
-  double _1543 = Var_floating(Var_convert_at(x2c_func_value_argument(_1541, _1542, 0, 3356265), 3356265, ({ static const X2CErrorSite _2370 = {.file = "../../src/meta-native/meta-native.x",.function = "__380",.line = 0}; & _2370; })));
+  double _1543 = Var_floating(Var_convert_at(x2c_func_value_argument(_1541, _1542, 0, 3356265), 3356265, ({ static const X2CErrorSite _2371 = {.file = "../../src/meta-native/meta-native.x",.function = "__380",.line = 0}; & _2371; })));
   return double_var(atan(_1543));
   ;
 }
 
 static Var __381(Func _1544, const FuncArg * _1545){
-  double _1546 = Var_floating(Var_convert_at(x2c_func_value_argument(_1544, _1545, 0, 3356265), 3356265, ({ static const X2CErrorSite _2371 = {.file = "../../src/meta-native/meta-native.x",.function = "__381",.line = 0}; & _2371; })));
-  double _1547 = Var_floating(Var_convert_at(x2c_func_value_argument(_1544, _1545, 1, 3356265), 3356265, ({ static const X2CErrorSite _2372 = {.file = "../../src/meta-native/meta-native.x",.function = "__381",.line = 0}; & _2372; })));
+  double _1546 = Var_floating(Var_convert_at(x2c_func_value_argument(_1544, _1545, 0, 3356265), 3356265, ({ static const X2CErrorSite _2372 = {.file = "../../src/meta-native/meta-native.x",.function = "__381",.line = 0}; & _2372; })));
+  double _1547 = Var_floating(Var_convert_at(x2c_func_value_argument(_1544, _1545, 1, 3356265), 3356265, ({ static const X2CErrorSite _2373 = {.file = "../../src/meta-native/meta-native.x",.function = "__381",.line = 0}; & _2373; })));
   return double_var(atan2(_1546, _1547));
   ;
 }
 
 static Var __382(Func _1548, const FuncArg * _1549){
-  float _1550 = Var_float(Var_convert_at(x2c_func_value_argument(_1548, _1549, 0, 3355493), 3355493, ({ static const X2CErrorSite _2373 = {.file = "../../src/meta-native/meta-native.x",.function = "__382",.line = 0}; & _2373; })));
-  float _1551 = Var_float(Var_convert_at(x2c_func_value_argument(_1548, _1549, 1, 3355493), 3355493, ({ static const X2CErrorSite _2374 = {.file = "../../src/meta-native/meta-native.x",.function = "__382",.line = 0}; & _2374; })));
+  float _1550 = Var_float(Var_convert_at(x2c_func_value_argument(_1548, _1549, 0, 3355493), 3355493, ({ static const X2CErrorSite _2374 = {.file = "../../src/meta-native/meta-native.x",.function = "__382",.line = 0}; & _2374; })));
+  float _1551 = Var_float(Var_convert_at(x2c_func_value_argument(_1548, _1549, 1, 3355493), 3355493, ({ static const X2CErrorSite _2375 = {.file = "../../src/meta-native/meta-native.x",.function = "__382",.line = 0}; & _2375; })));
   return float_var(atan2f(_1550, _1551));
   ;
 }
 
 static Var __383(Func _1552, const FuncArg * _1553){
-  float _1554 = Var_float(Var_convert_at(x2c_func_value_argument(_1552, _1553, 0, 3355493), 3355493, ({ static const X2CErrorSite _2375 = {.file = "../../src/meta-native/meta-native.x",.function = "__383",.line = 0}; & _2375; })));
+  float _1554 = Var_float(Var_convert_at(x2c_func_value_argument(_1552, _1553, 0, 3355493), 3355493, ({ static const X2CErrorSite _2376 = {.file = "../../src/meta-native/meta-native.x",.function = "__383",.line = 0}; & _2376; })));
   return float_var(atanf(_1554));
   ;
 }
 
 static Var __384(Func _1555, const FuncArg * _1556){
-  double _1557 = Var_floating(Var_convert_at(x2c_func_value_argument(_1555, _1556, 0, 3356265), 3356265, ({ static const X2CErrorSite _2376 = {.file = "../../src/meta-native/meta-native.x",.function = "__384",.line = 0}; & _2376; })));
+  double _1557 = Var_floating(Var_convert_at(x2c_func_value_argument(_1555, _1556, 0, 3356265), 3356265, ({ static const X2CErrorSite _2377 = {.file = "../../src/meta-native/meta-native.x",.function = "__384",.line = 0}; & _2377; })));
   return double_var(atanh(_1557));
   ;
 }
 
 static Var __385(Func _1558, const FuncArg * _1559){
-  float _1560 = Var_float(Var_convert_at(x2c_func_value_argument(_1558, _1559, 0, 3355493), 3355493, ({ static const X2CErrorSite _2377 = {.file = "../../src/meta-native/meta-native.x",.function = "__385",.line = 0}; & _2377; })));
+  float _1560 = Var_float(Var_convert_at(x2c_func_value_argument(_1558, _1559, 0, 3355493), 3355493, ({ static const X2CErrorSite _2378 = {.file = "../../src/meta-native/meta-native.x",.function = "__385",.line = 0}; & _2378; })));
   return float_var(atanhf(_1560));
   ;
 }
@@ -7989,418 +7995,418 @@ static Var __389(Func _1570, const FuncArg * _1571){
 }
 
 static Var __390(Func _1573, const FuncArg * _1574){
-  double _1575 = Var_floating(Var_convert_at(x2c_func_value_argument(_1573, _1574, 0, 3356265), 3356265, ({ static const X2CErrorSite _2378 = {.file = "../../src/meta-native/meta-native.x",.function = "__390",.line = 0}; & _2378; })));
+  double _1575 = Var_floating(Var_convert_at(x2c_func_value_argument(_1573, _1574, 0, 3356265), 3356265, ({ static const X2CErrorSite _2379 = {.file = "../../src/meta-native/meta-native.x",.function = "__390",.line = 0}; & _2379; })));
   return double_var(cbrt(_1575));
   ;
 }
 
 static Var __391(Func _1576, const FuncArg * _1577){
-  float _1578 = Var_float(Var_convert_at(x2c_func_value_argument(_1576, _1577, 0, 3355493), 3355493, ({ static const X2CErrorSite _2379 = {.file = "../../src/meta-native/meta-native.x",.function = "__391",.line = 0}; & _2379; })));
+  float _1578 = Var_float(Var_convert_at(x2c_func_value_argument(_1576, _1577, 0, 3355493), 3355493, ({ static const X2CErrorSite _2380 = {.file = "../../src/meta-native/meta-native.x",.function = "__391",.line = 0}; & _2380; })));
   return float_var(cbrtf(_1578));
   ;
 }
 
 static Var __392(Func _1579, const FuncArg * _1580){
-  double _1581 = Var_floating(Var_convert_at(x2c_func_value_argument(_1579, _1580, 0, 3356265), 3356265, ({ static const X2CErrorSite _2380 = {.file = "../../src/meta-native/meta-native.x",.function = "__392",.line = 0}; & _2380; })));
+  double _1581 = Var_floating(Var_convert_at(x2c_func_value_argument(_1579, _1580, 0, 3356265), 3356265, ({ static const X2CErrorSite _2381 = {.file = "../../src/meta-native/meta-native.x",.function = "__392",.line = 0}; & _2381; })));
   return double_var(ceil(_1581));
   ;
 }
 
 static Var __393(Func _1582, const FuncArg * _1583){
-  float _1584 = Var_float(Var_convert_at(x2c_func_value_argument(_1582, _1583, 0, 3355493), 3355493, ({ static const X2CErrorSite _2381 = {.file = "../../src/meta-native/meta-native.x",.function = "__393",.line = 0}; & _2381; })));
+  float _1584 = Var_float(Var_convert_at(x2c_func_value_argument(_1582, _1583, 0, 3355493), 3355493, ({ static const X2CErrorSite _2382 = {.file = "../../src/meta-native/meta-native.x",.function = "__393",.line = 0}; & _2382; })));
   return float_var(ceilf(_1584));
   ;
 }
 
 static Var __394(Func _1585, const FuncArg * _1586){
-  double _1587 = Var_floating(Var_convert_at(x2c_func_value_argument(_1585, _1586, 0, 3356265), 3356265, ({ static const X2CErrorSite _2382 = {.file = "../../src/meta-native/meta-native.x",.function = "__394",.line = 0}; & _2382; })));
-  double _1588 = Var_floating(Var_convert_at(x2c_func_value_argument(_1585, _1586, 1, 3356265), 3356265, ({ static const X2CErrorSite _2383 = {.file = "../../src/meta-native/meta-native.x",.function = "__394",.line = 0}; & _2383; })));
+  double _1587 = Var_floating(Var_convert_at(x2c_func_value_argument(_1585, _1586, 0, 3356265), 3356265, ({ static const X2CErrorSite _2383 = {.file = "../../src/meta-native/meta-native.x",.function = "__394",.line = 0}; & _2383; })));
+  double _1588 = Var_floating(Var_convert_at(x2c_func_value_argument(_1585, _1586, 1, 3356265), 3356265, ({ static const X2CErrorSite _2384 = {.file = "../../src/meta-native/meta-native.x",.function = "__394",.line = 0}; & _2384; })));
   return double_var(copysign(_1587, _1588));
   ;
 }
 
 static Var __395(Func _1589, const FuncArg * _1590){
-  float _1591 = Var_float(Var_convert_at(x2c_func_value_argument(_1589, _1590, 0, 3355493), 3355493, ({ static const X2CErrorSite _2384 = {.file = "../../src/meta-native/meta-native.x",.function = "__395",.line = 0}; & _2384; })));
-  float _1592 = Var_float(Var_convert_at(x2c_func_value_argument(_1589, _1590, 1, 3355493), 3355493, ({ static const X2CErrorSite _2385 = {.file = "../../src/meta-native/meta-native.x",.function = "__395",.line = 0}; & _2385; })));
+  float _1591 = Var_float(Var_convert_at(x2c_func_value_argument(_1589, _1590, 0, 3355493), 3355493, ({ static const X2CErrorSite _2385 = {.file = "../../src/meta-native/meta-native.x",.function = "__395",.line = 0}; & _2385; })));
+  float _1592 = Var_float(Var_convert_at(x2c_func_value_argument(_1589, _1590, 1, 3355493), 3355493, ({ static const X2CErrorSite _2386 = {.file = "../../src/meta-native/meta-native.x",.function = "__395",.line = 0}; & _2386; })));
   return float_var(copysignf(_1591, _1592));
   ;
 }
 
 static Var __396(Func _1593, const FuncArg * _1594){
-  double _1595 = Var_floating(Var_convert_at(x2c_func_value_argument(_1593, _1594, 0, 3356265), 3356265, ({ static const X2CErrorSite _2386 = {.file = "../../src/meta-native/meta-native.x",.function = "__396",.line = 0}; & _2386; })));
+  double _1595 = Var_floating(Var_convert_at(x2c_func_value_argument(_1593, _1594, 0, 3356265), 3356265, ({ static const X2CErrorSite _2387 = {.file = "../../src/meta-native/meta-native.x",.function = "__396",.line = 0}; & _2387; })));
   return double_var(cos(_1595));
   ;
 }
 
 static Var __397(Func _1596, const FuncArg * _1597){
-  float _1598 = Var_float(Var_convert_at(x2c_func_value_argument(_1596, _1597, 0, 3355493), 3355493, ({ static const X2CErrorSite _2387 = {.file = "../../src/meta-native/meta-native.x",.function = "__397",.line = 0}; & _2387; })));
+  float _1598 = Var_float(Var_convert_at(x2c_func_value_argument(_1596, _1597, 0, 3355493), 3355493, ({ static const X2CErrorSite _2388 = {.file = "../../src/meta-native/meta-native.x",.function = "__397",.line = 0}; & _2388; })));
   return float_var(cosf(_1598));
   ;
 }
 
 static Var __398(Func _1599, const FuncArg * _1600){
-  double _1601 = Var_floating(Var_convert_at(x2c_func_value_argument(_1599, _1600, 0, 3356265), 3356265, ({ static const X2CErrorSite _2388 = {.file = "../../src/meta-native/meta-native.x",.function = "__398",.line = 0}; & _2388; })));
+  double _1601 = Var_floating(Var_convert_at(x2c_func_value_argument(_1599, _1600, 0, 3356265), 3356265, ({ static const X2CErrorSite _2389 = {.file = "../../src/meta-native/meta-native.x",.function = "__398",.line = 0}; & _2389; })));
   return double_var(cosh(_1601));
   ;
 }
 
 static Var __399(Func _1602, const FuncArg * _1603){
-  float _1604 = Var_float(Var_convert_at(x2c_func_value_argument(_1602, _1603, 0, 3355493), 3355493, ({ static const X2CErrorSite _2389 = {.file = "../../src/meta-native/meta-native.x",.function = "__399",.line = 0}; & _2389; })));
+  float _1604 = Var_float(Var_convert_at(x2c_func_value_argument(_1602, _1603, 0, 3355493), 3355493, ({ static const X2CErrorSite _2390 = {.file = "../../src/meta-native/meta-native.x",.function = "__399",.line = 0}; & _2390; })));
   return float_var(coshf(_1604));
   ;
 }
 
 static Var __400(Func _1605, const FuncArg * _1606){
-  double _1607 = Var_floating(Var_convert_at(x2c_func_value_argument(_1605, _1606, 0, 3356265), 3356265, ({ static const X2CErrorSite _2390 = {.file = "../../src/meta-native/meta-native.x",.function = "__400",.line = 0}; & _2390; })));
+  double _1607 = Var_floating(Var_convert_at(x2c_func_value_argument(_1605, _1606, 0, 3356265), 3356265, ({ static const X2CErrorSite _2391 = {.file = "../../src/meta-native/meta-native.x",.function = "__400",.line = 0}; & _2391; })));
   return double_var(erf(_1607));
   ;
 }
 
 static Var __401(Func _1608, const FuncArg * _1609){
-  double _1610 = Var_floating(Var_convert_at(x2c_func_value_argument(_1608, _1609, 0, 3356265), 3356265, ({ static const X2CErrorSite _2391 = {.file = "../../src/meta-native/meta-native.x",.function = "__401",.line = 0}; & _2391; })));
+  double _1610 = Var_floating(Var_convert_at(x2c_func_value_argument(_1608, _1609, 0, 3356265), 3356265, ({ static const X2CErrorSite _2392 = {.file = "../../src/meta-native/meta-native.x",.function = "__401",.line = 0}; & _2392; })));
   return double_var(erfc(_1610));
   ;
 }
 
 static Var __402(Func _1611, const FuncArg * _1612){
-  float _1613 = Var_float(Var_convert_at(x2c_func_value_argument(_1611, _1612, 0, 3355493), 3355493, ({ static const X2CErrorSite _2392 = {.file = "../../src/meta-native/meta-native.x",.function = "__402",.line = 0}; & _2392; })));
+  float _1613 = Var_float(Var_convert_at(x2c_func_value_argument(_1611, _1612, 0, 3355493), 3355493, ({ static const X2CErrorSite _2393 = {.file = "../../src/meta-native/meta-native.x",.function = "__402",.line = 0}; & _2393; })));
   return float_var(erfcf(_1613));
   ;
 }
 
 static Var __403(Func _1614, const FuncArg * _1615){
-  float _1616 = Var_float(Var_convert_at(x2c_func_value_argument(_1614, _1615, 0, 3355493), 3355493, ({ static const X2CErrorSite _2393 = {.file = "../../src/meta-native/meta-native.x",.function = "__403",.line = 0}; & _2393; })));
+  float _1616 = Var_float(Var_convert_at(x2c_func_value_argument(_1614, _1615, 0, 3355493), 3355493, ({ static const X2CErrorSite _2394 = {.file = "../../src/meta-native/meta-native.x",.function = "__403",.line = 0}; & _2394; })));
   return float_var(erff(_1616));
   ;
 }
 
 static Var __404(Func _1617, const FuncArg * _1618){
-  double _1619 = Var_floating(Var_convert_at(x2c_func_value_argument(_1617, _1618, 0, 3356265), 3356265, ({ static const X2CErrorSite _2394 = {.file = "../../src/meta-native/meta-native.x",.function = "__404",.line = 0}; & _2394; })));
+  double _1619 = Var_floating(Var_convert_at(x2c_func_value_argument(_1617, _1618, 0, 3356265), 3356265, ({ static const X2CErrorSite _2395 = {.file = "../../src/meta-native/meta-native.x",.function = "__404",.line = 0}; & _2395; })));
   return double_var(exp(_1619));
   ;
 }
 
 static Var __405(Func _1620, const FuncArg * _1621){
-  double _1622 = Var_floating(Var_convert_at(x2c_func_value_argument(_1620, _1621, 0, 3356265), 3356265, ({ static const X2CErrorSite _2395 = {.file = "../../src/meta-native/meta-native.x",.function = "__405",.line = 0}; & _2395; })));
+  double _1622 = Var_floating(Var_convert_at(x2c_func_value_argument(_1620, _1621, 0, 3356265), 3356265, ({ static const X2CErrorSite _2396 = {.file = "../../src/meta-native/meta-native.x",.function = "__405",.line = 0}; & _2396; })));
   return double_var(exp2(_1622));
   ;
 }
 
 static Var __406(Func _1623, const FuncArg * _1624){
-  float _1625 = Var_float(Var_convert_at(x2c_func_value_argument(_1623, _1624, 0, 3355493), 3355493, ({ static const X2CErrorSite _2396 = {.file = "../../src/meta-native/meta-native.x",.function = "__406",.line = 0}; & _2396; })));
+  float _1625 = Var_float(Var_convert_at(x2c_func_value_argument(_1623, _1624, 0, 3355493), 3355493, ({ static const X2CErrorSite _2397 = {.file = "../../src/meta-native/meta-native.x",.function = "__406",.line = 0}; & _2397; })));
   return float_var(exp2f(_1625));
   ;
 }
 
 static Var __407(Func _1626, const FuncArg * _1627){
-  float _1628 = Var_float(Var_convert_at(x2c_func_value_argument(_1626, _1627, 0, 3355493), 3355493, ({ static const X2CErrorSite _2397 = {.file = "../../src/meta-native/meta-native.x",.function = "__407",.line = 0}; & _2397; })));
+  float _1628 = Var_float(Var_convert_at(x2c_func_value_argument(_1626, _1627, 0, 3355493), 3355493, ({ static const X2CErrorSite _2398 = {.file = "../../src/meta-native/meta-native.x",.function = "__407",.line = 0}; & _2398; })));
   return float_var(expf(_1628));
   ;
 }
 
 static Var __408(Func _1629, const FuncArg * _1630){
-  double _1631 = Var_floating(Var_convert_at(x2c_func_value_argument(_1629, _1630, 0, 3356265), 3356265, ({ static const X2CErrorSite _2398 = {.file = "../../src/meta-native/meta-native.x",.function = "__408",.line = 0}; & _2398; })));
+  double _1631 = Var_floating(Var_convert_at(x2c_func_value_argument(_1629, _1630, 0, 3356265), 3356265, ({ static const X2CErrorSite _2399 = {.file = "../../src/meta-native/meta-native.x",.function = "__408",.line = 0}; & _2399; })));
   return double_var(expm1(_1631));
   ;
 }
 
 static Var __409(Func _1632, const FuncArg * _1633){
-  float _1634 = Var_float(Var_convert_at(x2c_func_value_argument(_1632, _1633, 0, 3355493), 3355493, ({ static const X2CErrorSite _2399 = {.file = "../../src/meta-native/meta-native.x",.function = "__409",.line = 0}; & _2399; })));
+  float _1634 = Var_float(Var_convert_at(x2c_func_value_argument(_1632, _1633, 0, 3355493), 3355493, ({ static const X2CErrorSite _2400 = {.file = "../../src/meta-native/meta-native.x",.function = "__409",.line = 0}; & _2400; })));
   return float_var(expm1f(_1634));
   ;
 }
 
 static Var __410(Func _1635, const FuncArg * _1636){
-  double _1637 = Var_floating(Var_convert_at(x2c_func_value_argument(_1635, _1636, 0, 3356265), 3356265, ({ static const X2CErrorSite _2400 = {.file = "../../src/meta-native/meta-native.x",.function = "__410",.line = 0}; & _2400; })));
+  double _1637 = Var_floating(Var_convert_at(x2c_func_value_argument(_1635, _1636, 0, 3356265), 3356265, ({ static const X2CErrorSite _2401 = {.file = "../../src/meta-native/meta-native.x",.function = "__410",.line = 0}; & _2401; })));
   return double_var(fabs(_1637));
   ;
 }
 
 static Var __411(Func _1638, const FuncArg * _1639){
-  float _1640 = Var_float(Var_convert_at(x2c_func_value_argument(_1638, _1639, 0, 3355493), 3355493, ({ static const X2CErrorSite _2401 = {.file = "../../src/meta-native/meta-native.x",.function = "__411",.line = 0}; & _2401; })));
+  float _1640 = Var_float(Var_convert_at(x2c_func_value_argument(_1638, _1639, 0, 3355493), 3355493, ({ static const X2CErrorSite _2402 = {.file = "../../src/meta-native/meta-native.x",.function = "__411",.line = 0}; & _2402; })));
   return float_var(fabsf(_1640));
   ;
 }
 
 static Var __412(Func _1641, const FuncArg * _1642){
-  double _1643 = Var_floating(Var_convert_at(x2c_func_value_argument(_1641, _1642, 0, 3356265), 3356265, ({ static const X2CErrorSite _2402 = {.file = "../../src/meta-native/meta-native.x",.function = "__412",.line = 0}; & _2402; })));
-  double _1644 = Var_floating(Var_convert_at(x2c_func_value_argument(_1641, _1642, 1, 3356265), 3356265, ({ static const X2CErrorSite _2403 = {.file = "../../src/meta-native/meta-native.x",.function = "__412",.line = 0}; & _2403; })));
+  double _1643 = Var_floating(Var_convert_at(x2c_func_value_argument(_1641, _1642, 0, 3356265), 3356265, ({ static const X2CErrorSite _2403 = {.file = "../../src/meta-native/meta-native.x",.function = "__412",.line = 0}; & _2403; })));
+  double _1644 = Var_floating(Var_convert_at(x2c_func_value_argument(_1641, _1642, 1, 3356265), 3356265, ({ static const X2CErrorSite _2404 = {.file = "../../src/meta-native/meta-native.x",.function = "__412",.line = 0}; & _2404; })));
   return double_var(fdim(_1643, _1644));
   ;
 }
 
 static Var __413(Func _1645, const FuncArg * _1646){
-  float _1647 = Var_float(Var_convert_at(x2c_func_value_argument(_1645, _1646, 0, 3355493), 3355493, ({ static const X2CErrorSite _2404 = {.file = "../../src/meta-native/meta-native.x",.function = "__413",.line = 0}; & _2404; })));
-  float _1648 = Var_float(Var_convert_at(x2c_func_value_argument(_1645, _1646, 1, 3355493), 3355493, ({ static const X2CErrorSite _2405 = {.file = "../../src/meta-native/meta-native.x",.function = "__413",.line = 0}; & _2405; })));
+  float _1647 = Var_float(Var_convert_at(x2c_func_value_argument(_1645, _1646, 0, 3355493), 3355493, ({ static const X2CErrorSite _2405 = {.file = "../../src/meta-native/meta-native.x",.function = "__413",.line = 0}; & _2405; })));
+  float _1648 = Var_float(Var_convert_at(x2c_func_value_argument(_1645, _1646, 1, 3355493), 3355493, ({ static const X2CErrorSite _2406 = {.file = "../../src/meta-native/meta-native.x",.function = "__413",.line = 0}; & _2406; })));
   return float_var(fdimf(_1647, _1648));
   ;
 }
 
 static Var __414(Func _1649, const FuncArg * _1650){
-  double _1651 = Var_floating(Var_convert_at(x2c_func_value_argument(_1649, _1650, 0, 3356265), 3356265, ({ static const X2CErrorSite _2406 = {.file = "../../src/meta-native/meta-native.x",.function = "__414",.line = 0}; & _2406; })));
+  double _1651 = Var_floating(Var_convert_at(x2c_func_value_argument(_1649, _1650, 0, 3356265), 3356265, ({ static const X2CErrorSite _2407 = {.file = "../../src/meta-native/meta-native.x",.function = "__414",.line = 0}; & _2407; })));
   return double_var(floor(_1651));
   ;
 }
 
 static Var __415(Func _1652, const FuncArg * _1653){
-  float _1654 = Var_float(Var_convert_at(x2c_func_value_argument(_1652, _1653, 0, 3355493), 3355493, ({ static const X2CErrorSite _2407 = {.file = "../../src/meta-native/meta-native.x",.function = "__415",.line = 0}; & _2407; })));
+  float _1654 = Var_float(Var_convert_at(x2c_func_value_argument(_1652, _1653, 0, 3355493), 3355493, ({ static const X2CErrorSite _2408 = {.file = "../../src/meta-native/meta-native.x",.function = "__415",.line = 0}; & _2408; })));
   return float_var(floorf(_1654));
   ;
 }
 
 static Var __416(Func _1655, const FuncArg * _1656){
-  double _1657 = Var_floating(Var_convert_at(x2c_func_value_argument(_1655, _1656, 0, 3356265), 3356265, ({ static const X2CErrorSite _2408 = {.file = "../../src/meta-native/meta-native.x",.function = "__416",.line = 0}; & _2408; })));
-  double _1658 = Var_floating(Var_convert_at(x2c_func_value_argument(_1655, _1656, 1, 3356265), 3356265, ({ static const X2CErrorSite _2409 = {.file = "../../src/meta-native/meta-native.x",.function = "__416",.line = 0}; & _2409; })));
-  double _1659 = Var_floating(Var_convert_at(x2c_func_value_argument(_1655, _1656, 2, 3356265), 3356265, ({ static const X2CErrorSite _2410 = {.file = "../../src/meta-native/meta-native.x",.function = "__416",.line = 0}; & _2410; })));
+  double _1657 = Var_floating(Var_convert_at(x2c_func_value_argument(_1655, _1656, 0, 3356265), 3356265, ({ static const X2CErrorSite _2409 = {.file = "../../src/meta-native/meta-native.x",.function = "__416",.line = 0}; & _2409; })));
+  double _1658 = Var_floating(Var_convert_at(x2c_func_value_argument(_1655, _1656, 1, 3356265), 3356265, ({ static const X2CErrorSite _2410 = {.file = "../../src/meta-native/meta-native.x",.function = "__416",.line = 0}; & _2410; })));
+  double _1659 = Var_floating(Var_convert_at(x2c_func_value_argument(_1655, _1656, 2, 3356265), 3356265, ({ static const X2CErrorSite _2411 = {.file = "../../src/meta-native/meta-native.x",.function = "__416",.line = 0}; & _2411; })));
   return double_var(fma(_1657, _1658, _1659));
   ;
 }
 
 static Var __417(Func _1660, const FuncArg * _1661){
-  float _1662 = Var_float(Var_convert_at(x2c_func_value_argument(_1660, _1661, 0, 3355493), 3355493, ({ static const X2CErrorSite _2411 = {.file = "../../src/meta-native/meta-native.x",.function = "__417",.line = 0}; & _2411; })));
-  float _1663 = Var_float(Var_convert_at(x2c_func_value_argument(_1660, _1661, 1, 3355493), 3355493, ({ static const X2CErrorSite _2412 = {.file = "../../src/meta-native/meta-native.x",.function = "__417",.line = 0}; & _2412; })));
-  float _1664 = Var_float(Var_convert_at(x2c_func_value_argument(_1660, _1661, 2, 3355493), 3355493, ({ static const X2CErrorSite _2413 = {.file = "../../src/meta-native/meta-native.x",.function = "__417",.line = 0}; & _2413; })));
+  float _1662 = Var_float(Var_convert_at(x2c_func_value_argument(_1660, _1661, 0, 3355493), 3355493, ({ static const X2CErrorSite _2412 = {.file = "../../src/meta-native/meta-native.x",.function = "__417",.line = 0}; & _2412; })));
+  float _1663 = Var_float(Var_convert_at(x2c_func_value_argument(_1660, _1661, 1, 3355493), 3355493, ({ static const X2CErrorSite _2413 = {.file = "../../src/meta-native/meta-native.x",.function = "__417",.line = 0}; & _2413; })));
+  float _1664 = Var_float(Var_convert_at(x2c_func_value_argument(_1660, _1661, 2, 3355493), 3355493, ({ static const X2CErrorSite _2414 = {.file = "../../src/meta-native/meta-native.x",.function = "__417",.line = 0}; & _2414; })));
   return float_var(fmaf(_1662, _1663, _1664));
   ;
 }
 
 static Var __418(Func _1665, const FuncArg * _1666){
-  double _1667 = Var_floating(Var_convert_at(x2c_func_value_argument(_1665, _1666, 0, 3356265), 3356265, ({ static const X2CErrorSite _2414 = {.file = "../../src/meta-native/meta-native.x",.function = "__418",.line = 0}; & _2414; })));
-  double _1668 = Var_floating(Var_convert_at(x2c_func_value_argument(_1665, _1666, 1, 3356265), 3356265, ({ static const X2CErrorSite _2415 = {.file = "../../src/meta-native/meta-native.x",.function = "__418",.line = 0}; & _2415; })));
+  double _1667 = Var_floating(Var_convert_at(x2c_func_value_argument(_1665, _1666, 0, 3356265), 3356265, ({ static const X2CErrorSite _2415 = {.file = "../../src/meta-native/meta-native.x",.function = "__418",.line = 0}; & _2415; })));
+  double _1668 = Var_floating(Var_convert_at(x2c_func_value_argument(_1665, _1666, 1, 3356265), 3356265, ({ static const X2CErrorSite _2416 = {.file = "../../src/meta-native/meta-native.x",.function = "__418",.line = 0}; & _2416; })));
   return double_var(fmax(_1667, _1668));
   ;
 }
 
 static Var __419(Func _1669, const FuncArg * _1670){
-  float _1671 = Var_float(Var_convert_at(x2c_func_value_argument(_1669, _1670, 0, 3355493), 3355493, ({ static const X2CErrorSite _2416 = {.file = "../../src/meta-native/meta-native.x",.function = "__419",.line = 0}; & _2416; })));
-  float _1672 = Var_float(Var_convert_at(x2c_func_value_argument(_1669, _1670, 1, 3355493), 3355493, ({ static const X2CErrorSite _2417 = {.file = "../../src/meta-native/meta-native.x",.function = "__419",.line = 0}; & _2417; })));
+  float _1671 = Var_float(Var_convert_at(x2c_func_value_argument(_1669, _1670, 0, 3355493), 3355493, ({ static const X2CErrorSite _2417 = {.file = "../../src/meta-native/meta-native.x",.function = "__419",.line = 0}; & _2417; })));
+  float _1672 = Var_float(Var_convert_at(x2c_func_value_argument(_1669, _1670, 1, 3355493), 3355493, ({ static const X2CErrorSite _2418 = {.file = "../../src/meta-native/meta-native.x",.function = "__419",.line = 0}; & _2418; })));
   return float_var(fmaxf(_1671, _1672));
   ;
 }
 
 static Var __420(Func _1673, const FuncArg * _1674){
-  double _1675 = Var_floating(Var_convert_at(x2c_func_value_argument(_1673, _1674, 0, 3356265), 3356265, ({ static const X2CErrorSite _2418 = {.file = "../../src/meta-native/meta-native.x",.function = "__420",.line = 0}; & _2418; })));
-  double _1676 = Var_floating(Var_convert_at(x2c_func_value_argument(_1673, _1674, 1, 3356265), 3356265, ({ static const X2CErrorSite _2419 = {.file = "../../src/meta-native/meta-native.x",.function = "__420",.line = 0}; & _2419; })));
+  double _1675 = Var_floating(Var_convert_at(x2c_func_value_argument(_1673, _1674, 0, 3356265), 3356265, ({ static const X2CErrorSite _2419 = {.file = "../../src/meta-native/meta-native.x",.function = "__420",.line = 0}; & _2419; })));
+  double _1676 = Var_floating(Var_convert_at(x2c_func_value_argument(_1673, _1674, 1, 3356265), 3356265, ({ static const X2CErrorSite _2420 = {.file = "../../src/meta-native/meta-native.x",.function = "__420",.line = 0}; & _2420; })));
   return double_var(fmin(_1675, _1676));
   ;
 }
 
 static Var __421(Func _1677, const FuncArg * _1678){
-  float _1679 = Var_float(Var_convert_at(x2c_func_value_argument(_1677, _1678, 0, 3355493), 3355493, ({ static const X2CErrorSite _2420 = {.file = "../../src/meta-native/meta-native.x",.function = "__421",.line = 0}; & _2420; })));
-  float _1680 = Var_float(Var_convert_at(x2c_func_value_argument(_1677, _1678, 1, 3355493), 3355493, ({ static const X2CErrorSite _2421 = {.file = "../../src/meta-native/meta-native.x",.function = "__421",.line = 0}; & _2421; })));
+  float _1679 = Var_float(Var_convert_at(x2c_func_value_argument(_1677, _1678, 0, 3355493), 3355493, ({ static const X2CErrorSite _2421 = {.file = "../../src/meta-native/meta-native.x",.function = "__421",.line = 0}; & _2421; })));
+  float _1680 = Var_float(Var_convert_at(x2c_func_value_argument(_1677, _1678, 1, 3355493), 3355493, ({ static const X2CErrorSite _2422 = {.file = "../../src/meta-native/meta-native.x",.function = "__421",.line = 0}; & _2422; })));
   return float_var(fminf(_1679, _1680));
   ;
 }
 
 static Var __422(Func _1681, const FuncArg * _1682){
-  double _1683 = Var_floating(Var_convert_at(x2c_func_value_argument(_1681, _1682, 0, 3356265), 3356265, ({ static const X2CErrorSite _2422 = {.file = "../../src/meta-native/meta-native.x",.function = "__422",.line = 0}; & _2422; })));
-  double _1684 = Var_floating(Var_convert_at(x2c_func_value_argument(_1681, _1682, 1, 3356265), 3356265, ({ static const X2CErrorSite _2423 = {.file = "../../src/meta-native/meta-native.x",.function = "__422",.line = 0}; & _2423; })));
+  double _1683 = Var_floating(Var_convert_at(x2c_func_value_argument(_1681, _1682, 0, 3356265), 3356265, ({ static const X2CErrorSite _2423 = {.file = "../../src/meta-native/meta-native.x",.function = "__422",.line = 0}; & _2423; })));
+  double _1684 = Var_floating(Var_convert_at(x2c_func_value_argument(_1681, _1682, 1, 3356265), 3356265, ({ static const X2CErrorSite _2424 = {.file = "../../src/meta-native/meta-native.x",.function = "__422",.line = 0}; & _2424; })));
   return double_var(fmod(_1683, _1684));
   ;
 }
 
 static Var __423(Func _1685, const FuncArg * _1686){
-  float _1687 = Var_float(Var_convert_at(x2c_func_value_argument(_1685, _1686, 0, 3355493), 3355493, ({ static const X2CErrorSite _2424 = {.file = "../../src/meta-native/meta-native.x",.function = "__423",.line = 0}; & _2424; })));
-  float _1688 = Var_float(Var_convert_at(x2c_func_value_argument(_1685, _1686, 1, 3355493), 3355493, ({ static const X2CErrorSite _2425 = {.file = "../../src/meta-native/meta-native.x",.function = "__423",.line = 0}; & _2425; })));
+  float _1687 = Var_float(Var_convert_at(x2c_func_value_argument(_1685, _1686, 0, 3355493), 3355493, ({ static const X2CErrorSite _2425 = {.file = "../../src/meta-native/meta-native.x",.function = "__423",.line = 0}; & _2425; })));
+  float _1688 = Var_float(Var_convert_at(x2c_func_value_argument(_1685, _1686, 1, 3355493), 3355493, ({ static const X2CErrorSite _2426 = {.file = "../../src/meta-native/meta-native.x",.function = "__423",.line = 0}; & _2426; })));
   return float_var(fmodf(_1687, _1688));
   ;
 }
 
 static Var __424(Func _1689, const FuncArg * _1690){
-  double _1691 = Var_floating(Var_convert_at(x2c_func_value_argument(_1689, _1690, 0, 3356265), 3356265, ({ static const X2CErrorSite _2426 = {.file = "../../src/meta-native/meta-native.x",.function = "__424",.line = 0}; & _2426; })));
+  double _1691 = Var_floating(Var_convert_at(x2c_func_value_argument(_1689, _1690, 0, 3356265), 3356265, ({ static const X2CErrorSite _2427 = {.file = "../../src/meta-native/meta-native.x",.function = "__424",.line = 0}; & _2427; })));
   int * _1692 = Var_pointer(x2c_func_value_argument(_1689, _1690, 1, 442085973));
   return double_var(frexp(_1691, _1692));
   ;
 }
 
 static Var __425(Func _1693, const FuncArg * _1694){
-  float _1695 = Var_float(Var_convert_at(x2c_func_value_argument(_1693, _1694, 0, 3355493), 3355493, ({ static const X2CErrorSite _2427 = {.file = "../../src/meta-native/meta-native.x",.function = "__425",.line = 0}; & _2427; })));
+  float _1695 = Var_float(Var_convert_at(x2c_func_value_argument(_1693, _1694, 0, 3355493), 3355493, ({ static const X2CErrorSite _2428 = {.file = "../../src/meta-native/meta-native.x",.function = "__425",.line = 0}; & _2428; })));
   int * _1696 = Var_pointer(x2c_func_value_argument(_1693, _1694, 1, 442085973));
   return float_var(frexpf(_1695, _1696));
   ;
 }
 
 static Var __426(Func _1697, const FuncArg * _1698){
-  double _1699 = Var_floating(Var_convert_at(x2c_func_value_argument(_1697, _1698, 0, 3356265), 3356265, ({ static const X2CErrorSite _2428 = {.file = "../../src/meta-native/meta-native.x",.function = "__426",.line = 0}; & _2428; })));
-  double _1700 = Var_floating(Var_convert_at(x2c_func_value_argument(_1697, _1698, 1, 3356265), 3356265, ({ static const X2CErrorSite _2429 = {.file = "../../src/meta-native/meta-native.x",.function = "__426",.line = 0}; & _2429; })));
+  double _1699 = Var_floating(Var_convert_at(x2c_func_value_argument(_1697, _1698, 0, 3356265), 3356265, ({ static const X2CErrorSite _2429 = {.file = "../../src/meta-native/meta-native.x",.function = "__426",.line = 0}; & _2429; })));
+  double _1700 = Var_floating(Var_convert_at(x2c_func_value_argument(_1697, _1698, 1, 3356265), 3356265, ({ static const X2CErrorSite _2430 = {.file = "../../src/meta-native/meta-native.x",.function = "__426",.line = 0}; & _2430; })));
   return double_var(hypot(_1699, _1700));
   ;
 }
 
 static Var __427(Func _1701, const FuncArg * _1702){
-  float _1703 = Var_float(Var_convert_at(x2c_func_value_argument(_1701, _1702, 0, 3355493), 3355493, ({ static const X2CErrorSite _2430 = {.file = "../../src/meta-native/meta-native.x",.function = "__427",.line = 0}; & _2430; })));
-  float _1704 = Var_float(Var_convert_at(x2c_func_value_argument(_1701, _1702, 1, 3355493), 3355493, ({ static const X2CErrorSite _2431 = {.file = "../../src/meta-native/meta-native.x",.function = "__427",.line = 0}; & _2431; })));
+  float _1703 = Var_float(Var_convert_at(x2c_func_value_argument(_1701, _1702, 0, 3355493), 3355493, ({ static const X2CErrorSite _2431 = {.file = "../../src/meta-native/meta-native.x",.function = "__427",.line = 0}; & _2431; })));
+  float _1704 = Var_float(Var_convert_at(x2c_func_value_argument(_1701, _1702, 1, 3355493), 3355493, ({ static const X2CErrorSite _2432 = {.file = "../../src/meta-native/meta-native.x",.function = "__427",.line = 0}; & _2432; })));
   return float_var(hypotf(_1703, _1704));
   ;
 }
 
 static Var __428(Func _1705, const FuncArg * _1706){
-  double _1707 = Var_floating(Var_convert_at(x2c_func_value_argument(_1705, _1706, 0, 3356265), 3356265, ({ static const X2CErrorSite _2432 = {.file = "../../src/meta-native/meta-native.x",.function = "__428",.line = 0}; & _2432; })));
+  double _1707 = Var_floating(Var_convert_at(x2c_func_value_argument(_1705, _1706, 0, 3356265), 3356265, ({ static const X2CErrorSite _2433 = {.file = "../../src/meta-native/meta-native.x",.function = "__428",.line = 0}; & _2433; })));
   return int_var(ilogb(_1707));
   ;
 }
 
 static Var __429(Func _1708, const FuncArg * _1709){
-  float _1710 = Var_float(Var_convert_at(x2c_func_value_argument(_1708, _1709, 0, 3355493), 3355493, ({ static const X2CErrorSite _2433 = {.file = "../../src/meta-native/meta-native.x",.function = "__429",.line = 0}; & _2433; })));
+  float _1710 = Var_float(Var_convert_at(x2c_func_value_argument(_1708, _1709, 0, 3355493), 3355493, ({ static const X2CErrorSite _2434 = {.file = "../../src/meta-native/meta-native.x",.function = "__429",.line = 0}; & _2434; })));
   return int_var(ilogbf(_1710));
   ;
 }
 
 static Var __430(Func _1711, const FuncArg * _1712){
-  long _1713 = Var_long_at(x2c_func_value_argument(_1711, _1712, 0, 818062), ({ static const X2CErrorSite _2434 = {.file = "../../src/meta-native/meta-native.x",.function = "__430",.line = 0}; & _2434; }));
+  long _1713 = Var_long_at(x2c_func_value_argument(_1711, _1712, 0, 818062), ({ static const X2CErrorSite _2435 = {.file = "../../src/meta-native/meta-native.x",.function = "__430",.line = 0}; & _2435; }));
   return long_var(labs(_1713));
   ;
 }
 
 static Var __431(Func _1714, const FuncArg * _1715){
-  double _1716 = Var_floating(Var_convert_at(x2c_func_value_argument(_1714, _1715, 0, 3356265), 3356265, ({ static const X2CErrorSite _2435 = {.file = "../../src/meta-native/meta-native.x",.function = "__431",.line = 0}; & _2435; })));
-  int _1717 = Var_int(Var_convert_at(x2c_func_value_argument(_1714, _1715, 1, 3453797), 3453797, ({ static const X2CErrorSite _2436 = {.file = "../../src/meta-native/meta-native.x",.function = "__431",.line = 0}; & _2436; })));
+  double _1716 = Var_floating(Var_convert_at(x2c_func_value_argument(_1714, _1715, 0, 3356265), 3356265, ({ static const X2CErrorSite _2436 = {.file = "../../src/meta-native/meta-native.x",.function = "__431",.line = 0}; & _2436; })));
+  int _1717 = Var_int(Var_convert_at(x2c_func_value_argument(_1714, _1715, 1, 3453797), 3453797, ({ static const X2CErrorSite _2437 = {.file = "../../src/meta-native/meta-native.x",.function = "__431",.line = 0}; & _2437; })));
   return double_var(ldexp(_1716, _1717));
   ;
 }
 
 static Var __432(Func _1718, const FuncArg * _1719){
-  float _1720 = Var_float(Var_convert_at(x2c_func_value_argument(_1718, _1719, 0, 3355493), 3355493, ({ static const X2CErrorSite _2437 = {.file = "../../src/meta-native/meta-native.x",.function = "__432",.line = 0}; & _2437; })));
-  int _1721 = Var_int(Var_convert_at(x2c_func_value_argument(_1718, _1719, 1, 3453797), 3453797, ({ static const X2CErrorSite _2438 = {.file = "../../src/meta-native/meta-native.x",.function = "__432",.line = 0}; & _2438; })));
+  float _1720 = Var_float(Var_convert_at(x2c_func_value_argument(_1718, _1719, 0, 3355493), 3355493, ({ static const X2CErrorSite _2438 = {.file = "../../src/meta-native/meta-native.x",.function = "__432",.line = 0}; & _2438; })));
+  int _1721 = Var_int(Var_convert_at(x2c_func_value_argument(_1718, _1719, 1, 3453797), 3453797, ({ static const X2CErrorSite _2439 = {.file = "../../src/meta-native/meta-native.x",.function = "__432",.line = 0}; & _2439; })));
   return float_var(ldexpf(_1720, _1721));
   ;
 }
 
 static Var __433(Func _1722, const FuncArg * _1723){
-  double _1724 = Var_floating(Var_convert_at(x2c_func_value_argument(_1722, _1723, 0, 3356265), 3356265, ({ static const X2CErrorSite _2439 = {.file = "../../src/meta-native/meta-native.x",.function = "__433",.line = 0}; & _2439; })));
+  double _1724 = Var_floating(Var_convert_at(x2c_func_value_argument(_1722, _1723, 0, 3356265), 3356265, ({ static const X2CErrorSite _2440 = {.file = "../../src/meta-native/meta-native.x",.function = "__433",.line = 0}; & _2440; })));
   return double_var(lgamma(_1724));
   ;
 }
 
 static Var __434(Func _1725, const FuncArg * _1726){
-  float _1727 = Var_float(Var_convert_at(x2c_func_value_argument(_1725, _1726, 0, 3355493), 3355493, ({ static const X2CErrorSite _2440 = {.file = "../../src/meta-native/meta-native.x",.function = "__434",.line = 0}; & _2440; })));
+  float _1727 = Var_float(Var_convert_at(x2c_func_value_argument(_1725, _1726, 0, 3355493), 3355493, ({ static const X2CErrorSite _2441 = {.file = "../../src/meta-native/meta-native.x",.function = "__434",.line = 0}; & _2441; })));
   return float_var(lgammaf(_1727));
   ;
 }
 
 static Var __435(Func _1728, const FuncArg * _1729){
-  long long _1730 = Var_long_long_at(x2c_func_value_argument(_1728, _1729, 0, 25983886), ({ static const X2CErrorSite _2441 = {.file = "../../src/meta-native/meta-native.x",.function = "__435",.line = 0}; & _2441; }));
+  long long _1730 = Var_long_long_at(x2c_func_value_argument(_1728, _1729, 0, 25983886), ({ static const X2CErrorSite _2442 = {.file = "../../src/meta-native/meta-native.x",.function = "__435",.line = 0}; & _2442; }));
   return Var_box_long_long(llabs(_1730));
   ;
 }
 
 static Var __436(Func _1731, const FuncArg * _1732){
-  double _1733 = Var_floating(Var_convert_at(x2c_func_value_argument(_1731, _1732, 0, 3356265), 3356265, ({ static const X2CErrorSite _2442 = {.file = "../../src/meta-native/meta-native.x",.function = "__436",.line = 0}; & _2442; })));
+  double _1733 = Var_floating(Var_convert_at(x2c_func_value_argument(_1731, _1732, 0, 3356265), 3356265, ({ static const X2CErrorSite _2443 = {.file = "../../src/meta-native/meta-native.x",.function = "__436",.line = 0}; & _2443; })));
   return Var_box_long_long(llrint(_1733));
   ;
 }
 
 static Var __437(Func _1734, const FuncArg * _1735){
-  float _1736 = Var_float(Var_convert_at(x2c_func_value_argument(_1734, _1735, 0, 3355493), 3355493, ({ static const X2CErrorSite _2443 = {.file = "../../src/meta-native/meta-native.x",.function = "__437",.line = 0}; & _2443; })));
+  float _1736 = Var_float(Var_convert_at(x2c_func_value_argument(_1734, _1735, 0, 3355493), 3355493, ({ static const X2CErrorSite _2444 = {.file = "../../src/meta-native/meta-native.x",.function = "__437",.line = 0}; & _2444; })));
   return Var_box_long_long(llrintf(_1736));
   ;
 }
 
 static Var __438(Func _1737, const FuncArg * _1738){
-  double _1739 = Var_floating(Var_convert_at(x2c_func_value_argument(_1737, _1738, 0, 3356265), 3356265, ({ static const X2CErrorSite _2444 = {.file = "../../src/meta-native/meta-native.x",.function = "__438",.line = 0}; & _2444; })));
+  double _1739 = Var_floating(Var_convert_at(x2c_func_value_argument(_1737, _1738, 0, 3356265), 3356265, ({ static const X2CErrorSite _2445 = {.file = "../../src/meta-native/meta-native.x",.function = "__438",.line = 0}; & _2445; })));
   return Var_box_long_long(llround(_1739));
   ;
 }
 
 static Var __439(Func _1740, const FuncArg * _1741){
-  float _1742 = Var_float(Var_convert_at(x2c_func_value_argument(_1740, _1741, 0, 3355493), 3355493, ({ static const X2CErrorSite _2445 = {.file = "../../src/meta-native/meta-native.x",.function = "__439",.line = 0}; & _2445; })));
+  float _1742 = Var_float(Var_convert_at(x2c_func_value_argument(_1740, _1741, 0, 3355493), 3355493, ({ static const X2CErrorSite _2446 = {.file = "../../src/meta-native/meta-native.x",.function = "__439",.line = 0}; & _2446; })));
   return Var_box_long_long(llroundf(_1742));
   ;
 }
 
 static Var __440(Func _1743, const FuncArg * _1744){
-  double _1745 = Var_floating(Var_convert_at(x2c_func_value_argument(_1743, _1744, 0, 3356265), 3356265, ({ static const X2CErrorSite _2446 = {.file = "../../src/meta-native/meta-native.x",.function = "__440",.line = 0}; & _2446; })));
+  double _1745 = Var_floating(Var_convert_at(x2c_func_value_argument(_1743, _1744, 0, 3356265), 3356265, ({ static const X2CErrorSite _2447 = {.file = "../../src/meta-native/meta-native.x",.function = "__440",.line = 0}; & _2447; })));
   return double_var(log(_1745));
   ;
 }
 
 static Var __441(Func _1746, const FuncArg * _1747){
-  double _1748 = Var_floating(Var_convert_at(x2c_func_value_argument(_1746, _1747, 0, 3356265), 3356265, ({ static const X2CErrorSite _2447 = {.file = "../../src/meta-native/meta-native.x",.function = "__441",.line = 0}; & _2447; })));
+  double _1748 = Var_floating(Var_convert_at(x2c_func_value_argument(_1746, _1747, 0, 3356265), 3356265, ({ static const X2CErrorSite _2448 = {.file = "../../src/meta-native/meta-native.x",.function = "__441",.line = 0}; & _2448; })));
   return double_var(log10(_1748));
   ;
 }
 
 static Var __442(Func _1749, const FuncArg * _1750){
-  float _1751 = Var_float(Var_convert_at(x2c_func_value_argument(_1749, _1750, 0, 3355493), 3355493, ({ static const X2CErrorSite _2448 = {.file = "../../src/meta-native/meta-native.x",.function = "__442",.line = 0}; & _2448; })));
+  float _1751 = Var_float(Var_convert_at(x2c_func_value_argument(_1749, _1750, 0, 3355493), 3355493, ({ static const X2CErrorSite _2449 = {.file = "../../src/meta-native/meta-native.x",.function = "__442",.line = 0}; & _2449; })));
   return float_var(log10f(_1751));
   ;
 }
 
 static Var __443(Func _1752, const FuncArg * _1753){
-  double _1754 = Var_floating(Var_convert_at(x2c_func_value_argument(_1752, _1753, 0, 3356265), 3356265, ({ static const X2CErrorSite _2449 = {.file = "../../src/meta-native/meta-native.x",.function = "__443",.line = 0}; & _2449; })));
+  double _1754 = Var_floating(Var_convert_at(x2c_func_value_argument(_1752, _1753, 0, 3356265), 3356265, ({ static const X2CErrorSite _2450 = {.file = "../../src/meta-native/meta-native.x",.function = "__443",.line = 0}; & _2450; })));
   return double_var(log1p(_1754));
   ;
 }
 
 static Var __444(Func _1755, const FuncArg * _1756){
-  float _1757 = Var_float(Var_convert_at(x2c_func_value_argument(_1755, _1756, 0, 3355493), 3355493, ({ static const X2CErrorSite _2450 = {.file = "../../src/meta-native/meta-native.x",.function = "__444",.line = 0}; & _2450; })));
+  float _1757 = Var_float(Var_convert_at(x2c_func_value_argument(_1755, _1756, 0, 3355493), 3355493, ({ static const X2CErrorSite _2451 = {.file = "../../src/meta-native/meta-native.x",.function = "__444",.line = 0}; & _2451; })));
   return float_var(log1pf(_1757));
   ;
 }
 
 static Var __445(Func _1758, const FuncArg * _1759){
-  double _1760 = Var_floating(Var_convert_at(x2c_func_value_argument(_1758, _1759, 0, 3356265), 3356265, ({ static const X2CErrorSite _2451 = {.file = "../../src/meta-native/meta-native.x",.function = "__445",.line = 0}; & _2451; })));
+  double _1760 = Var_floating(Var_convert_at(x2c_func_value_argument(_1758, _1759, 0, 3356265), 3356265, ({ static const X2CErrorSite _2452 = {.file = "../../src/meta-native/meta-native.x",.function = "__445",.line = 0}; & _2452; })));
   return double_var(log2(_1760));
   ;
 }
 
 static Var __446(Func _1761, const FuncArg * _1762){
-  float _1763 = Var_float(Var_convert_at(x2c_func_value_argument(_1761, _1762, 0, 3355493), 3355493, ({ static const X2CErrorSite _2452 = {.file = "../../src/meta-native/meta-native.x",.function = "__446",.line = 0}; & _2452; })));
+  float _1763 = Var_float(Var_convert_at(x2c_func_value_argument(_1761, _1762, 0, 3355493), 3355493, ({ static const X2CErrorSite _2453 = {.file = "../../src/meta-native/meta-native.x",.function = "__446",.line = 0}; & _2453; })));
   return float_var(log2f(_1763));
   ;
 }
 
 static Var __447(Func _1764, const FuncArg * _1765){
-  double _1766 = Var_floating(Var_convert_at(x2c_func_value_argument(_1764, _1765, 0, 3356265), 3356265, ({ static const X2CErrorSite _2453 = {.file = "../../src/meta-native/meta-native.x",.function = "__447",.line = 0}; & _2453; })));
+  double _1766 = Var_floating(Var_convert_at(x2c_func_value_argument(_1764, _1765, 0, 3356265), 3356265, ({ static const X2CErrorSite _2454 = {.file = "../../src/meta-native/meta-native.x",.function = "__447",.line = 0}; & _2454; })));
   return double_var(logb(_1766));
   ;
 }
 
 static Var __448(Func _1767, const FuncArg * _1768){
-  float _1769 = Var_float(Var_convert_at(x2c_func_value_argument(_1767, _1768, 0, 3355493), 3355493, ({ static const X2CErrorSite _2454 = {.file = "../../src/meta-native/meta-native.x",.function = "__448",.line = 0}; & _2454; })));
+  float _1769 = Var_float(Var_convert_at(x2c_func_value_argument(_1767, _1768, 0, 3355493), 3355493, ({ static const X2CErrorSite _2455 = {.file = "../../src/meta-native/meta-native.x",.function = "__448",.line = 0}; & _2455; })));
   return float_var(logbf(_1769));
   ;
 }
 
 static Var __449(Func _1770, const FuncArg * _1771){
-  float _1772 = Var_float(Var_convert_at(x2c_func_value_argument(_1770, _1771, 0, 3355493), 3355493, ({ static const X2CErrorSite _2455 = {.file = "../../src/meta-native/meta-native.x",.function = "__449",.line = 0}; & _2455; })));
+  float _1772 = Var_float(Var_convert_at(x2c_func_value_argument(_1770, _1771, 0, 3355493), 3355493, ({ static const X2CErrorSite _2456 = {.file = "../../src/meta-native/meta-native.x",.function = "__449",.line = 0}; & _2456; })));
   return float_var(logf(_1772));
   ;
 }
 
 static Var __450(Func _1773, const FuncArg * _1774){
-  double _1775 = Var_floating(Var_convert_at(x2c_func_value_argument(_1773, _1774, 0, 3356265), 3356265, ({ static const X2CErrorSite _2456 = {.file = "../../src/meta-native/meta-native.x",.function = "__450",.line = 0}; & _2456; })));
+  double _1775 = Var_floating(Var_convert_at(x2c_func_value_argument(_1773, _1774, 0, 3356265), 3356265, ({ static const X2CErrorSite _2457 = {.file = "../../src/meta-native/meta-native.x",.function = "__450",.line = 0}; & _2457; })));
   return long_var(lrint(_1775));
   ;
 }
 
 static Var __451(Func _1776, const FuncArg * _1777){
-  float _1778 = Var_float(Var_convert_at(x2c_func_value_argument(_1776, _1777, 0, 3355493), 3355493, ({ static const X2CErrorSite _2457 = {.file = "../../src/meta-native/meta-native.x",.function = "__451",.line = 0}; & _2457; })));
+  float _1778 = Var_float(Var_convert_at(x2c_func_value_argument(_1776, _1777, 0, 3355493), 3355493, ({ static const X2CErrorSite _2458 = {.file = "../../src/meta-native/meta-native.x",.function = "__451",.line = 0}; & _2458; })));
   return long_var(lrintf(_1778));
   ;
 }
 
 static Var __452(Func _1779, const FuncArg * _1780){
-  double _1781 = Var_floating(Var_convert_at(x2c_func_value_argument(_1779, _1780, 0, 3356265), 3356265, ({ static const X2CErrorSite _2458 = {.file = "../../src/meta-native/meta-native.x",.function = "__452",.line = 0}; & _2458; })));
+  double _1781 = Var_floating(Var_convert_at(x2c_func_value_argument(_1779, _1780, 0, 3356265), 3356265, ({ static const X2CErrorSite _2459 = {.file = "../../src/meta-native/meta-native.x",.function = "__452",.line = 0}; & _2459; })));
   return long_var(lround(_1781));
   ;
 }
 
 static Var __453(Func _1782, const FuncArg * _1783){
-  float _1784 = Var_float(Var_convert_at(x2c_func_value_argument(_1782, _1783, 0, 3355493), 3355493, ({ static const X2CErrorSite _2459 = {.file = "../../src/meta-native/meta-native.x",.function = "__453",.line = 0}; & _2459; })));
+  float _1784 = Var_float(Var_convert_at(x2c_func_value_argument(_1782, _1783, 0, 3355493), 3355493, ({ static const X2CErrorSite _2460 = {.file = "../../src/meta-native/meta-native.x",.function = "__453",.line = 0}; & _2460; })));
   return long_var(lroundf(_1784));
   ;
 }
 
 static Var __454(Func _1785, const FuncArg * _1786){
-  double _1787 = Var_floating(Var_convert_at(x2c_func_value_argument(_1785, _1786, 0, 3356265), 3356265, ({ static const X2CErrorSite _2460 = {.file = "../../src/meta-native/meta-native.x",.function = "__454",.line = 0}; & _2460; })));
+  double _1787 = Var_floating(Var_convert_at(x2c_func_value_argument(_1785, _1786, 0, 3356265), 3356265, ({ static const X2CErrorSite _2461 = {.file = "../../src/meta-native/meta-native.x",.function = "__454",.line = 0}; & _2461; })));
   double * _1788 = Var_pointer(x2c_func_value_argument(_1785, _1786, 1, 429601877));
   return double_var(modf(_1787, _1788));
   ;
 }
 
 static Var __455(Func _1789, const FuncArg * _1790){
-  float _1791 = Var_float(Var_convert_at(x2c_func_value_argument(_1789, _1790, 0, 3355493), 3355493, ({ static const X2CErrorSite _2461 = {.file = "../../src/meta-native/meta-native.x",.function = "__455",.line = 0}; & _2461; })));
+  float _1791 = Var_float(Var_convert_at(x2c_func_value_argument(_1789, _1790, 0, 3355493), 3355493, ({ static const X2CErrorSite _2462 = {.file = "../../src/meta-native/meta-native.x",.function = "__455",.line = 0}; & _2462; })));
   float * _1792 = Var_pointer(x2c_func_value_argument(_1789, _1790, 1, 429503061));
   return float_var(modff(_1791, _1792));
   ;
@@ -8419,182 +8425,182 @@ static Var __457(Func _1796, const FuncArg * _1797){
 }
 
 static Var __458(Func _1799, const FuncArg * _1800){
-  double _1801 = Var_floating(Var_convert_at(x2c_func_value_argument(_1799, _1800, 0, 3356265), 3356265, ({ static const X2CErrorSite _2462 = {.file = "../../src/meta-native/meta-native.x",.function = "__458",.line = 0}; & _2462; })));
+  double _1801 = Var_floating(Var_convert_at(x2c_func_value_argument(_1799, _1800, 0, 3356265), 3356265, ({ static const X2CErrorSite _2463 = {.file = "../../src/meta-native/meta-native.x",.function = "__458",.line = 0}; & _2463; })));
   return double_var(nearbyint(_1801));
   ;
 }
 
 static Var __459(Func _1802, const FuncArg * _1803){
-  float _1804 = Var_float(Var_convert_at(x2c_func_value_argument(_1802, _1803, 0, 3355493), 3355493, ({ static const X2CErrorSite _2463 = {.file = "../../src/meta-native/meta-native.x",.function = "__459",.line = 0}; & _2463; })));
+  float _1804 = Var_float(Var_convert_at(x2c_func_value_argument(_1802, _1803, 0, 3355493), 3355493, ({ static const X2CErrorSite _2464 = {.file = "../../src/meta-native/meta-native.x",.function = "__459",.line = 0}; & _2464; })));
   return float_var(nearbyintf(_1804));
   ;
 }
 
 static Var __460(Func _1805, const FuncArg * _1806){
-  double _1807 = Var_floating(Var_convert_at(x2c_func_value_argument(_1805, _1806, 0, 3356265), 3356265, ({ static const X2CErrorSite _2464 = {.file = "../../src/meta-native/meta-native.x",.function = "__460",.line = 0}; & _2464; })));
-  double _1808 = Var_floating(Var_convert_at(x2c_func_value_argument(_1805, _1806, 1, 3356265), 3356265, ({ static const X2CErrorSite _2465 = {.file = "../../src/meta-native/meta-native.x",.function = "__460",.line = 0}; & _2465; })));
+  double _1807 = Var_floating(Var_convert_at(x2c_func_value_argument(_1805, _1806, 0, 3356265), 3356265, ({ static const X2CErrorSite _2465 = {.file = "../../src/meta-native/meta-native.x",.function = "__460",.line = 0}; & _2465; })));
+  double _1808 = Var_floating(Var_convert_at(x2c_func_value_argument(_1805, _1806, 1, 3356265), 3356265, ({ static const X2CErrorSite _2466 = {.file = "../../src/meta-native/meta-native.x",.function = "__460",.line = 0}; & _2466; })));
   return double_var(nextafter(_1807, _1808));
   ;
 }
 
 static Var __461(Func _1809, const FuncArg * _1810){
-  float _1811 = Var_float(Var_convert_at(x2c_func_value_argument(_1809, _1810, 0, 3355493), 3355493, ({ static const X2CErrorSite _2466 = {.file = "../../src/meta-native/meta-native.x",.function = "__461",.line = 0}; & _2466; })));
-  float _1812 = Var_float(Var_convert_at(x2c_func_value_argument(_1809, _1810, 1, 3355493), 3355493, ({ static const X2CErrorSite _2467 = {.file = "../../src/meta-native/meta-native.x",.function = "__461",.line = 0}; & _2467; })));
+  float _1811 = Var_float(Var_convert_at(x2c_func_value_argument(_1809, _1810, 0, 3355493), 3355493, ({ static const X2CErrorSite _2467 = {.file = "../../src/meta-native/meta-native.x",.function = "__461",.line = 0}; & _2467; })));
+  float _1812 = Var_float(Var_convert_at(x2c_func_value_argument(_1809, _1810, 1, 3355493), 3355493, ({ static const X2CErrorSite _2468 = {.file = "../../src/meta-native/meta-native.x",.function = "__461",.line = 0}; & _2468; })));
   return float_var(nextafterf(_1811, _1812));
   ;
 }
 
 static Var __462(Func _1813, const FuncArg * _1814){
-  double _1815 = Var_floating(Var_convert_at(x2c_func_value_argument(_1813, _1814, 0, 3356265), 3356265, ({ static const X2CErrorSite _2468 = {.file = "../../src/meta-native/meta-native.x",.function = "__462",.line = 0}; & _2468; })));
-  long double _1816 = Var_long_double_at(x2c_func_value_argument(_1813, _1814, 1, 26071077642), ({ static const X2CErrorSite _2469 = {.file = "../../src/meta-native/meta-native.x",.function = "__462",.line = 0}; & _2469; }));
+  double _1815 = Var_floating(Var_convert_at(x2c_func_value_argument(_1813, _1814, 0, 3356265), 3356265, ({ static const X2CErrorSite _2469 = {.file = "../../src/meta-native/meta-native.x",.function = "__462",.line = 0}; & _2469; })));
+  long double _1816 = Var_long_double_at(x2c_func_value_argument(_1813, _1814, 1, 26071077642), ({ static const X2CErrorSite _2470 = {.file = "../../src/meta-native/meta-native.x",.function = "__462",.line = 0}; & _2470; }));
   return double_var(nexttoward(_1815, _1816));
   ;
 }
 
 static Var __463(Func _1817, const FuncArg * _1818){
-  float _1819 = Var_float(Var_convert_at(x2c_func_value_argument(_1817, _1818, 0, 3355493), 3355493, ({ static const X2CErrorSite _2470 = {.file = "../../src/meta-native/meta-native.x",.function = "__463",.line = 0}; & _2470; })));
-  long double _1820 = Var_long_double_at(x2c_func_value_argument(_1817, _1818, 1, 26071077642), ({ static const X2CErrorSite _2471 = {.file = "../../src/meta-native/meta-native.x",.function = "__463",.line = 0}; & _2471; }));
+  float _1819 = Var_float(Var_convert_at(x2c_func_value_argument(_1817, _1818, 0, 3355493), 3355493, ({ static const X2CErrorSite _2471 = {.file = "../../src/meta-native/meta-native.x",.function = "__463",.line = 0}; & _2471; })));
+  long double _1820 = Var_long_double_at(x2c_func_value_argument(_1817, _1818, 1, 26071077642), ({ static const X2CErrorSite _2472 = {.file = "../../src/meta-native/meta-native.x",.function = "__463",.line = 0}; & _2472; }));
   return float_var(nexttowardf(_1819, _1820));
   ;
 }
 
 static Var __464(Func _1821, const FuncArg * _1822){
-  double _1823 = Var_floating(Var_convert_at(x2c_func_value_argument(_1821, _1822, 0, 3356265), 3356265, ({ static const X2CErrorSite _2472 = {.file = "../../src/meta-native/meta-native.x",.function = "__464",.line = 0}; & _2472; })));
-  double _1824 = Var_floating(Var_convert_at(x2c_func_value_argument(_1821, _1822, 1, 3356265), 3356265, ({ static const X2CErrorSite _2473 = {.file = "../../src/meta-native/meta-native.x",.function = "__464",.line = 0}; & _2473; })));
+  double _1823 = Var_floating(Var_convert_at(x2c_func_value_argument(_1821, _1822, 0, 3356265), 3356265, ({ static const X2CErrorSite _2473 = {.file = "../../src/meta-native/meta-native.x",.function = "__464",.line = 0}; & _2473; })));
+  double _1824 = Var_floating(Var_convert_at(x2c_func_value_argument(_1821, _1822, 1, 3356265), 3356265, ({ static const X2CErrorSite _2474 = {.file = "../../src/meta-native/meta-native.x",.function = "__464",.line = 0}; & _2474; })));
   return double_var(pow(_1823, _1824));
   ;
 }
 
 static Var __465(Func _1825, const FuncArg * _1826){
-  float _1827 = Var_float(Var_convert_at(x2c_func_value_argument(_1825, _1826, 0, 3355493), 3355493, ({ static const X2CErrorSite _2474 = {.file = "../../src/meta-native/meta-native.x",.function = "__465",.line = 0}; & _2474; })));
-  float _1828 = Var_float(Var_convert_at(x2c_func_value_argument(_1825, _1826, 1, 3355493), 3355493, ({ static const X2CErrorSite _2475 = {.file = "../../src/meta-native/meta-native.x",.function = "__465",.line = 0}; & _2475; })));
+  float _1827 = Var_float(Var_convert_at(x2c_func_value_argument(_1825, _1826, 0, 3355493), 3355493, ({ static const X2CErrorSite _2475 = {.file = "../../src/meta-native/meta-native.x",.function = "__465",.line = 0}; & _2475; })));
+  float _1828 = Var_float(Var_convert_at(x2c_func_value_argument(_1825, _1826, 1, 3355493), 3355493, ({ static const X2CErrorSite _2476 = {.file = "../../src/meta-native/meta-native.x",.function = "__465",.line = 0}; & _2476; })));
   return float_var(powf(_1827, _1828));
   ;
 }
 
 static Var __466(Func _1829, const FuncArg * _1830){
-  int _1831 = Var_int(Var_convert_at(x2c_func_value_argument(_1829, _1830, 0, 3453797), 3453797, ({ static const X2CErrorSite _2476 = {.file = "../../src/meta-native/meta-native.x",.function = "__466",.line = 0}; & _2476; })));
-  int _1832 = Var_int(Var_convert_at(x2c_func_value_argument(_1829, _1830, 1, 3453797), 3453797, ({ static const X2CErrorSite _2477 = {.file = "../../src/meta-native/meta-native.x",.function = "__466",.line = 0}; & _2477; })));
-  int _1833 = Var_int(Var_convert_at(x2c_func_value_argument(_1829, _1830, 2, 3453797), 3453797, ({ static const X2CErrorSite _2478 = {.file = "../../src/meta-native/meta-native.x",.function = "__466",.line = 0}; & _2478; })));
+  int _1831 = Var_int(Var_convert_at(x2c_func_value_argument(_1829, _1830, 0, 3453797), 3453797, ({ static const X2CErrorSite _2477 = {.file = "../../src/meta-native/meta-native.x",.function = "__466",.line = 0}; & _2477; })));
+  int _1832 = Var_int(Var_convert_at(x2c_func_value_argument(_1829, _1830, 1, 3453797), 3453797, ({ static const X2CErrorSite _2478 = {.file = "../../src/meta-native/meta-native.x",.function = "__466",.line = 0}; & _2478; })));
+  int _1833 = Var_int(Var_convert_at(x2c_func_value_argument(_1829, _1830, 2, 3453797), 3453797, ({ static const X2CErrorSite _2479 = {.file = "../../src/meta-native/meta-native.x",.function = "__466",.line = 0}; & _2479; })));
   Iter _1834 = Var_iter_payload(x2c_func_value_argument(_1829, _1830, 3, 631140));
   return Iter_var(range(_1831, _1832, _1833, _1834));
   ;
 }
 
 static Var __467(Func _1835, const FuncArg * _1836){
-  double _1837 = Var_floating(Var_convert_at(x2c_func_value_argument(_1835, _1836, 0, 3356265), 3356265, ({ static const X2CErrorSite _2479 = {.file = "../../src/meta-native/meta-native.x",.function = "__467",.line = 0}; & _2479; })));
-  double _1838 = Var_floating(Var_convert_at(x2c_func_value_argument(_1835, _1836, 1, 3356265), 3356265, ({ static const X2CErrorSite _2480 = {.file = "../../src/meta-native/meta-native.x",.function = "__467",.line = 0}; & _2480; })));
+  double _1837 = Var_floating(Var_convert_at(x2c_func_value_argument(_1835, _1836, 0, 3356265), 3356265, ({ static const X2CErrorSite _2480 = {.file = "../../src/meta-native/meta-native.x",.function = "__467",.line = 0}; & _2480; })));
+  double _1838 = Var_floating(Var_convert_at(x2c_func_value_argument(_1835, _1836, 1, 3356265), 3356265, ({ static const X2CErrorSite _2481 = {.file = "../../src/meta-native/meta-native.x",.function = "__467",.line = 0}; & _2481; })));
   return double_var(remainder(_1837, _1838));
   ;
 }
 
 static Var __468(Func _1839, const FuncArg * _1840){
-  float _1841 = Var_float(Var_convert_at(x2c_func_value_argument(_1839, _1840, 0, 3355493), 3355493, ({ static const X2CErrorSite _2481 = {.file = "../../src/meta-native/meta-native.x",.function = "__468",.line = 0}; & _2481; })));
-  float _1842 = Var_float(Var_convert_at(x2c_func_value_argument(_1839, _1840, 1, 3355493), 3355493, ({ static const X2CErrorSite _2482 = {.file = "../../src/meta-native/meta-native.x",.function = "__468",.line = 0}; & _2482; })));
+  float _1841 = Var_float(Var_convert_at(x2c_func_value_argument(_1839, _1840, 0, 3355493), 3355493, ({ static const X2CErrorSite _2482 = {.file = "../../src/meta-native/meta-native.x",.function = "__468",.line = 0}; & _2482; })));
+  float _1842 = Var_float(Var_convert_at(x2c_func_value_argument(_1839, _1840, 1, 3355493), 3355493, ({ static const X2CErrorSite _2483 = {.file = "../../src/meta-native/meta-native.x",.function = "__468",.line = 0}; & _2483; })));
   return float_var(remainderf(_1841, _1842));
   ;
 }
 
 static Var __469(Func _1843, const FuncArg * _1844){
-  double _1845 = Var_floating(Var_convert_at(x2c_func_value_argument(_1843, _1844, 0, 3356265), 3356265, ({ static const X2CErrorSite _2483 = {.file = "../../src/meta-native/meta-native.x",.function = "__469",.line = 0}; & _2483; })));
-  double _1846 = Var_floating(Var_convert_at(x2c_func_value_argument(_1843, _1844, 1, 3356265), 3356265, ({ static const X2CErrorSite _2484 = {.file = "../../src/meta-native/meta-native.x",.function = "__469",.line = 0}; & _2484; })));
+  double _1845 = Var_floating(Var_convert_at(x2c_func_value_argument(_1843, _1844, 0, 3356265), 3356265, ({ static const X2CErrorSite _2484 = {.file = "../../src/meta-native/meta-native.x",.function = "__469",.line = 0}; & _2484; })));
+  double _1846 = Var_floating(Var_convert_at(x2c_func_value_argument(_1843, _1844, 1, 3356265), 3356265, ({ static const X2CErrorSite _2485 = {.file = "../../src/meta-native/meta-native.x",.function = "__469",.line = 0}; & _2485; })));
   int * _1847 = Var_pointer(x2c_func_value_argument(_1843, _1844, 2, 442085973));
   return double_var(remquo(_1845, _1846, _1847));
   ;
 }
 
 static Var __470(Func _1848, const FuncArg * _1849){
-  float _1850 = Var_float(Var_convert_at(x2c_func_value_argument(_1848, _1849, 0, 3355493), 3355493, ({ static const X2CErrorSite _2485 = {.file = "../../src/meta-native/meta-native.x",.function = "__470",.line = 0}; & _2485; })));
-  float _1851 = Var_float(Var_convert_at(x2c_func_value_argument(_1848, _1849, 1, 3355493), 3355493, ({ static const X2CErrorSite _2486 = {.file = "../../src/meta-native/meta-native.x",.function = "__470",.line = 0}; & _2486; })));
+  float _1850 = Var_float(Var_convert_at(x2c_func_value_argument(_1848, _1849, 0, 3355493), 3355493, ({ static const X2CErrorSite _2486 = {.file = "../../src/meta-native/meta-native.x",.function = "__470",.line = 0}; & _2486; })));
+  float _1851 = Var_float(Var_convert_at(x2c_func_value_argument(_1848, _1849, 1, 3355493), 3355493, ({ static const X2CErrorSite _2487 = {.file = "../../src/meta-native/meta-native.x",.function = "__470",.line = 0}; & _2487; })));
   int * _1852 = Var_pointer(x2c_func_value_argument(_1848, _1849, 2, 442085973));
   return float_var(remquof(_1850, _1851, _1852));
   ;
 }
 
 static Var __471(Func _1853, const FuncArg * _1854){
-  double _1855 = Var_floating(Var_convert_at(x2c_func_value_argument(_1853, _1854, 0, 3356265), 3356265, ({ static const X2CErrorSite _2487 = {.file = "../../src/meta-native/meta-native.x",.function = "__471",.line = 0}; & _2487; })));
+  double _1855 = Var_floating(Var_convert_at(x2c_func_value_argument(_1853, _1854, 0, 3356265), 3356265, ({ static const X2CErrorSite _2488 = {.file = "../../src/meta-native/meta-native.x",.function = "__471",.line = 0}; & _2488; })));
   return double_var(rint(_1855));
   ;
 }
 
 static Var __472(Func _1856, const FuncArg * _1857){
-  float _1858 = Var_float(Var_convert_at(x2c_func_value_argument(_1856, _1857, 0, 3355493), 3355493, ({ static const X2CErrorSite _2488 = {.file = "../../src/meta-native/meta-native.x",.function = "__472",.line = 0}; & _2488; })));
+  float _1858 = Var_float(Var_convert_at(x2c_func_value_argument(_1856, _1857, 0, 3355493), 3355493, ({ static const X2CErrorSite _2489 = {.file = "../../src/meta-native/meta-native.x",.function = "__472",.line = 0}; & _2489; })));
   return float_var(rintf(_1858));
   ;
 }
 
 static Var __473(Func _1859, const FuncArg * _1860){
-  double _1861 = Var_floating(Var_convert_at(x2c_func_value_argument(_1859, _1860, 0, 3356265), 3356265, ({ static const X2CErrorSite _2489 = {.file = "../../src/meta-native/meta-native.x",.function = "__473",.line = 0}; & _2489; })));
+  double _1861 = Var_floating(Var_convert_at(x2c_func_value_argument(_1859, _1860, 0, 3356265), 3356265, ({ static const X2CErrorSite _2490 = {.file = "../../src/meta-native/meta-native.x",.function = "__473",.line = 0}; & _2490; })));
   return double_var(round(_1861));
   ;
 }
 
 static Var __474(Func _1862, const FuncArg * _1863){
-  float _1864 = Var_float(Var_convert_at(x2c_func_value_argument(_1862, _1863, 0, 3355493), 3355493, ({ static const X2CErrorSite _2490 = {.file = "../../src/meta-native/meta-native.x",.function = "__474",.line = 0}; & _2490; })));
+  float _1864 = Var_float(Var_convert_at(x2c_func_value_argument(_1862, _1863, 0, 3355493), 3355493, ({ static const X2CErrorSite _2491 = {.file = "../../src/meta-native/meta-native.x",.function = "__474",.line = 0}; & _2491; })));
   return float_var(roundf(_1864));
   ;
 }
 
 static Var __475(Func _1865, const FuncArg * _1866){
-  double _1867 = Var_floating(Var_convert_at(x2c_func_value_argument(_1865, _1866, 0, 3356265), 3356265, ({ static const X2CErrorSite _2491 = {.file = "../../src/meta-native/meta-native.x",.function = "__475",.line = 0}; & _2491; })));
-  long _1868 = Var_long_at(x2c_func_value_argument(_1865, _1866, 1, 818062), ({ static const X2CErrorSite _2492 = {.file = "../../src/meta-native/meta-native.x",.function = "__475",.line = 0}; & _2492; }));
+  double _1867 = Var_floating(Var_convert_at(x2c_func_value_argument(_1865, _1866, 0, 3356265), 3356265, ({ static const X2CErrorSite _2492 = {.file = "../../src/meta-native/meta-native.x",.function = "__475",.line = 0}; & _2492; })));
+  long _1868 = Var_long_at(x2c_func_value_argument(_1865, _1866, 1, 818062), ({ static const X2CErrorSite _2493 = {.file = "../../src/meta-native/meta-native.x",.function = "__475",.line = 0}; & _2493; }));
   return double_var(scalbln(_1867, _1868));
   ;
 }
 
 static Var __476(Func _1869, const FuncArg * _1870){
-  float _1871 = Var_float(Var_convert_at(x2c_func_value_argument(_1869, _1870, 0, 3355493), 3355493, ({ static const X2CErrorSite _2493 = {.file = "../../src/meta-native/meta-native.x",.function = "__476",.line = 0}; & _2493; })));
-  long _1872 = Var_long_at(x2c_func_value_argument(_1869, _1870, 1, 818062), ({ static const X2CErrorSite _2494 = {.file = "../../src/meta-native/meta-native.x",.function = "__476",.line = 0}; & _2494; }));
+  float _1871 = Var_float(Var_convert_at(x2c_func_value_argument(_1869, _1870, 0, 3355493), 3355493, ({ static const X2CErrorSite _2494 = {.file = "../../src/meta-native/meta-native.x",.function = "__476",.line = 0}; & _2494; })));
+  long _1872 = Var_long_at(x2c_func_value_argument(_1869, _1870, 1, 818062), ({ static const X2CErrorSite _2495 = {.file = "../../src/meta-native/meta-native.x",.function = "__476",.line = 0}; & _2495; }));
   return float_var(scalblnf(_1871, _1872));
   ;
 }
 
 static Var __477(Func _1873, const FuncArg * _1874){
-  double _1875 = Var_floating(Var_convert_at(x2c_func_value_argument(_1873, _1874, 0, 3356265), 3356265, ({ static const X2CErrorSite _2495 = {.file = "../../src/meta-native/meta-native.x",.function = "__477",.line = 0}; & _2495; })));
-  int _1876 = Var_int(Var_convert_at(x2c_func_value_argument(_1873, _1874, 1, 3453797), 3453797, ({ static const X2CErrorSite _2496 = {.file = "../../src/meta-native/meta-native.x",.function = "__477",.line = 0}; & _2496; })));
+  double _1875 = Var_floating(Var_convert_at(x2c_func_value_argument(_1873, _1874, 0, 3356265), 3356265, ({ static const X2CErrorSite _2496 = {.file = "../../src/meta-native/meta-native.x",.function = "__477",.line = 0}; & _2496; })));
+  int _1876 = Var_int(Var_convert_at(x2c_func_value_argument(_1873, _1874, 1, 3453797), 3453797, ({ static const X2CErrorSite _2497 = {.file = "../../src/meta-native/meta-native.x",.function = "__477",.line = 0}; & _2497; })));
   return double_var(scalbn(_1875, _1876));
   ;
 }
 
 static Var __478(Func _1877, const FuncArg * _1878){
-  float _1879 = Var_float(Var_convert_at(x2c_func_value_argument(_1877, _1878, 0, 3355493), 3355493, ({ static const X2CErrorSite _2497 = {.file = "../../src/meta-native/meta-native.x",.function = "__478",.line = 0}; & _2497; })));
-  int _1880 = Var_int(Var_convert_at(x2c_func_value_argument(_1877, _1878, 1, 3453797), 3453797, ({ static const X2CErrorSite _2498 = {.file = "../../src/meta-native/meta-native.x",.function = "__478",.line = 0}; & _2498; })));
+  float _1879 = Var_float(Var_convert_at(x2c_func_value_argument(_1877, _1878, 0, 3355493), 3355493, ({ static const X2CErrorSite _2498 = {.file = "../../src/meta-native/meta-native.x",.function = "__478",.line = 0}; & _2498; })));
+  int _1880 = Var_int(Var_convert_at(x2c_func_value_argument(_1877, _1878, 1, 3453797), 3453797, ({ static const X2CErrorSite _2499 = {.file = "../../src/meta-native/meta-native.x",.function = "__478",.line = 0}; & _2499; })));
   return float_var(scalbnf(_1879, _1880));
   ;
 }
 
 static Var __479(Func _1881, const FuncArg * _1882){
-  double _1883 = Var_floating(Var_convert_at(x2c_func_value_argument(_1881, _1882, 0, 3356265), 3356265, ({ static const X2CErrorSite _2499 = {.file = "../../src/meta-native/meta-native.x",.function = "__479",.line = 0}; & _2499; })));
+  double _1883 = Var_floating(Var_convert_at(x2c_func_value_argument(_1881, _1882, 0, 3356265), 3356265, ({ static const X2CErrorSite _2500 = {.file = "../../src/meta-native/meta-native.x",.function = "__479",.line = 0}; & _2500; })));
   return double_var(sin(_1883));
   ;
 }
 
 static Var __480(Func _1884, const FuncArg * _1885){
-  float _1886 = Var_float(Var_convert_at(x2c_func_value_argument(_1884, _1885, 0, 3355493), 3355493, ({ static const X2CErrorSite _2500 = {.file = "../../src/meta-native/meta-native.x",.function = "__480",.line = 0}; & _2500; })));
+  float _1886 = Var_float(Var_convert_at(x2c_func_value_argument(_1884, _1885, 0, 3355493), 3355493, ({ static const X2CErrorSite _2501 = {.file = "../../src/meta-native/meta-native.x",.function = "__480",.line = 0}; & _2501; })));
   return float_var(sinf(_1886));
   ;
 }
 
 static Var __481(Func _1887, const FuncArg * _1888){
-  double _1889 = Var_floating(Var_convert_at(x2c_func_value_argument(_1887, _1888, 0, 3356265), 3356265, ({ static const X2CErrorSite _2501 = {.file = "../../src/meta-native/meta-native.x",.function = "__481",.line = 0}; & _2501; })));
+  double _1889 = Var_floating(Var_convert_at(x2c_func_value_argument(_1887, _1888, 0, 3356265), 3356265, ({ static const X2CErrorSite _2502 = {.file = "../../src/meta-native/meta-native.x",.function = "__481",.line = 0}; & _2502; })));
   return double_var(sinh(_1889));
   ;
 }
 
 static Var __482(Func _1890, const FuncArg * _1891){
-  float _1892 = Var_float(Var_convert_at(x2c_func_value_argument(_1890, _1891, 0, 3355493), 3355493, ({ static const X2CErrorSite _2502 = {.file = "../../src/meta-native/meta-native.x",.function = "__482",.line = 0}; & _2502; })));
+  float _1892 = Var_float(Var_convert_at(x2c_func_value_argument(_1890, _1891, 0, 3355493), 3355493, ({ static const X2CErrorSite _2503 = {.file = "../../src/meta-native/meta-native.x",.function = "__482",.line = 0}; & _2503; })));
   return float_var(sinhf(_1892));
   ;
 }
 
 static Var __483(Func _1893, const FuncArg * _1894){
-  double _1895 = Var_floating(Var_convert_at(x2c_func_value_argument(_1893, _1894, 0, 3356265), 3356265, ({ static const X2CErrorSite _2503 = {.file = "../../src/meta-native/meta-native.x",.function = "__483",.line = 0}; & _2503; })));
+  double _1895 = Var_floating(Var_convert_at(x2c_func_value_argument(_1893, _1894, 0, 3356265), 3356265, ({ static const X2CErrorSite _2504 = {.file = "../../src/meta-native/meta-native.x",.function = "__483",.line = 0}; & _2504; })));
   return double_var(sqrt(_1895));
   ;
 }
 
 static Var __484(Func _1896, const FuncArg * _1897){
-  float _1898 = Var_float(Var_convert_at(x2c_func_value_argument(_1896, _1897, 0, 3355493), 3355493, ({ static const X2CErrorSite _2504 = {.file = "../../src/meta-native/meta-native.x",.function = "__484",.line = 0}; & _2504; })));
+  float _1898 = Var_float(Var_convert_at(x2c_func_value_argument(_1896, _1897, 0, 3355493), 3355493, ({ static const X2CErrorSite _2505 = {.file = "../../src/meta-native/meta-native.x",.function = "__484",.line = 0}; & _2505; })));
   return float_var(sqrtf(_1898));
   ;
 }
@@ -8609,55 +8615,55 @@ static Var __485(Func _1899, const FuncArg * _1900){
 static Var __486(Func _1903, const FuncArg * _1904){
   const char * _1905 = x2c_func_pointer_argument(_1903, _1904, 0);
   const char * _1906 = x2c_func_pointer_argument(_1903, _1904, 1);
-  size_t _1907 = Var_ulong_at(x2c_func_value_argument(_1903, _1904, 2, 44858254), ({ static const X2CErrorSite _2505 = {.file = "../../src/meta-native/meta-native.x",.function = "__486",.line = 0}; & _2505; }));
+  size_t _1907 = Var_ulong_at(x2c_func_value_argument(_1903, _1904, 2, 44858254), ({ static const X2CErrorSite _2506 = {.file = "../../src/meta-native/meta-native.x",.function = "__486",.line = 0}; & _2506; }));
   return int_var(strncmp(_1905, _1906, _1907));
   ;
 }
 
 static Var __487(Func _1908, const FuncArg * _1909){
-  double _1910 = Var_floating(Var_convert_at(x2c_func_value_argument(_1908, _1909, 0, 3356265), 3356265, ({ static const X2CErrorSite _2506 = {.file = "../../src/meta-native/meta-native.x",.function = "__487",.line = 0}; & _2506; })));
+  double _1910 = Var_floating(Var_convert_at(x2c_func_value_argument(_1908, _1909, 0, 3356265), 3356265, ({ static const X2CErrorSite _2507 = {.file = "../../src/meta-native/meta-native.x",.function = "__487",.line = 0}; & _2507; })));
   return double_var(tan(_1910));
   ;
 }
 
 static Var __488(Func _1911, const FuncArg * _1912){
-  float _1913 = Var_float(Var_convert_at(x2c_func_value_argument(_1911, _1912, 0, 3355493), 3355493, ({ static const X2CErrorSite _2507 = {.file = "../../src/meta-native/meta-native.x",.function = "__488",.line = 0}; & _2507; })));
+  float _1913 = Var_float(Var_convert_at(x2c_func_value_argument(_1911, _1912, 0, 3355493), 3355493, ({ static const X2CErrorSite _2508 = {.file = "../../src/meta-native/meta-native.x",.function = "__488",.line = 0}; & _2508; })));
   return float_var(tanf(_1913));
   ;
 }
 
 static Var __489(Func _1914, const FuncArg * _1915){
-  double _1916 = Var_floating(Var_convert_at(x2c_func_value_argument(_1914, _1915, 0, 3356265), 3356265, ({ static const X2CErrorSite _2508 = {.file = "../../src/meta-native/meta-native.x",.function = "__489",.line = 0}; & _2508; })));
+  double _1916 = Var_floating(Var_convert_at(x2c_func_value_argument(_1914, _1915, 0, 3356265), 3356265, ({ static const X2CErrorSite _2509 = {.file = "../../src/meta-native/meta-native.x",.function = "__489",.line = 0}; & _2509; })));
   return double_var(tanh(_1916));
   ;
 }
 
 static Var __490(Func _1917, const FuncArg * _1918){
-  float _1919 = Var_float(Var_convert_at(x2c_func_value_argument(_1917, _1918, 0, 3355493), 3355493, ({ static const X2CErrorSite _2509 = {.file = "../../src/meta-native/meta-native.x",.function = "__490",.line = 0}; & _2509; })));
+  float _1919 = Var_float(Var_convert_at(x2c_func_value_argument(_1917, _1918, 0, 3355493), 3355493, ({ static const X2CErrorSite _2510 = {.file = "../../src/meta-native/meta-native.x",.function = "__490",.line = 0}; & _2510; })));
   return float_var(tanhf(_1919));
   ;
 }
 
 static Var __491(Func _1920, const FuncArg * _1921){
-  double _1922 = Var_floating(Var_convert_at(x2c_func_value_argument(_1920, _1921, 0, 3356265), 3356265, ({ static const X2CErrorSite _2510 = {.file = "../../src/meta-native/meta-native.x",.function = "__491",.line = 0}; & _2510; })));
+  double _1922 = Var_floating(Var_convert_at(x2c_func_value_argument(_1920, _1921, 0, 3356265), 3356265, ({ static const X2CErrorSite _2511 = {.file = "../../src/meta-native/meta-native.x",.function = "__491",.line = 0}; & _2511; })));
   return double_var(tgamma(_1922));
   ;
 }
 
 static Var __492(Func _1923, const FuncArg * _1924){
-  float _1925 = Var_float(Var_convert_at(x2c_func_value_argument(_1923, _1924, 0, 3355493), 3355493, ({ static const X2CErrorSite _2511 = {.file = "../../src/meta-native/meta-native.x",.function = "__492",.line = 0}; & _2511; })));
+  float _1925 = Var_float(Var_convert_at(x2c_func_value_argument(_1923, _1924, 0, 3355493), 3355493, ({ static const X2CErrorSite _2512 = {.file = "../../src/meta-native/meta-native.x",.function = "__492",.line = 0}; & _2512; })));
   return float_var(tgammaf(_1925));
   ;
 }
 
 static Var __493(Func _1926, const FuncArg * _1927){
-  double _1928 = Var_floating(Var_convert_at(x2c_func_value_argument(_1926, _1927, 0, 3356265), 3356265, ({ static const X2CErrorSite _2512 = {.file = "../../src/meta-native/meta-native.x",.function = "__493",.line = 0}; & _2512; })));
+  double _1928 = Var_floating(Var_convert_at(x2c_func_value_argument(_1926, _1927, 0, 3356265), 3356265, ({ static const X2CErrorSite _2513 = {.file = "../../src/meta-native/meta-native.x",.function = "__493",.line = 0}; & _2513; })));
   return double_var(trunc(_1928));
   ;
 }
 
 static Var __494(Func _1929, const FuncArg * _1930){
-  float _1931 = Var_float(Var_convert_at(x2c_func_value_argument(_1929, _1930, 0, 3355493), 3355493, ({ static const X2CErrorSite _2513 = {.file = "../../src/meta-native/meta-native.x",.function = "__494",.line = 0}; & _2513; })));
+  float _1931 = Var_float(Var_convert_at(x2c_func_value_argument(_1929, _1930, 0, 3355493), 3355493, ({ static const X2CErrorSite _2514 = {.file = "../../src/meta-native/meta-native.x",.function = "__494",.line = 0}; & _2514; })));
   return float_var(truncf(_1931));
   ;
 }

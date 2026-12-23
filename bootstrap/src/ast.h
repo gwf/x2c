@@ -70,5 +70,9 @@ List Ast_initializer_functions(Ast ast, List * source);
 
 List Ast_initializer_cases(Ast ast, List * input);
 
+List Ast_initializer_braces(List cases);
+
+List Ast_designated_value(List original, List value);
+
 
 #endif /* __15184579714521078265 */

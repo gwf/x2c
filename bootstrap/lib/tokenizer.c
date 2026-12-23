@@ -64,6 +64,7 @@ typedef struct _LayoutHeader{
 _LayoutHeader;
 
 typedef struct _Layout{
+  Tokenizer scanned;
   struct Token * all;
   Token * sig;
   Token error_at;
@@ -169,6 +170,8 @@ static _LayoutHeader _header(_Layout * l, _LayoutLine line);
 static int _bare_do(_Layout * l, _LayoutLine line, int j);
 
 static String _end_statement(_Layout * l, _LayoutLine line);
+
+static int _explicit_block(_Layout * l, _LayoutLine line);
 
 static void _one_line_body(_Layout * l, _LayoutLine line);
 
@@ -1031,10 +1034,17 @@ static int _closes_statement_block(Tokenizer tokenizer, Token token){
   Token before = _before_group(tokenizer, token, 247);
   if(! before) return 0;
   switch(before -> type){
-    case 119 : case 117 : case 247 : case 251 : case 187 : case 19147688 : case 353482 : case 286 : case 42162 : case 13518332722 : case 8728932 : return 1;
+    case 19147688 :{
+      Token mark = _significant_before(tokenizer, before);
+      return ! mark || mark -> type != 60;
+    }
+    case 119 : case 117 : case 247 : case 251 : case 187 : case 353482 : case 286 : case 42162 : case 13518332722 : case 8728932 : return 1;
     case 83 :{
       Token head = _before_group(tokenizer, before, 0);
-      return head &&(head -> type == 19147688 || head -> type == 27369680 || _is_control_keyword(head));
+      if(! head) return 0;
+      if(head -> type == 19147688 || head -> type == 27369680 || _is_control_keyword(head)) return 1;
+      Token dot = _significant_before(tokenizer, head);
+      return dot && dot -> type == 93;
     }
 
   }
@@ -1114,7 +1124,7 @@ static void _layout(Tokenizer t){
 static _Layout _layout_open(Tokenizer t){
   int count = Bytes_len(t -> tokens) - 1;
   _Layout l ={
-    .all =(struct Token *) t -> tokens, .count = count, .sig = _layout_alloc(count + 1, sizeof(Token)), .depths = _layout_alloc(count + 1, sizeof(int)), .lines = _layout_alloc(count + 1, sizeof(_LayoutLine)), .edits = _layout_alloc(count + 1, sizeof(_LayoutEdit)), .indents = _layout_alloc(count + 2, sizeof(int)), .closers = _layout_alloc(count + 2, sizeof(String)), .enums = _layout_alloc(count + 2, 1), .ternary = _layout_alloc(count + 1, 1)
+    .scanned = t, .all =(struct Token *) t -> tokens, .count = count, .sig = _layout_alloc(count + 1, sizeof(Token)), .depths = _layout_alloc(count + 1, sizeof(int)), .lines = _layout_alloc(count + 1, sizeof(_LayoutLine)), .edits = _layout_alloc(count + 1, sizeof(_LayoutEdit)), .indents = _layout_alloc(count + 2, sizeof(int)), .closers = _layout_alloc(count + 2, sizeof(String)), .enums = _layout_alloc(count + 2, 1), .ternary = _layout_alloc(count + 1, 1)
   }
   ;
   for(int i = 0;  i < count;  i ++) if(l.all[i].type != 40896714 && l.all[i].type != 7477210024) l.sig[l.nsig ++] = & l.all[i];
@@ -1129,7 +1139,7 @@ static _Layout _layout_open(Tokenizer t){
 static void * _layout_alloc(size_t count, size_t size){
   void * storage = calloc(count, size);
   if(! storage){
-    static const X2CErrorSite _66 = {.file = "../../lib/tokenizer.x",.function = "_layout_alloc",.line = 699,.runtime = 1};
+    static const X2CErrorSite _66 = {.file = "../../lib/tokenizer.x",.function = "_layout_alloc",.line = 709,.runtime = 1};
     x2c_error_raise_n(& _66, 97614135954008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Tokenizer.layout")), NULL))));
     __builtin_unreachable();
   }
@@ -1263,8 +1273,17 @@ static String _end_statement(_Layout * l, _LayoutLine line){
     _edit(&((* l)), line.first) -> type = 40896714;
     return NULL;
   }
-  if((* l).sig[line.last] -> type == 119 ||(* l).enums[(* l).top] || _hole(&((* l)), line)) return NULL;
+  if((* l).sig[line.last] -> type == 119 ||(* l).enums[(* l).top] || _hole(&((* l)), line) || _explicit_block(&((* l)), line)) return NULL;
   return __48;
+}
+
+static int _explicit_block(_Layout * l, _LayoutLine line){
+  if(! _closes_statement_block((* l).scanned, (* l).sig[line.last])) return 0;
+  int open = line.last - 1;
+  while((* l).depths[open]) open --;
+  if((* l).ternary[open - 1]) return 0;
+  line.last = open;
+  return(* l).sig[open - 1] -> type == 83 || ! _header(&((* l)), line).aggregate;
 }
 
 static void _one_line_body(_Layout * l, _LayoutLine line){

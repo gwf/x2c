@@ -207,7 +207,7 @@ void * Scope_malloc(size_t size){
 void * Scope_malloc_finalized(size_t size, void(* drop)(void *)){
   if(! __2) Scope_initialize();  _require_running();  if(! drop){
     const X2CErrorSite _0 ={
-      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 106, .runtime = 1
+      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 108, .runtime = 1
     }
     ;  x2c_error_raise_operation(& _0, 4372499598, "Scope.malloc_finalized");  __builtin_unreachable();
   }
@@ -221,7 +221,7 @@ void * Scope_malloc_in(Scope * slot, size_t size){
 void * Scope_malloc_finalized_in(Scope * s, size_t size, void(* drop)(void *)){
   if(! __2) Scope_initialize();  _require_running();  if(! drop){
     const X2CErrorSite _1 ={
-      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 134, .runtime = 1
+      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 136, .runtime = 1
     }
     ;  x2c_error_raise_operation(& _1, 4372499598, "Scope.malloc_finalized_in");  __builtin_unreachable();
   }
@@ -267,7 +267,7 @@ void Scope_move_before(void * ptr, void * anchor){
   if(! __2) Scope_initialize();  uintptr_t word = f10_allocation____header_word(ptr);  if(__builtin_expect((word &(uintptr_t) 2) != 0, 0)){
     if((Scope)(word & ~(uintptr_t) 3) == Scope_owner(anchor)) return; {
       const X2CErrorSite _2 ={
-        .file = "../../lib/scope/allocation.x", .function = __func__, .line = 288, .runtime = 1
+        .file = "../../lib/scope/allocation.x", .function = __func__, .line = 290, .runtime = 1
       }
       ;  x2c_error_raise_operation(& _2, 4477477457162, "Scope.move_before");  __builtin_unreachable();
     }
@@ -285,7 +285,7 @@ void * Scope_realloc(void * ptr, size_t size){
   }
   ScopeAlloc old =((ScopeAlloc)((char *)(ptr) - sizeof(struct ScopeAlloc))), next = old -> next, prev = old -> prev;  f10_allocation___ScopeMetadata * old_meta =(((f10_allocation___ScopeMetadata *)(old)) - 1);  size_t old_size = old_meta -> requested_size;  if(size > f10_allocation___MAX_ALLOC_SIZE){
     const X2CErrorSite _3 ={
-      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 325, .runtime = 1
+      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 327, .runtime = 1
     }
     ;  x2c_error_raise_operation(& _3, 1358596898646632, "Scope.realloc");  __builtin_unreachable();
   }
@@ -295,14 +295,14 @@ void * Scope_realloc(void * ptr, size_t size){
 static int f10_allocation____needs_move(void * ptr, Scope * slot){
   if(! ptr) return 0;  if(! slot){
     const X2CErrorSite _4 ={
-      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 338, .runtime = 1
+      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 340, .runtime = 1
     }
     ;  x2c_error_raise_operation(& _4, 4372499598, "Scope.move");  __builtin_unreachable();
   }
   uintptr_t word = f10_allocation____header_word(ptr);  if(__builtin_expect((word &(uintptr_t) 2) != 0, 0)){
     if(* slot ==(Scope)(word & ~(uintptr_t) 3)) return 0; {
       const X2CErrorSite _5 ={
-        .file = "../../lib/scope/allocation.x", .function = __func__, .line = 342, .runtime = 1
+        .file = "../../lib/scope/allocation.x", .function = __func__, .line = 344, .runtime = 1
       }
       ;  x2c_error_raise_operation(& _5, 4477477457162, "Scope.move");  __builtin_unreachable();
     }
@@ -314,14 +314,14 @@ static int f10_allocation____needs_move(void * ptr, Scope * slot){
 static void * f10_allocation____malloc_in(Scope * slot, size_t size, void(* drop)(void *)){
   if(! slot){
     const X2CErrorSite _6 ={
-      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 348, .runtime = 1
+      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 350, .runtime = 1
     }
     ;  x2c_error_raise_operation(& _6, 4372499598, "Scope.malloc");  __builtin_unreachable();
   }
   if(size > f10_allocation___MAX_ALLOC_SIZE){
     if(x2c_error_runtime_ready){
       const X2CErrorSite _7 ={
-        .file = "../../lib/scope/allocation.x", .function = __func__, .line = 351, .runtime = 1
+        .file = "../../lib/scope/allocation.x", .function = __func__, .line = 353, .runtime = 1
       }
       ;  x2c_error_raise_operation(& _7, 1358596898646632, "Scope.malloc");  __builtin_unreachable();
     }
@@ -383,7 +383,7 @@ static void * f10_allocation____arena_realloc(void * ptr, size_t size){
   }
   if(size > f10_allocation___MAX_ALLOC_SIZE){
     const X2CErrorSite _8 ={
-      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 456, .runtime = 1
+      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 458, .runtime = 1
     }
     ;  x2c_error_raise_operation(& _8, 1358596898646632, "Scope.realloc");  __builtin_unreachable();
   }
@@ -429,7 +429,7 @@ static void f10_allocation____set_owner(ScopeAlloc alloc, Scope scope){
 static void * _data_malloc(size_t size){
   void * ptr = malloc(size);  if(! ptr){
     const X2CErrorSite _9 ={
-      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 508, .runtime = 1
+      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 510, .runtime = 1
     }
     ;  x2c_error_raise_operation(& _9, 97614135954008, "Scope.malloc");  __builtin_unreachable();
   }
@@ -440,7 +440,7 @@ static void * f10_allocation____calloc_in(Scope * slot, size_t count, size_t siz
   if(count && size > SIZE_MAX / count){
     if(x2c_error_runtime_ready){
       const X2CErrorSite _10 ={
-        .file = "../../lib/scope/allocation.x", .function = __func__, .line = 515, .runtime = 1
+        .file = "../../lib/scope/allocation.x", .function = __func__, .line = 517, .runtime = 1
       }
       ;  x2c_error_raise_operation(& _10, 1358596898646632, "Scope.calloc");  __builtin_unreachable();
     }

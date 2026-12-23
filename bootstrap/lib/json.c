@@ -622,7 +622,7 @@ static long _hex4(Reader * r){
 static locale_t _numeric_locale(void){
   locale_t locale = newlocale(LC_NUMERIC_MASK, "C", NULL);
   if(! locale){
-    static const X2CErrorSite _78 = {.file = "../../lib/json.x",.function = "_numeric_locale",.line = 468,.runtime = 1};
+    static const X2CErrorSite _78 = {.file = "../../lib/json.x",.function = "_numeric_locale",.line = 469,.runtime = 1};
     x2c_error_raise_n(& _78, 97614135954008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("JSON numeric locale")), NULL))));
     __builtin_unreachable();
   }
@@ -695,13 +695,13 @@ void scan_next_line_col(char *, int, int *, int *);
 _Noreturn static void _fail(Reader * r, String why){
   int line = 1, column = 1, offset =(* r).at;  scan_next_line_col((char *)(* r).text, offset, &(line), &(column));  if(String_truth((* r).path)){
     Var _40 = String_var(String_join(NULL, cons(String_var(String_new("Json.read_file")), NULL)));  Var _41 = String_var((* r).path); {
-      static const X2CErrorSite _86 = {.file = "../../lib/json.x",.function = "_fail",.line = 554,.runtime = 1};  x2c_error_raise_n(& _86, 28682226919752, 6, Symbol_var(34096809266140), _40, Symbol_var(1051920), _41, Symbol_var(1218550748), String_var(why), Symbol_var(1019648360), int_var(offset), Symbol_var(805770), int_var(line), Symbol_var(233614172), int_var(column));  __builtin_unreachable();
+      static const X2CErrorSite _86 = {.file = "../../lib/json.x",.function = "_fail",.line = 555,.runtime = 1};  x2c_error_raise_n(& _86, 28682226919752, 6, Symbol_var(34096809266140), _40, Symbol_var(1051920), _41, Symbol_var(1218550748), String_var(why), Symbol_var(1019648360), int_var(offset), Symbol_var(805770), int_var(line), Symbol_var(233614172), int_var(column));  __builtin_unreachable();
     }
 
   }
   {
     Var _42 = String_var(String_join(NULL, cons(String_var(String_new("Json.parse")), NULL))); {
-      static const X2CErrorSite _87 = {.file = "../../lib/json.x",.function = "_fail",.line = 555,.runtime = 1};  x2c_error_raise_n(& _87, 28682226919752, 5, Symbol_var(34096809266140), _42, Symbol_var(1218550748), String_var(why), Symbol_var(1019648360), int_var(offset), Symbol_var(805770), int_var(line), Symbol_var(233614172), int_var(column));  __builtin_unreachable();
+      static const X2CErrorSite _87 = {.file = "../../lib/json.x",.function = "_fail",.line = 556,.runtime = 1};  x2c_error_raise_n(& _87, 28682226919752, 5, Symbol_var(34096809266140), _42, Symbol_var(1218550748), String_var(why), Symbol_var(1019648360), int_var(offset), Symbol_var(805770), int_var(line), Symbol_var(233614172), int_var(column));  __builtin_unreachable();
     }
 
   }
@@ -741,15 +741,15 @@ static String _json(Var value, int pretty){
 }
 
 static inline void _check_depth(int depth, unsigned long floor){
-  if(depth > JSON_MAX_DEPTH){
+  if(depth >= JSON_MAX_DEPTH){
     Var _51 = String_var(String_join(NULL, cons(String_var(String_new("Var.json")), NULL)));  Var _52 = String_var(String_join(NULL, cons(String_var(String_new("nesting exceeds 512 levels")), NULL))); {
-      static const X2CErrorSite _88 = {.file = "../../lib/json.x",.function = "_check_depth",.line = 567,.runtime = 1};  x2c_error_raise_n(& _88, 1358596898646632, 2, Symbol_var(34096809266140), _51, Symbol_var(1218550748), _52);  __builtin_unreachable();
+      static const X2CErrorSite _88 = {.file = "../../lib/json.x",.function = "_check_depth",.line = 569,.runtime = 1};  x2c_error_raise_n(& _88, 1358596898646632, 2, Symbol_var(34096809266140), _51, Symbol_var(1218550748), _52);  __builtin_unreachable();
     }
 
   }
   if(_x2c_stack_below(floor)){
     Var _53 = String_var(String_join(NULL, cons(String_var(String_new("Var.json")), NULL)));  Var _54 = String_var(String_join(NULL, cons(String_var(String_new("nesting exceeds the stack")), NULL))); {
-      static const X2CErrorSite _89 = {.file = "../../lib/json.x",.function = "_check_depth",.line = 568,.runtime = 1};  x2c_error_raise_n(& _89, 1358596898646632, 2, Symbol_var(34096809266140), _53, Symbol_var(1218550748), _54);  __builtin_unreachable();
+      static const X2CErrorSite _89 = {.file = "../../lib/json.x",.function = "_check_depth",.line = 570,.runtime = 1};  x2c_error_raise_n(& _89, 1358596898646632, 2, Symbol_var(34096809266140), _53, Symbol_var(1218550748), _54);  __builtin_unreachable();
     }
 
   }
@@ -765,7 +765,7 @@ int Var_is_integer(Var);
 int Var_is_floating(Var);
 double Var_floating(Var);
 static void _write_value(Writer * w, Var value, int depth){
-  _check_depth(depth, (* w).floor);  if(Var_is_null(value)){
+  if(Var_is_null(value)){
     Buffer_write((* w).out, "null");  return;
   }
   Symbol tag = Var_tag(value);  switch(tag){
@@ -773,7 +773,7 @@ static void _write_value(Writer * w, Var value, int depth){
   }
   if(Var_is_integer(value)) _write_integer((* w).out, value);  else if(Var_is_floating(value)) _write_double((* w).out, Var_floating(value));  else{
     Var _55 = String_var(String_join(NULL, cons(String_var(String_new("Var.json")), NULL))); {
-      static const X2CErrorSite _90 = {.file = "../../lib/json.x",.function = "_write_value",.line = 584,.runtime = 1};  x2c_error_raise_n(& _90, 4477479911782, 2, Symbol_var(34096809266140), _55, Symbol_var(41038), Symbol_var(tag));  __builtin_unreachable();
+      static const X2CErrorSite _90 = {.file = "../../lib/json.x",.function = "_write_value",.line = 585,.runtime = 1};  x2c_error_raise_n(& _90, 4477479911782, 2, Symbol_var(34096809266140), _55, Symbol_var(41038), Symbol_var(tag));  __builtin_unreachable();
     }
 
   }
@@ -783,7 +783,7 @@ static void _write_value(Writer * w, Var value, int depth){
 Iter Var_iter(Var, Iter);
 int Iter_try_next(Iter, Var *);
 static void _elements(Writer * w, Var sequence, int depth){
-  int count = 0;  Buffer_write_char((* w).out, '['); {
+  _check_depth(depth, (* w).floor);  int count = 0;  Buffer_write_char((* w).out, '['); {
     Var element;  Iter _2 = Var_iter(sequence, &(struct Iter){
       int_var(0)
     }
@@ -835,7 +835,7 @@ int Array_try_next(Array, int *, Var *);
 int String_equal(String, String);
 Var Map_getindex(Map, Var);
 static void _members(Writer * w, Map object, int depth){
-  Array names = Array_new(); {
+  _check_depth(depth, (* w).floor);  Array names = Array_new(); {
     __17 _73 ={
       0
     }
@@ -849,7 +849,7 @@ static void _members(Writer * w, Map object, int depth){
             if(! Var_is_row(name, 11, 7, 1) && ! Var_is_atom(name)){
               Symbol tag = Var_tag(name); {
                 Var _62 = String_var(String_join(NULL, cons(String_var(String_new("Var.json")), NULL)));  Var _63 = String_var(String_join(NULL, cons(String_var(String_new("String object key")), NULL))); {
-                  static const X2CErrorSite _91 = {.file = "../../lib/json.x",.function = "_members",.line = 623,.runtime = 1};  x2c_error_raise_n(& _91, 4477479911782, 3, Symbol_var(34096809266140), _62, Symbol_var(1510312), _63, Symbol_var(41038), Symbol_var(tag));  __builtin_unreachable();
+                  static const X2CErrorSite _91 = {.file = "../../lib/json.x",.function = "_members",.line = 626,.runtime = 1};  x2c_error_raise_n(& _91, 4477479911782, 3, Symbol_var(34096809266140), _62, Symbol_var(1510312), _63, Symbol_var(41038), Symbol_var(tag));  __builtin_unreachable();
                 }
 
               }
@@ -866,7 +866,7 @@ static void _members(Writer * w, Map object, int depth){
           name = _20; {
             String text = _object_name(Var_str(name));  if(count && String_equal(text, previous)){
               Var _67 = String_var(String_join(NULL, cons(String_var(String_new("Var.json")), NULL)));  Var _68 = String_var(String_join(NULL, cons(String_var(String_new("duplicate object name")), NULL))); {
-                static const X2CErrorSite _92 = {.file = "../../lib/json.x",.function = "_members",.line = 633,.runtime = 1};  x2c_error_raise_n(& _92, 4372499598, 3, Symbol_var(34096809266140), _67, Symbol_var(1218550748), _68, Symbol_var(920394), String_var(text));  __builtin_unreachable();
+                static const X2CErrorSite _92 = {.file = "../../lib/json.x",.function = "_members",.line = 636,.runtime = 1};  x2c_error_raise_n(& _92, 4372499598, 3, Symbol_var(34096809266140), _67, Symbol_var(1218550748), _68, Symbol_var(920394), String_var(text));  __builtin_unreachable();
               }
 
             }
@@ -930,7 +930,7 @@ int atoi(const char *);
 static void _write_double(Buffer out, double number){
   if(! isfinite(number)){
     Var _74 = String_var(String_join(NULL, cons(String_var(String_new("Var.json")), NULL)));  Var _75 = String_var(String_join(NULL, cons(String_var(String_new("JSON has no NaN or infinity")), NULL))); {
-      static const X2CErrorSite _93 = {.file = "../../lib/json.x",.function = "_write_double",.line = 715,.runtime = 1};  x2c_error_raise_n(& _93, 245103016899018, 2, Symbol_var(34096809266140), _74, Symbol_var(1218550748), _75);  __builtin_unreachable();
+      static const X2CErrorSite _93 = {.file = "../../lib/json.x",.function = "_write_double",.line = 718,.runtime = 1};  x2c_error_raise_n(& _93, 245103016899018, 2, Symbol_var(34096809266140), _74, Symbol_var(1218550748), _75);  __builtin_unreachable();
     }
 
   }

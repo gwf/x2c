@@ -20,11 +20,11 @@ typedef struct Job{
 }
 * Job;
 
-static String __25, __24, __23, __22, __21, __20, __19;
+static String __26, __25, __24, __23, __22, __21, __20, __19;
 
-static int __26 = 0;
+static int __27 = 0;
 
-__attribute__((constructor, noinline, cold)) static void __27(void);
+__attribute__((constructor, noinline, cold)) static void __28(void);
 
 Job Var_job(Var value);
 
@@ -187,10 +187,10 @@ void x2c_register_tagged_descriptor(Symbol, String, VarMethods);
 
 
 
-__attribute__((constructor, noinline, cold)) static void __27(void){
+__attribute__((constructor, noinline, cold)) static void __28(void){
   x2c_initialize_protocols();
-  if(__26) return;
-  __26 = 1;
+  if(__27) return;
+  __27 = 1;
   __6 =(VarMethods){
     .str = __0, .repr = __1, .write_str = __2, .write_repr = __3, .hash = __4, .equal = __5
   }
@@ -198,11 +198,12 @@ __attribute__((constructor, noinline, cold)) static void __27(void){
   x2c_register_tagged_descriptor(244620705480, String_new("Job"), __6);
   __19 = String_new("Job.pipe");
   __20 = String_new("Job.options");
-  __21 = String_new("Job.output");
-  __22 = String_new("Job.errors");
-  __23 = String_new("=");
+  __21 = String_new("Job.live");
+  __22 = String_new("Job.output");
+  __23 = String_new("Job.errors");
   __24 = String_new("=");
-  __25 = String_new("Job.start");
+  __25 = String_new("=");
+  __26 = String_new("Job.start");
 }
 
 void * Scope_calloc(size_t, size_t);
@@ -423,7 +424,7 @@ List List_append(List, List);
 
 
 Job Job_pipe(Job job, List commands){
-  if(! __26) __27();
+  if(! __27) __28();
   if(! job){
     static const X2CErrorSite _135 = {.file = "../../lib/process.x",.function = "Job_pipe",.line = 166,.runtime = 1};
     x2c_error_raise_n(& _135, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Job.pipe")), NULL))));
@@ -449,7 +450,7 @@ int Map_try_next(Map, unsigned *, Var *, Var *);
 int Var_is(Var, Symbol);
 
 Job Job_options(Job job, Map options){
-  if(! __26) __27();
+  if(! __27) __28();
   if(! job){
     static const X2CErrorSite _136 = {.file = "../../lib/process.x",.function = "Job_options",.line = 198,.runtime = 1};
     x2c_error_raise_n(& _136, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Job.options")), NULL))));
@@ -490,18 +491,18 @@ Job Job_check(Job job);
 Job Job_live(Job job);
 
 void Job_run(Job job){
-  if(! __26) __27();
+  if(! __27) __28();
   Job_check(Job_live(job));
 }
 
 Job Job_live(Job job){
-  if(! __26) __27();
+  if(! __27) __28();
   if(! job){
     static const X2CErrorSite _138 = {.file = "../../lib/process.x",.function = "Job_live",.line = 222,.runtime = 1};
     x2c_error_raise_n(& _138, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Job.live")), NULL))));
     __builtin_unreachable();
   }
-  _route_output(&(_unstarted(job, __20) -> launch), Symbol_var(20284019304));
+  _route_output(&(_unstarted(job, __21) -> launch), Symbol_var(20284019304));
   return job;
 }
 
@@ -510,14 +511,14 @@ List String_split_lines(String, List);
 String Job_output(Job job);
 
 List Job_lines(Job job){
-  if(! __26) __27();
+  if(! __27) __28();
   return String_split_lines(Job_output(job), NULL);
 }
 
 String Job_output(Job job){
-  if(! __26) __27();
+  if(! __27) __28();
   Job_check(job);
-  return _text(job -> output_text, job -> nul_output, __21);
+  return _text(job -> output_text, job -> nul_output, __22);
 }
 
 int Job_status(Job job);
@@ -531,7 +532,7 @@ static Var List_var(List);
 static Var List_car(List);
 
 Job Job_check(Job job){
-  if(! __26) __27();
+  if(! __27) __28();
   int status = Job_status(job);
   if(! status) return job;
   List stages = job -> stages;
@@ -563,15 +564,15 @@ Job Job_check(Job job){
 }
 
 String Job_errors(Job job){
-  if(! __26) __27();
+  if(! __27) __28();
   Job_status(job);
-  return _text(job -> errors_text, job -> nul_errors, __22);
+  return _text(job -> errors_text, job -> nul_errors, __23);
 }
 
 Job Job_start(Job job);
 
 int Job_status(Job job){
-  if(! __26) __27();
+  if(! __27) __28();
   Job_start(job);
   for(int i = 0;  i < job -> count;  i ++) if(job -> pids[i]) _reap(job, i, 0);
   _finish(job);
@@ -579,7 +580,7 @@ int Job_status(Job job){
 }
 
 Job Job_start(Job job){
-  if(! __26) __27();
+  if(! __27) __28();
   if(! job){
     static const X2CErrorSite _143 = {.file = "../../lib/process.x",.function = "Job_start",.line = 294,.runtime = 1};
     x2c_error_raise_n(& _143, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Job.start")), NULL))));
@@ -832,7 +833,7 @@ static char * * _environment(Map env){
   Array entries = Array_new();
   for(char * * entry = environ;  * entry;  entry ++){
     String text = String_new(* entry);
-    int equals = String_find(text, __23);
+    int equals = String_find(text, __24);
     if(!(Map_contains(names, String_var((equals < 0 ? text : String_getslice(text, (-2147483647 - 1), x2c_slice_bound(equals), 1)))))) Array_push(entries, String_var(text));
   }
   {
@@ -845,7 +846,7 @@ static char * * _environment(Map env){
       name = _44;
       value = _45;
       Array_push(entries, String_var(({
-        Var _100 = String_var(Var_str(name));  Var _101 = String_var(Var_str(value));  String_join(NULL, cons(_100, cons(String_var(__24), cons(_101, NULL))));
+        Var _100 = String_var(Var_str(name));  Var _101 = String_var(Var_str(value));  String_join(NULL, cons(_100, cons(String_var(__25), cons(_101, NULL))));
       }
       )));
     }
@@ -1151,7 +1152,7 @@ void File_path_error(Var, String, int);
 
 _Noreturn static void _child_failed(Failure failure, String dir, char * * argv){
   int error = failure.error;
-  if(failure.step == 8804) File_path_error(String_var(__25), dir, error);
+  if(failure.step == 8804) File_path_error(String_var(__26), dir, error);
   String program = String_new(argv[0]);
   if(error == ENOENT){
     Var _124 = String_var(String_join(NULL, cons(String_var(String_new("Job.start")), NULL)));

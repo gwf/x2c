@@ -1472,6 +1472,8 @@ static List _initializer_value(Emitter * e, List ast){
   List input = NULL;
   List cases = Ast_initializer_cases(ast, &(input));
   if(List_truth(input)) return _initializer_macro(&((* e)), input, cons(__116, cases));
+  List braces = Ast_initializer_braces(cases);
+  if(List_truth(braces)) return _tokens(&((* e)), List_var(braces));
   List result = NULL;
   {
     List choice;
@@ -1537,7 +1539,7 @@ int Type_is_threaded(Type);
 
 static List _local_static(Emitter * e, List declaration, List body){
   while(x2c_var_equal_lane(List_car(declaration), Symbol_var(104))){
-    (* e).origin = Var_int(Var_convert_at(List_cadr(declaration), 3453797, ({ static const X2CErrorSite _379 = {.file = "../../src/emit/initialization.x",.function = "_local_static",.line = 134}; & _379; })));
+    (* e).origin = Var_int(Var_convert_at(List_cadr(declaration), 3453797, ({ static const X2CErrorSite _379 = {.file = "../../src/emit/initialization.x",.function = "_local_static",.line = 136}; & _379; })));
     declaration = Var_list_payload(List_caddr(declaration));
   }
   if(f14_initialization____static_case_entry(body)){
