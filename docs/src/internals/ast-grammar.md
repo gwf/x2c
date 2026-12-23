@@ -689,7 +689,8 @@ ENV-ROW    ::= (IDENTITY VALUE)
 
 </div>
 
-`--dump-ast` prints a definition as `(macrodef <macro NAME>)`.
+`--dump-ast` prints only a definition's name row, as
+`(macrodef (name NAME))`.
 The definition producer writes one of each descriptor row except `env`;
 `Macro_close` can append the captured environment. Consumers use assoc lookup,
 not the physical row order. Kind and target categories select ordinary

@@ -3,15 +3,15 @@
 
 (preproc "#include <stdio.h>")
 
-(macrodef <macro is_type>)
+(macrodef (name is_type))
 
-(macrodef <macro is_tag>)
+(macrodef (name is_tag))
 
-(macrodef <macro is_not_type>)
+(macrodef (name is_not_type))
 
-(macrodef <macro is_not_tag>)
+(macrodef (name is_not_tag))
 
-(macrodef <macro is_pointer>)
+(macrodef (name is_pointer))
 
 (function (int) 
  (bind (binding 1 "main") ((fnmod (params (param (void) (bind () ())))))) 

@@ -1,7 +1,7 @@
 
 (preproc "#include \"x2c.x\"")
 
-(macrodef <macro fixture.row>)
+(macrodef (name fixture.row))
 
 (typedef 
  (struct "Pair" 

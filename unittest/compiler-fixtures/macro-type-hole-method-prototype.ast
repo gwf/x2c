@@ -3,7 +3,7 @@
 
 (typedef (int) (bindings (bind (binding 1 "Box") ())))
 
-(macrodef <macro box>)
+(macrodef (name box))
 
 (declare ("Var") 
  (bindings 

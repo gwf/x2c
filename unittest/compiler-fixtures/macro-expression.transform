@@ -1,7 +1,7 @@
 
 (preproc "#include \"x2c.x\"")
 
-(macrodef <macro twice>)
+(macrodef (name twice))
 
 (function (int) 
  (bind (binding 1 "main") ((fnmod (params (param (void) (bind () ())))))) 

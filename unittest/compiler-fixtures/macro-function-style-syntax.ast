@@ -1,19 +1,19 @@
 
 (preproc "#include \"x2c.x\"")
 
-(macrodef <macro assign>)
+(macrodef (name assign))
 
-(macrodef <macro twice>)
+(macrodef (name twice))
 
-(macrodef <macro grouped>)
+(macrodef (name grouped))
 
-(macrodef <macro increment>)
+(macrodef (name increment))
 
-(macrodef <macro define_generated>)
+(macrodef (name define_generated))
 
-(macrodef <macro legacy_assign>)
+(macrodef (name legacy_assign))
 
-(macrodef <macro legacy_increment>)
+(macrodef (name legacy_increment))
 
 (function (int) 
  (bind (binding 1 "generated") ((fnmod (params (param (void) (bind () ())))))) 

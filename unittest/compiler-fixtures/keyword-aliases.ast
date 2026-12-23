@@ -1,25 +1,25 @@
 
 (preproc "#pragma once")
 
-(macrodef <macro fixture.imported>)
+(macrodef (name fixture.imported))
 
 (preproc "#include \"x2c.x\"")
 
 (preproc "#include \"keyword-aliases-import.x\"")
 
-(macrodef <macro fixture.increment>)
+(macrodef (name fixture.increment))
 
-(macrodef <macro fixture.twice_value>)
+(macrodef (name fixture.twice_value))
 
-(macrodef <macro fixture.frozen>)
+(macrodef (name fixture.frozen))
 
-(macrodef <macro fixture.repeat>)
+(macrodef (name fixture.repeat))
 
-(macrodef <macro fixture.once>)
+(macrodef (name fixture.once))
 
-(macrodef <macro fixture.preserve_field>)
+(macrodef (name fixture.preserve_field))
 
-(macrodef <macro fixture.preserve_unit>)
+(macrodef (name fixture.preserve_unit))
 
 (function (static int) 
  (bind (binding 1 "calculate") 
@@ -59,7 +59,7 @@
       (expr (int) 
        (op + (expr (int) (literal (int) "1")) (expr (int) (literal (int) "4"))))))))))
 
-(macrodef <macro fixture.frozen>)
+(macrodef (name fixture.frozen))
 
 (function (static int) 
  (bind (binding 6 "frozen_after_redefinition") 

@@ -52,8 +52,7 @@ static List _renumbered_bindings(List ast) {
 }
 
 static String _node_repr(List node) {
-  if (node ~= %(macrodef (name ?name) *))
-    return %"(macrodef <macro $name>)";
+  if (node ~= %(macrodef ?name *)) return %(macrodef $name).repr();
   return node.repr();
 }
 

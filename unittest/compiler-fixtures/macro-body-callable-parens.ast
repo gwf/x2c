@@ -10,9 +10,9 @@
           (op + (expr (int) (ident (binding 2 "value"))) 
            (expr (int) (literal (int) "1"))))))))
 
-(macrodef <macro define_body_callers>)
+(macrodef (name define_body_callers))
 
-(macrodef <macro call_parenthesized>)
+(macrodef (name call_parenthesized))
 
 (function (static int) 
  (bind (binding 4 "macro_body_parens") 

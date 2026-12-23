@@ -5,7 +5,7 @@
  (bind (binding 1 "record_rows") ((fnmod (params (param (void) (bind () ())))))) 
  (block (at 1 (return ("List") (expr ("List") (expr ("List") (cache 53)))))))
 
-(macrodef <macro record>)
+(macrodef (name record))
 
 (typedef 
  (struct (binding 2 "GeneratedRecord") 
