@@ -121,6 +121,10 @@ Ordinary translation resolves includes itself and terminates cycles without
 it. These modes and `--dump-cpp` reject module units and indented units,
 because the host preprocessor reads them as C. `--cpp-symbols` and
 `--live-symbols` also reject script units, because the `#!` line is not C.
+They do not read a file-scope `expand` applied to an inline `macro`, in the
+unit or a file it includes. The host preprocessor also expands the macros of
+system headers, so a use of `I` from `<complex.h>` becomes an imaginary
+literal, which x2c does not read.
 
 Every ordinary `.x` translation unit implicitly loads the `x2c.x` standard
 runtime prelude. The compiler also emits `#include "x2c.h"` in its generated
