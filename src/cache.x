@@ -713,8 +713,8 @@ static void _native_input(Compiler c, List row, int header) {
   List names = %(native-inputs $header);
   List inputs = $(declaration);
   foreach (List part in words) {
-    (String name, List rows) = part;
-    inputs = %((preproc "#ifdef $name") @inputs (preproc "#endif"));
+    (String name, List rows, int used) = part;
+    if (used) inputs = %((preproc "#ifdef $name") @inputs (preproc "#endif"));
     if (name in c.fact(names)) continue;
     c.set_fact(names, cons(name, c.fact(names)));
     foreach (List definition in rows) {
