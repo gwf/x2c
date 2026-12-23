@@ -97,6 +97,8 @@ module List _initializer_value(Emitter &e, List ast) {
   List cases = Ast.initializer_cases(ast, input);
   if (input)
     return _initializer_macro(e, input, %(initval @cases));
+  List braces = Ast.initializer_braces(cases);
+  if (braces) return _tokens(e, braces);
   List result = NULL;
   foreach (List choice in cases.reverse()) {
     (List condition, List path, Type type, List value) = choice;

@@ -115,7 +115,7 @@ static List _designated_path(
         List reference = NULL;
         List captured = _capture_index(c, index, reference);
         selectors = cons(%(indexinit $captured), selectors);
-        type = owner.dereference();
+        type = owner.is_array() ? owner.dereference() : NULL;
         path = cons(%($owner index $reference $type ()), path);
         node = inner;
         continue;
@@ -147,7 +147,7 @@ static List _named_field_path(Compiler c, Type type, Var name, List parent) {
 
 /* An enum constant captures one native index expansion where the original
    designator occurred. Its ordinary cast shape survives normalization. */
-static List _capture_index(Compiler c, List index, List &reference) {
+module List _capture_index(Compiler c, List index, List &reference) {
   match (index)
     case %(expr ? (cast (enum ((op = ?binding ?original)))
           (!set ?value (expr ? (ident ?binding))))): {
@@ -167,11 +167,14 @@ static List _capture_index(Compiler c, List index, List &reference) {
   return %(expr $type (cast $native $reference));
 }
 
+/* The excess state holds whenever no other does, so it follows them. */
 static List _merge_states(Array states) {
   Map positions = {};
   Array merged = [];
+  List excess = NULL;
   foreach (List state in states) {
     (List condition, List path, int available) = state;
+    if (!available) { excess = state; continue; }
     List key = $(path, available);
     Var stored;
     if (!positions.try_get(key, stored)) {
@@ -185,6 +188,7 @@ static List _merge_states(Array states) {
     merged[at] = $(condition, path, available);
   }
   states.free();
+  if (excess) merged.push(excess);
   return merged.list_free();
 }
 
