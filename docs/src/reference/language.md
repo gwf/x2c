@@ -1303,7 +1303,9 @@ A typedef descendant with no exact adoption may use the nearest visible
 ancestor's resolved conformance. It reuses the ancestor's methods, associated
 types, conversions, and representation without creating an adoption, adapter,
 native alias, descriptor, runtime tag, registration, or conformance output for
-the descendant. An exact descendant adoption resolves a new conformance and
+the descendant. A method that the descendant or a nearer ancestor declares
+replaces the inherited member, as [dot-call lookup](#dot-call-lookup)
+describes. An exact descendant adoption resolves a new conformance and
 takes precedence. If that exact adoption is invalid, it is diagnosed and lookup
 does not fall back to an older ancestor. A local ancestor adoption is inherited
 only in translation units where that adoption is visible.
@@ -1378,11 +1380,20 @@ each typedef parent. At each type, it tries the type's own method, then a
 method added by an imported package, then the member selected by protocol
 conformance.
 
-The nearest adopted conformance may be exact or inherited. If it resolves the
-member as anything other than `implemented`, its selection takes precedence
-over the type's own method. If the conformance is inherited and the type's
-own method would otherwise handle the call, the compiler reports an error.
-Adopt the protocol explicitly for that type to select its own method.
+If a type's own adoption resolves the member as anything other than
+`implemented`, that selection takes precedence over the type's own method. An
+inherited conformance never hides a nearer type's method.
+
+Operators, `in`, `foreach`, truth tests, and `auto` cleanup select the same
+nearest method when an inherited conformance supplies the member. The method
+must have a signature that an adoption by its type would accept. Otherwise
+these forms keep the inherited member. Inside the replacement's own body they
+also use the inherited member, so `return a == b;` in `Row.equal` does not
+call itself.
+
+A boxed value dispatches through its runtime tag. A derived type without its
+own `Var` adoption shares its ancestor's tag, so a call on the box runs the
+ancestor's method.
 
 ### Conversions required by adapters
 
@@ -4553,9 +4564,9 @@ ambient `Error` channel.
 Native C arrays and pointers retain C indexing. `Array`, `List`, `String`, and
 `Map` also define indexed access.
 
-A typedef of one of these four collections inherits its bracket reads. An
-exact `getindex` method on the alias takes precedence over the inherited
-getter. A typedef of an ordinary C pointer keeps native indexing unless it
+A typedef of one of these four collections inherits its bracket reads. A
+`getindex` method on the alias, or on the nearest typedef parent that declares
+one, takes precedence over the inherited getter. A typedef of an ordinary C pointer keeps native indexing unless it
 defines its own `getindex` method. Indexed writes and updates continue to use
 the collection's mutation operations; a read override does not replace them.
 

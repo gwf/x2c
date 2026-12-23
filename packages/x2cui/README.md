@@ -963,6 +963,11 @@ The host uses `<close>` and `<quit>` requests and responds with `<accept>` or
 `<cancel>`. Repeated requests coalesce. Quit replaces a pending close with a
 new token. A response to an old token returns false.
 
+The compiler reports a `region` warning where `AppExit.new` keeps the `auto`
+`app` below. The program is correct, because `exit` is released before `app`.
+See [Warnings about correct
+code](../../docs/src/guide/regions.md#warnings-about-correct-code).
+
 ```c
 import "x2cui" with App, Ui, AppExit, AppExitRequest;
 

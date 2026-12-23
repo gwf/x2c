@@ -45,6 +45,6 @@ int main(void) {
   printf("%d %d %d %d %d\n", inherited_total, overridden_total,
          parent_calls, inherited_calls, override_calls);
   return inherited_total == 6 && overridden_total == 6 &&
-         parent_calls == 2 && inherited_calls == 0 && override_calls == 1
+         parent_calls == 1 && inherited_calls == 1 && override_calls == 1
        ? 0 : 1;
 }

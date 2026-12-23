@@ -587,6 +587,28 @@ static Type _find_member(
   return actual;
 }
 
+/* The method `owner` declares for `member` of `base`, as `(source
+   signature)`, when an adoption by `owner` would accept it, or NULL. */
+module List _conforming_method(
+  Compiler c, Type base, Type owner, String member) {
+  if (_record(c, base) ~= %(? ? ?(String binder) (associated *associations)
+                            (members *templates))) {
+    Type template = templates.assoc(member);
+    if (!template) return NULL;
+    String source = NULL;
+    Type actual = _method_signature(c, owner, owner, member, source);
+    if (!actual) return NULL;
+    Map variables = {}, bindings = {};
+    variables[binder] = 1;
+    bindings[binder] = owner;
+    foreach (List association in associations)
+      variables[association.car()] = 1;
+    if (_unify_signature(template, actual, variables, bindings))
+      return $(source, actual);
+  }
+  return NULL;
+}
+
 static Type _method_signature(
   Compiler c, Type owner, Type participant, String member,
   String &selected) {

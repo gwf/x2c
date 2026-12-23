@@ -59,8 +59,10 @@ itself is not a participant. Expressions with the base's exact static type
 continue to use its own methods.
 
 A typedef can inherit the nearest visible ancestor's resolved protocol
-methods without its own adoption. It also inherits the associated types,
-conversions, and representation unchanged. The compiler creates no new
+methods without its own adoption. A method the typedef declares itself takes
+the place of the inherited one, in operators and `auto` cleanup as well as
+dot calls. The typedef also inherits the associated types, conversions, and
+representation unchanged. The compiler creates no new
 adoption, adapter, alias, descriptor, tag, or registration for that use. A
 `Var` descriptor is the per-tag table of methods the runtime uses for boxed
 values.

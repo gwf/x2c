@@ -51,26 +51,17 @@ List Compiler.protocol_member_names(Compiler c, Type participant) {
   return names.list_free();
 }
 
-/** Reports whether conformance supersedes an ambient direct member: 0 when
-    it does not, 1 when the participant's own adoption does, and 2 when an
-    ancestor's adoption does. The result is cached for the canonical
-    participant and uses the first visible adopted ancestor that declares
-    the member.
+/** Reports whether the participant's own adoption supersedes an ambient
+    direct member. An ancestor's adoption never does. The result is cached
+    for the canonical participant.
 */
 int Compiler.protocol_rejects_direct_member(
   Compiler c, Type participant, String member) {
   Type owner = participant.canonicalize();
   int rejects = 0;
   $memo(c.proto_cache, $("protocol-rejects", owner, member), rejects) {
-    List protocols = _ordered_occurrences(c);
-    foreach (Type ancestor in _ancestry(c, owner)) {
-      List row = _member_row(c, protocols, ancestor, member);
-      if (row) {
-        Symbol status = row.cadr();
-        if (status != <implmntd>) rejects = ancestor == owner ? 1 : 2;
-        break;
-      }
-    }
+    List row = _member_row(c, _ordered_occurrences(c), owner, member);
+    rejects = row && row.cadr() != <implmntd>;
   }
   return rejects;
 }
@@ -103,19 +94,32 @@ void Compiler.dump_conformance(Compiler c, Map globs) {
 
 /** Resolves a protocol member for `participant`.
     Returns a `(binding signature)` pair for the selected implementation or
-    null when no eligible resolved member exists; positive and negative
-    results are cached. Inside the selected implementation itself the result
-    is null, so the member's own body keeps the native operation.
+    null when no eligible resolved member exists. A conforming method of a
+    type nearer than the selected one replaces an inherited member. Inside a
+    replacement the inherited member applies, and inside the selected
+    implementation itself the result is null, so its body keeps the native
+    operation.
 */
 List Compiler.resolve_protocol_member(
   Compiler c, Type participant, String member_name) {
   // A const or volatile receiver adopts exactly what its unqualified type
   // adopts, so conformance is keyed on the unqualified participant.
-  List resolved = _resolve_member(c, participant.canonicalize(), member_name);
+  List ancestry = _ancestry(c, participant.canonicalize());
+  List resolved = _resolve_member(c, ancestry, member_name);
   if (!resolved) return NULL;
-  (String spelling, Type signature) = resolved;
-  if (spelling == c.fn_name) return NULL;
-  return $(c.sym.reference($(spelling), NULL), signature);
+  List nearer = _nearer_method(c, ancestry, member_name, resolved.car());
+  return _member_reference(c, nearer ? nearer : resolved);
+}
+
+/** Resolves a protocol member that `participant` provides without its
+    ancestors, in the form `resolve_protocol_member` returns. A walk over the
+    ancestors can then prefer each type's own method.
+*/
+List Compiler.exact_protocol_member(
+  Compiler c, Type participant, String member_name) {
+  List resolved =
+    _resolve_member(c, $(participant.canonicalize()), member_name);
+  return resolved ? _member_reference(c, resolved) : NULL;
 }
 
 /** Returns the resolved conformance for `participant` and `base`, if any.
@@ -227,11 +231,10 @@ static void _dump_row(
 
 /* Cache the selected declaration, not a transaction-owned binding identity. */
 static List _resolve_member(
-  Compiler c, Type participant, String member_name) {
-  List key = $("protocol-member", participant, member_name), selected = NULL;
+  Compiler c, List ancestry, String member_name) {
+  List key = $("protocol-member", ancestry, member_name), selected = NULL;
   $memo(c.proto_cache, key, selected) {
     List protocols = _ordered_occurrences(c);
-    List ancestry = _ancestry(c, participant);
     /* A generated member is selected before a direct base alias. */
     selected = _generated_member(c, ancestry, member_name);
     if (!selected)
@@ -240,6 +243,31 @@ static List _resolve_member(
       selected = _adopted_member(c, protocols, ancestry, member_name);
   }
   return selected;
+}
+
+static List _member_reference(Compiler c, List resolved) {
+  (String spelling, Type signature) = resolved;
+  if (spelling == c.fn_name) return NULL;
+  return $(c.sym.reference($(spelling), NULL), signature);
+}
+
+/* The nearest method that conforms to a protocol `ancestry` takes part in,
+   declared by a type before the one that provides `selected`, or NULL. */
+static List _nearer_method(
+  Compiler c, List ancestry, String member, String selected) {
+  foreach (Type owner in ancestry) {
+    String spelling = _member_spelling(owner, member);
+    if (spelling == selected) return NULL;
+    if (spelling == c.fn_name) continue;
+    foreach (List entry in _ordered_occurrences(c)) {
+      Type base = entry.car();
+      if (!(base in ancestry) &&
+          !c.protocol_members_for(ancestry.car(), base)) continue;
+      List method = _conforming_method(c, base, owner, member);
+      if (method) return method;
+    }
+  }
+  return NULL;
 }
 
 static List _generated_member(
