@@ -641,7 +641,87 @@ static List _add(Capture &k) {
     expression = $!($captured_type){ *$expression };
   if (reference && %(lambda-snapshot $binding) in k.facts)
     $fail.lambdas_capture_enclosing(k.c, k.c.token, k.original);
+  if (reference) {
+    expression = _parameter_address(k.c, expression, captured_type);
+    captured_type = _capture_bounds(k, captured_type, expression);
+  }
   return _record(k, captured_type, expression, reference);
+}
+
+/* The address `address` as an array parameter's: C declares the parameter as
+   a pointer to its element, so `type` refers to that pointer. */
+static List _parameter_address(Compiler c, List address, Type &type) {
+  if (address ~= %(expr (& (dim *) *element)
+                    (op & (expr ? (!set ?name (ident ?binding))))) &&
+      %(parameter $binding) in c.semantic_binding_facts()) {
+    type = %(& * @element);
+    return %(expr $type (op & (expr (* @element) $name)));
+  }
+  return address;
+}
+
+/* `type`, a reference to what `address` holds the address of, as the lifted
+   function declares it: each bound that function cannot read is replaced. */
+static Type _capture_bounds(Capture &k, Type type, List address) {
+  Type whole = k.c.sym.normalize_declared_type(type), object = whole.cdr();
+  List value = $!($object){ *$address };
+  Array parts = [<&>];
+  int changed = 0;
+  for (List rest = object; rest; rest = rest.cdr()) {
+    Var part = rest.car();
+    Type element = rest.cdr();
+    if (part == <*>) value = $!($element){ *$value };
+    else if (part ~= %(dim ?(List bound))) {
+      List first = $!($element){ $value[0] };
+      if (_bound_is_local(k.c, bound)) {
+        part = %(dim $(_capture_bound(k, bound, value, first)));
+        changed = 1;
+      }
+      value = first;
+    }
+    parts.push(part);
+  }
+  return changed ? parts.list_free() : type;
+}
+
+/* Whether the function a lambda lifts to cannot read `bound` as its array
+   did: the bound calls a function, reads an object, or names a local
+   enumerator. A name without a type is a C macro. */
+static int _bound_is_local(Compiler c, List bound) {
+  List node;
+  $ast.walk(bound, node)
+    match (node) {
+      case %(expr ? $($sizeof_expression(?operand))): {
+        List inner;
+        $ast.walk(operand, inner)
+          if (inner ~= %(dim ?(List nested)) && _bound_is_local(c, nested))
+            return 1;
+        continue;
+      }
+      case %(expr (? *) (call (expr (? *) ?) *)): return 1;
+      case %(expr (!set ?type (? *)) (ident ?(List binding))): {
+        // A declared type spells its names.
+        if (binding ~= %(?)) binding = c.sym.lookup(binding, NULL);
+        if (!c.names_enumerator(binding, type) ||
+            c.sym.binding_is_local(binding))
+          return 1;
+      }
+    }
+  return 0;
+}
+
+/* A local enumerator's bound is its value. A variable bound was fixed when
+   its object was declared, so the lambda snapshots the element count of
+   `value`, whose first element is `first`. */
+static List _capture_bound(Capture &k, List bound, List value, List first) {
+  Var count = k.c.meta_integer(bound);
+  if (count.is_integer()) return $(count.str());
+  Type size = %("size_t");
+  List elements = $!($size){ sizeof($value) / sizeof($first) };
+  List captured = _new_capture(
+    k, k.c.fresh_name("lambda_bound"), size, elements);
+  k.c.set_fact(%(lambda-snapshot $captured), 1);
+  return %(expr $size (ident $captured));
 }
 
 /* A supplied value resolves outside its lambda and the lambdas inside it. */
@@ -653,24 +733,34 @@ static List _resolve_outside(Compiler c, List frame, Var value) {
   }
 }
 
-/* The captured copy is a fresh automatic binding: a reference parameter or
-   a snapshot, which joins the locals of its spelling outside a template.
-   Rows join the lambda's order newest first. */
+/* The captured copy is a reference parameter or a snapshot, which joins the
+   locals of its spelling outside a template. */
 static List _record(
   Capture &k, Type captured_type, List expression, int reference) {
   Compiler c = k.c;
-  List captured = c.sym.introduce(Ast.binding_spelling(k.binding));
-  List row = %(capture $captured $captured_type $expression);
-  c.set_fact(k.key, row);
-  c.set_fact(%(automatic $captured), 1);
-  c.set_fact(%(type $captured), captured_type);
-  c.set_fact(%(lambda-depth $captured), k.depth);
+  List captured = _new_capture(
+    k, Ast.binding_spelling(k.binding), captured_type, expression);
   _inherit_spelling(c, k.binding, captured);
   if (reference) c.set_fact(%(reference-param $captured), 1);
   else c.set_fact(%(lambda-snapshot $captured), 1);
-  List order = %(lambda-order $(k.scope));
-  c.set_fact(order, cons(row, k.facts.getdefault(order, %())));
+  List row = %(capture $captured $captured_type $expression);
+  c.set_fact(k.key, row);
   return row;
+}
+
+/* Adds a capture of `expression` under a fresh automatic binding, which it
+   returns. Rows join the lambda's order newest first. */
+static List _new_capture(
+  Capture &k, String spelling, Type type, List expression) {
+  Compiler c = k.c;
+  List captured = c.sym.introduce(spelling);
+  c.set_fact(%(automatic $captured), 1);
+  c.set_fact(%(type $captured), type);
+  c.set_fact(%(lambda-depth $captured), k.depth);
+  List order = %(lambda-order $(k.scope));
+  List row = %(capture $captured $type $expression);
+  c.set_fact(order, cons(row, k.facts.getdefault(order, %())));
+  return captured;
 }
 
 /* A capture is the lifted function's copy of `source` under its spelling,

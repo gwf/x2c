@@ -4706,7 +4706,9 @@ parameters keep the address of the typed lvalue. If a pointer parameter has
 no `Var` tag of its own, as with `const char *` or `struct timespec *`, it
 accepts any pointer or `String` argument. A C string argument such as
 `"localhost"` or a `char *` value converts to `String` as it would for any
-`Var` destination.
+`Var` destination, and an enumerator or `enum` object converts to its integer
+value. An argument with no x2c type, such as an object-like C macro, is an
+error; cast it or assign it to a typed variable first.
 
 A struct parameter passed by value receives a `<p48>` pointer to the bytes to
 copy. A struct result arrives as a `<p48>` pointer to a copy in the active
@@ -4748,6 +4750,12 @@ A default capture of an outer reference parameter snapshots its current
 referent. `using &name` retains the caller's alias without another cell.
 Reference captures retain the source's qualifiers: capturing a `const` object
 by reference does not make it writable.
+
+An array captured by reference keeps the bounds it was declared with. For a
+variable-length array, the lambda records the element counts when it is
+created, so a later change to the variable that sized the array has no
+effect, and `sizeof` in the body gives the array's size. An array parameter
+is a pointer, as in C, so the lambda shares that pointer.
 
 Nested lambdas capture from their enclosing lexical environment. Sharing an
 original variable requires `using &name` at every enclosing lambda. An inner

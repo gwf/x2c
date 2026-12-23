@@ -245,12 +245,24 @@ module void _check_dynamic_target(Compiler c, List target, Token origin) {
     $fail.expressions_dynamic_address(c, origin);
 }
 
+/** Reports whether `binding`, read as `type`, is an enumerator: a constant
+    of its enum rather than an object. An included header's enumerator is
+    known by its enum's member list.
+*/
+int Compiler.names_enumerator(Compiler c, List binding, Type type) {
+  if (%(enum-value $binding) in c.semantic_binding_facts()) return 1;
+  if (!type.is_enum() || c.sym.binding_is_local(binding)) return 0;
+  Type definition = c.sym.get(%(@type "enumerators"));
+  return definition.has_enumerator(Ast.binding_spelling(binding));
+}
+
 module int _is_addressable(Compiler c, List expression) {
   match (expression) {
-    case %(expr ? (ident ?binding)): {
+    case %(expr ?type (ident ?binding)): {
       Map facts = c.semantic_binding_facts();
       Type declared = facts[%(type $binding)];
       return !(%(lambda-snapshot $binding) in facts) &&
+             !c.names_enumerator(binding, type) &&
              !(declared ~= %(* register *));
     }
     case %(expr ? $($indexed(?receiver, ?selector))):

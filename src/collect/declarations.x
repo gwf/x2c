@@ -692,12 +692,5 @@ static void _collect_header_rows(Compiler c, String path, Map rows) {
 static int _is_enumerator(Map gathered, String name, List type) {
   if (!type.type().is_enum()) return 0;
   Var stored = gathered[%(@type "enumerators")];
-  if (stored is not <list>) return 0;
-  List members = stored.list().last();
-  foreach (List member in members)
-    match (member) {
-      case %(op = (?item) ?): if (item == name) return 1;
-      case %(?item): if (item == name) return 1;
-    }
-  return 0;
+  return stored is <list> && stored.list().type().has_enumerator(name);
 }
