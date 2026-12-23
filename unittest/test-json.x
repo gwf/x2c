@@ -198,6 +198,13 @@ static void json_nesting_is_limited_to_512_levels(void) {
   String deepest = %"$("[".repeat(512))$("]".repeat(512))";
   Var value = Json.parse(deepest);
   EXPECT_STR_EQ(value.json(), deepest);
+  Var too_deep = [value];
+  int refused = 0;
+  try too_deep.json();
+  catch %(size-limit *): refused++;
+  EXPECT_INT_EQ(refused, 1);
+  String filled = %"$("[".repeat(512))1$("]".repeat(512))";
+  EXPECT_STR_EQ(Json.parse(filled).json(), filled);
   String deeper = %"$("{\"a\":".repeat(513))1$("}".repeat(513))";
   _expect_rejected(deeper, "nesting exceeds 512 levels");
   _expect_rejected("[".repeat(100000), "nesting exceeds 512 levels");

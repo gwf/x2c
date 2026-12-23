@@ -283,7 +283,8 @@ void _x2c_json_write(Buffer out, Var value, int pretty) {
   _x2c_json_write_at(out, value, pretty, 0);
 }
 
-/* A derived record supplies the nesting depth of a field. */
+/* `depth` counts the arrays and objects around `value`. A derived record
+   supplies the depth of a field. */
 void _x2c_json_write_at(Buffer out, Var value, int pretty, int depth) {
   Writer w = {.out = out, .pretty = pretty, .floor = _x2c_stack_floor()};
   _write_value(w, value, depth);
@@ -563,13 +564,13 @@ static String _json(Var value, int pretty) {
   return out;
 }
 
+/* Checks that an array or object can open inside `depth` others. */
 static inline void _check_depth(int depth, unsigned long floor) {
-  if (depth > JSON_MAX_DEPTH) $error.write.depth();
+  if (depth >= JSON_MAX_DEPTH) $error.write.depth();
   if (_x2c_stack_below(floor)) $error.write.stack();
 }
 
 static void _write_value(Writer &w, Var value, int depth) {
-  _check_depth(depth, w.floor);
   if (value.is_null()) { w.out.write("null"); return; }
   Symbol tag = value.tag();
   switch (tag) {
@@ -585,6 +586,7 @@ static void _write_value(Writer &w, Var value, int depth) {
 }
 
 static void _elements(Writer &w, Var sequence, int depth) {
+  _check_depth(depth, w.floor);
   int count = 0;
   w.out.write_char('[');
   foreach (Var element in sequence) {
@@ -616,6 +618,7 @@ static String _object_name(String text) {
 }
 
 static void _members(Writer &w, Map object, int depth) {
+  _check_depth(depth, w.floor);
   auto Array names = [];
   foreach (Var (name, member) in object) {
     if (name is not <string> && !name.is_atom()) {
