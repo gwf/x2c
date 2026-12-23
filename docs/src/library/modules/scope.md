@@ -167,8 +167,10 @@ Allocates `size` uninitialized bytes in the active scope with a finalizer.
 reclaimed: by `Scope.free`, by `Scope.realloc` to size zero, by the
 close or destruction of its scope, or by thread and process shutdown.
 The finalizer follows the block through `Scope.move` and survives
-`Scope.realloc`, which passes `drop` the resized pointer. Blocks are
-reclaimed most recent first, so a finalizer sees older blocks still live.
+`Scope.realloc`, which passes `drop` the resized pointer. A dying scope
+destroys its child scopes first, then reclaims its own blocks most recent
+first. A finalizer sees older blocks of its own scope still live, but not
+storage in a child scope, such as the hash table of a very large Map.
 
 A wrapper for a native handle allocates its record this way and releases
 the handle from `drop`; an explicit early release that clears the field

@@ -1501,6 +1501,10 @@ Ordinary translation resolves includes itself and terminates cycles without
 it. These modes and `--dump-cpp` reject module units and indented units,
 because the host preprocessor reads them as C. `--cpp-symbols` and
 `--live-symbols` also reject script units, because the `#!` line is not C.
+They do not read a file-scope `expand` applied to an inline `macro`, in the
+unit or a file it includes. The host preprocessor also expands the macros of
+system headers, so a use of `I` from `<complex.h>` becomes an imaginary
+literal, which x2c does not read.
 
 Every ordinary `.x` translation unit implicitly loads the `x2c.x` standard
 runtime prelude. The compiler also emits `#include "x2c.h"` in its generated
@@ -1835,8 +1839,9 @@ int main(void):
   wraps. Without the `@`, the line would end with `;` as a statement macro
   call does.
 - **Explicit forms.** Braces and semicolons written explicitly keep their
-  meaning, and braces that make values, such as initializers and Map
-  literals, never open blocks.
+  meaning. A line that ends at the closing brace of a block, such as a
+  function, macro, or control body, takes no `;`. Braces that make values,
+  such as initializers and Map literals, never open blocks.
 
 The tokenizer rewrites each indented form into these brace-form tokens.
 A block is the deeper lines that follow its header, and it closes where the
@@ -6032,7 +6037,7 @@ Lambdas guarantee:
 - assignment, updates, taking a captured binding's address, and passing it by
   reference require `using &name`. Explicit readers and writers share the
   original binding; adding another lambda cannot change a snapshot;
-- globals remain directly accessible.
+- globals and the enumerators of a local `enum` remain directly accessible.
 
 ```x2c
 int value = 1;
@@ -7879,8 +7884,17 @@ Static libraries can depend on other static libraries. Each archive holds
 the target's own objects. An executable or module links each reachable
 archive once, before the libraries it uses.
 
-A target can set defines, C flags, library directories, libraries, link
-flags, package directories, and an output. To build a native module, set
+The manifest accepts these keys:
+
+| Table | Keys |
+| --- | --- |
+| `[project]` | `name`, `default-target`, `build-dir` |
+| `[target.NAME]` strings | `kind`, `output` |
+| `[target.NAME]` arrays | `sources`, `exclude`, `dependencies`, `native-modules`, `include-dirs`, `package-dirs`, `defines`, `c-flags`, `library-dirs`, `libraries`, `link-flags` |
+| `[target.NAME.profile.PROFILE]` | `optimization`, `debug`, `defines`, `c-flags`, `link-flags` |
+
+In a profile, `optimization` is a string, `debug` is a boolean, and the
+other keys are arrays. To build a native module, set
 `kind = "meta-module"`. A target's `native-modules` field lists the module
 targets to load during translation. Like `dependencies`, those modules build
 first. If a module changes, x2c retranslates every target that loads it.
@@ -8413,8 +8427,9 @@ Eight codes are reported as warnings:
   `Scope.free`, `Array.free`, or `cleanup`.
 - `bad-free` reports that `Scope.free` or `Scope.realloc` was given a literal, a
   local's address, or other storage no Scope allocator returned.
-- `literal` reports that a bare word inside a macro is a `Symbol` where a value was
-  probably meant, and shows the unquoted spelling that inserts the value.
+- `literal` reports that a bare word in quoted data has the name of an
+  object-like `#define`. The word is a `Symbol` there. The warning shows the
+  unquoted spelling that inserts the macro's value.
 - `macro` carries what a macro reported through `x2c_diagnostic_warn`, at the
   invocation, with the notes the macro supplied.
 - `conversion` reports that a cast or explicit converter call spells a conversion

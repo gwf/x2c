@@ -44,7 +44,8 @@ Public functions:
 `Ast.rewrite_children`, `Ast.entry_call`, `Ast.reference_guard_exits`,
 `Ast.never_returns`, `Ast.binding_spelling`, `Ast.try_binding`,
 `Ast.without_origin`, `Ast.source_unwrap`, `Symbol.changes_left_operand`,
-`Symbol.is_assignment_op`, `Ast.initializer_functions`, `Ast.initializer_cases`
+`Symbol.is_assignment_op`, `Ast.initializer_functions`,
+`Ast.initializer_cases`, `Ast.initializer_braces`, `Ast.designated_value`
 
 ### [src/builtins.x](../src/builtins.x)
 
