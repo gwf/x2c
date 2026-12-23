@@ -7,8 +7,9 @@ import {isIPv4} from 'node:net';
 import {networkInterfaces, tmpdir} from 'node:os';
 import {basename, extname, join, resolve} from 'node:path';
 import {qr} from './qr.mjs';
-import {pack, packFiles, readPublic} from './package.mjs';
+import {pack, packFiles, readPublic, reportErrors} from './package.mjs';
 
+reportErrors();
 const preview = process.argv[2] === '--preview';
 const args = process.argv.slice(preview ? 3 : 2);
 const paired = args[0] === '--pair';

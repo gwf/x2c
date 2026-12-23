@@ -24,11 +24,14 @@ int main(int argc, char **argv) {
     execvp("python3", args);
     Diagnostics.driver_error(%"cannot run Python 3: $(String.new(strerror(errno)))");
   }
-  int help = op == "--help" || op == "-h";
+  int help = 0;
+  for (int i = 1; i < argc; i++)
+    if (!strcmp(argv[i], "--help") || !strcmp(argv[i], "-h")) help = 1;
   int serve = op == "host" || op == "preview";
   int paired = serve && argc > 2 && !strcmp(argv[2], "--pair");
-  if (!(op == "pack" && argc == 4) && !(serve && argc >= 3 + paired && argc <= 5 + paired)) {
-    puts($dedent(%"
+  if (help || (!(op == "pack" && argc == 4) &&
+               !(serve && argc >= 3 + paired && argc <= 5 + paired))) {
+    fputs($dedent(%"
       Usage:
         x2c web build [--embed-file FILE@/PATH] SOURCE... PUBLIC
         x2c web pack PUBLIC RELEASE
@@ -44,7 +47,9 @@ int main(int argc, char **argv) {
       With --pair, serve GUIDE/index.html and GUIDE/demo alongside
       GUIDE-offline (host) or a package built from GUIDE/demo (preview).
       Pack and both servers use Node 26. Hosting uses an existing mkcert
-      CA trusted by the phone. The default port is 8443. Use 127.0.0.1 for loopback only."));
+      CA trusted by the phone. The default port is 8443.
+      Use 127.0.0.1 for loopback only.
+      "), help ? stdout : stderr);
     return help ? 0 : 2;
   }
   if (!tools.is_dir())
