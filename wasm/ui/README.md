@@ -1,59 +1,33 @@
 # Edit and run x2cui in the browser
 
-Open `/try/?example=x2cui/counter`. Press **Run** and click **Add one**.
+Open [x2c.build](https://x2c.build/) and select **Graphics / counter.x**.
+Press **Run** and click **Add one**.
 Change `clicks++` to `clicks += 7` and rename the button. Run again.
-Switch between **App**, **Output**, **Generated C** and **Header** while
-the program runs. **Restart** creates a new window from the cached module.
-**Stop**, editing the source or changing examples closes the window.
+The filename menu lists the generated C and header.
 
-After **Compile** or **Run**, click **Export Application** below the
-output pane to save the current build. See [standalone applications](export.md)
-for offline use and the optional conversion for macOS WebKit.
-Use **Export Web App** for [Home Screen installation](web-app.md),
-offline startup from a URL and saved files. Try **x2cui/pocket-counter.x**.
+The SDK supplies the compiled [project helper](../editor/meta.md) for the
+first run.
 
-The SDK supplies the compiled helper for the first run.
-Look for **Packaged helper** in the footer. Press **Run** after changing
-the heading or increment. The footer shows **Reused helper** when x2c
-accepts the [saved helper](../editor/meta.md). **Run All** rebuilds the helper.
-
-The selector also includes [orders](../../packages/x2cui/examples/orders.x),
+The Graphics folder also includes [orders](../../packages/x2cui/examples/orders.x),
 [mail](../../packages/x2cui/examples/mail.x) and
 [todo](../../packages/x2cui/examples/todo.x). Try sorting a column,
 selecting a message or adding a task. The app's filesystem lasts only
 until its window closes.
 
-## Build the UI editor
+## Build the browser SDK
 
-Use the [editor prerequisites](../editor/README.md#build-and-run) and the
-[x2cui web dependencies](../../packages/x2cui/README.md). Use a
-fresh stage zero. Run these commands at the repository root.
+Use the [editor prerequisites](../editor/README.md#build-and-run), the
+[x2cui web dependencies](../../packages/x2cui/README.md) and a fresh
+stage zero in a Git checkout. The build scripts use `git ls-files`, so a
+source archive alone will fail.
 
-Use a fresh Git checkout with the site dependencies available. The SDK
-and bootstrap scripts use `git ls-files`. A source archive alone will fail.
-If the gallery reports that another compiler built `autodiff`, the package
-build below uses the checkout's stage-zero compiler. Run the sequence in
-a separate clone to leave existing package builds untouched.
+`make browser-sdk SDK=DIR` runs `wasm/compiler/build.py --site` and
+[package.mjs](package.mjs). [The interface](../README.md) describes how a
+page uses the result.
 
-The editor lists console examples from the precompiled program manifest.
-Require precompilation so missing tools stop the build before Astro runs.
-
-```sh
-npm ci --prefix site
-make -C packages/autodiff build
-d=$(mktemp -d /tmp/x2c-ui.XXXXXXXX)
-python3 -B wasm/compiler/build.py --site "$d/assets"
-node wasm/ui/package.mjs "$d/assets"
-(cd site && PLAYGROUND_REQUIRED=1 node scripts/playground-programs.mjs compile) &&
-(cd site && X2C_TRY_DIR="$d/assets" node_modules/.bin/astro build --outDir "$d/preview")
-python3 -B -m http.server 0 --bind 127.0.0.1 --directory "$d/preview"
-```
-
-For the optional browser checks, run
-`node site/tests/try-browser.mjs http://127.0.0.1:PORT/` with the printed
-port. For the console editor and Lisp alone, follow the
-[console build](../editor/README.md#build-the-site-editor).
-A normal site build omits the editor. Selecting an example loads no compiler or SDK.
+[export.mjs](export.mjs) and [web-app.mjs](web-app.mjs) create
+[standalone applications](export.md) and [Home Screen apps](web-app.md).
+The IDE at x2c.build has no control for them.
 
 ## What the browser builds
 
@@ -85,7 +59,7 @@ A normal site build omits the editor. Selecting an example loads no compiler or 
 The [CBN examples](../../examples/cbn/README.md) share toolbar, playback,
 palette and footer code in [chrome.x](../../examples/cbn/chrome.x).
 The SDK includes this source once in `ui/headers.gz`. The translator
-mounts it at `examples/cbn/chrome.x` and each CBN build compiles it with
+mounts it at `examples/cbn/chrome.x` and `local/chrome.x`, and each CBN build compiles it with
 the selected model. Installed builds run without the source file.
 
 The linker exports
@@ -98,7 +72,7 @@ The host reads the byte directly without calling suspended Wasm code.
 The IDE puts the size button in the CBN footer. For other graphical
 apps, the browser reserves space below the canvas. F6 focuses the
 button and the app retains control of Tab and Escape.
-The [page adapter](../../examples/ide/expand.mjs) requests the same
+The page can request the same
 behavior with `embed=1` and supplies a message port to the player origin.
 Only focus and restore requests travel back on that port. The browser
 sets `X2C_EMBED=1` in these contexts. A participating guest reserves a Tab stop

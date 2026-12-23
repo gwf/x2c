@@ -17,6 +17,8 @@ Gary requests each publication. The session that carries it out advances
 `main` and creates the release tag with `tools/release-main`. The workflows
 never create or move `main` or a production tag.
 
+No workflow here publishes x2c.build. It is a separate project.
+
 ## Account setup
 
 The release setup consists of these account settings. They hold

@@ -6,6 +6,9 @@
 > Open each new Home Screen app online once before using it offline.
 > See [the three iPhone passes](try-install.md#installed-ide-on-iphone).
 > The review record below supersedes the original staging proposals.
+> The IDE left this repository for the separate x2c.build project on
+> 2026-12-22. See [x2c-build.md](x2c-build.md). Its paths and `/try/` below are
+> historical, and links to its files name the last commit that held them.
 
 ## Outcome
 
@@ -290,9 +293,9 @@ document state in the browser. Update the book for approved public changes.
 
 ## I. IDE work
 
-Primary sources are [ide.x](../examples/ide.x), [host.c](../examples/ide/host.c),
-[host.h](../examples/ide/host.h), [compiler.mjs](../examples/ide/compiler.mjs)
-and [Ide.astro](../site/src/components/Ide.astro). Keep browser resources in
+Primary sources are [ide.x](https://github.com/gwf/x2c/blob/d7d518d82/examples/ide.x), [host.c](https://github.com/gwf/x2c/blob/d7d518d82/examples/ide/host.c),
+[host.h](https://github.com/gwf/x2c/blob/d7d518d82/examples/ide/host.h), [compiler.mjs](https://github.com/gwf/x2c/blob/d7d518d82/examples/ide/compiler.mjs)
+and [Ide.astro](https://github.com/gwf/x2c/blob/d7d518d82/site/src/components/Ide.astro). Keep browser resources in
 the adapter and document editing in the workspace. Preserve native stubs
 for browser-only operations and keep the existing event producers and
 consumers aligned.
@@ -365,7 +368,7 @@ Translation time includes any remaining translator setup. The C toolchain
 can load concurrently. A ready signal precedes visible output. Retry uses
 the same explicit action after failures without a located diagnostic.
 
-**Preparation policy (D3).** [The IDE adapter](../examples/ide/compiler.mjs)
+**Preparation policy (D3).** [The IDE adapter](https://github.com/gwf/x2c/blob/d7d518d82/examples/ide/compiler.mjs)
 uses the existing [translator](../wasm/editor/translate.mjs) warm request.
 It carries the example path and fixed SDK configuration. Only Run submits
 draft text. The worker can prepare the compiler, interfaces and fixed
@@ -558,8 +561,8 @@ Defer extra presets and phone simulation until the three dividers work.
 1. Use cbnPrograms from [example-catalog.ts](../site/src/lib/example-catalog.ts)
    and the existing [manifest](../examples/manifest.txt). Maintain the
    established examples/cbn paths and ordering. Keep the existing path
-   and source pairs used by [Ide.astro](../site/src/components/Ide.astro)
-   and [ide-apps.mjs](../site/scripts/ide-apps.mjs) for packaged builds.
+   and source pairs used by [Ide.astro](https://github.com/gwf/x2c/blob/d7d518d82/site/src/components/Ide.astro)
+   and [ide-apps.mjs](https://github.com/gwf/x2c/blob/d7d518d82/site/scripts/ide-apps.mjs) for packaged builds.
 2. Enter the editor with the chosen example selected and idle. Preserve
    existing Classic redirects. Reuse filenames, app titles, notes and the
    Nature guide. No separate metadata project. Use I7a's single filter.
@@ -654,8 +657,8 @@ Defer extra presets and phone simulation until the three dividers work.
 ### I8. Installation, player and recovery (reached staging)
 
 The install session owns the transfer experience, including
-[ide-host.mjs](../site/scripts/ide-host.mjs), the [setup page](../examples/ide/app/index.html)
-and [player](../examples/ide/app/player.js). The app session owns the program
+[ide-host.mjs](https://github.com/gwf/x2c/blob/d7d518d82/site/scripts/ide-host.mjs), the [setup page](https://github.com/gwf/x2c/blob/d7d518d82/examples/ide/app/index.html)
+and [player](https://github.com/gwf/x2c/blob/d7d518d82/examples/ide/app/player.js). The app session owns the program
 inside the frame. Keep the player independent of the IDE after launch.
 
 Keep the prominent Install action. Apply D7 to the existing handoff.
@@ -754,10 +757,10 @@ Do not special-case the word oops in the IDE or infer the cause from Map.
 
 ## Verification and deferrals
 
-Use the existing [IDE browser exercise](../site/tests/ide-browser.mjs),
-[installation exercise](../site/tests/ide-host-browser.mjs) and
-[Classic exercise](../site/tests/try-browser.mjs) as appropriate on a
-local build described in [the IDE README](../examples/ide/README.md).
+Use the existing [IDE browser exercise](https://github.com/gwf/x2c/blob/d7d518d82/site/tests/ide-browser.mjs),
+[installation exercise](https://github.com/gwf/x2c/blob/d7d518d82/site/tests/ide-host-browser.mjs) and
+[Classic exercise](https://github.com/gwf/x2c/blob/d7d518d82/site/tests/try-browser.mjs) as appropriate on a
+local build described in [the IDE README](https://github.com/gwf/x2c/blob/d7d518d82/examples/ide/README.md).
 Adapt coordinate-dependent interactions when controls move. Preserve
 worker reuse, console reads, cancellation, output identity and manifest
 expectations. Keep optional checks optional. No new recurring gate.

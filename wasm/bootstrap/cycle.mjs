@@ -1,5 +1,5 @@
 import Module from './compiler.mjs';
-import {runLLVM} from '../try/clang/bundle.js';
+import {runLLVM} from '../sdk/clang/bundle.js';
 
 const begin = performance.now();
 const log = message => postMessage({line:((performance.now()-begin)/1000).toFixed(1) + ' s  ' + message});
@@ -120,7 +120,7 @@ async function compile(files, system, archives, abi) {
 
 async function run() {
   const inputs = await archive('bootstrap.gz');
-  const {includes} = await archive('../try/sysroot.gz');
+  const {includes} = await archive('../sdk/sysroot.gz');
   for (const [name, data] of Object.entries(inputs.archives))
     inputs.archives[name] = Uint8Array.fromBase64(data);
   await runLLVM(null, {}, {fetchProgress:()=>{}});

@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import gallery from "../../../examples/gallery.json";
 import { slides, articles, playgroundExamples } from "./examples";
-import { embeddedData, galleryExampleId, nativeReason } from "../../scripts/playground-examples.mjs";
+import { galleryExampleId, nativeReason } from "../../scripts/playground-examples.mjs";
 
 type ExampleMarkdown = MarkdownInstance<Record<string, any>>;
 const published = new Map(playgroundExamples.map(entry => [entry.id, entry]));
@@ -94,26 +94,3 @@ export const exampleRoutes = {
   "tours/essentials": "essentials/",
   "tours/language": "language/",
 };
-
-// Only the optional web SDK supplies the package and its runtime.
-const uiNames = process.env.X2C_TRY_DIR && existsSync(join(process.env.X2C_TRY_DIR, "ui", "host.mjs"))
-  ? ["counter", "orders", "mail", "todo"] : [];
-export const uiPrograms = uiNames.map(name => {
-  const path = `packages/x2cui/examples/${name}.x`;
-  const article = exampleEntries.find(entry => entry.path === path);
-  return {path, id:`x2cui/${name}`, source:article?.source ?? read(path),
-    link:article ? `${import.meta.env.BASE_URL}examples/${exampleRoute(article)}` : ""};
-});
-
-// Preserve the order of the standalone CBN programs in the examples manifest.
-export const cbnPrograms = uiNames.length ? manifest
-  .filter(([name]) => name.startsWith("cbn/"))
-  .map(([name]) => {
-    const path = `examples/${name}.x`;
-    return {path, source:read(path)};
-  }) : [];
-
-// Console examples use one translation unit with no input files or threads.
-export const editable = (entry: typeof exampleEntries[number]) =>
-  Boolean(process.env.X2C_TRY_DIR) && entry.program && !entry.nativeReason &&
-  entry.profile !== "threads" && embeddedData(entry.source).length === 0;

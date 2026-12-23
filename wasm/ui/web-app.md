@@ -22,18 +22,17 @@ Screen app can have separate storage. A reload in the editor starts fresh.
 
 ## Create your own
 
-1. Build the [local UI editor](README.md#build-the-ui-editor).
-   Use localhost or HTTPS so the editor can compute file digests.
-2. Open `/try/?example=x2cui/pocket-counter`. Edit the program, press
-   **Compile**, then **Export Web App**. Choose the Home Screen name and
-   click **Download ZIP**. The name also supplies initials for the icons.
-   The program chooses its window title with `App.open`.
-3. Unzip the five files together in a dedicated directory on an HTTPS site.
+No site serves the original editor's **Export Web App** control now. The
+[exporter](web-app.mjs) remains and produces the ZIP file described here.
+Its Home Screen name also supplies initials for the icons. The program
+chooses its window title with `App.open`.
+
+1. Unzip the five files together in a dedicated directory on an HTTPS site.
    Open the directory URL with its trailing slash. Serve the files
    unchanged, with JavaScript enabled for `worker.js`. For a local test
    on the same computer, run `python3 -m http.server 8000 --bind 127.0.0.1`
    in the parent directory and visit the app folder on that port.
-4. To update, replace the files at the same URL. Publish `worker.js`
+2. To update, replace the files at the same URL. Publish `worker.js`
    last. Open while online and reopen after the update message.
    Keep the URL stable to retain access to saved files.
 
@@ -82,13 +81,4 @@ recomputes the worker digests. Both versions require JSPI and WebGL 2.
 
 ```sh
 node wasm/ui/package.mjs --lower pocket-counter pocket-counter-webkit
-```
-
-## Check the export
-
-The [optional test](../../site/tests/web-app-browser.mjs) uses Chromium
-and the system unzip command. Run it against the local editor.
-
-```sh
-node site/tests/web-app-browser.mjs http://127.0.0.1:PORT/
 ```

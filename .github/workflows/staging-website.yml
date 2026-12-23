@@ -89,9 +89,7 @@ jobs:
         working-directory: source
         run: |
           make -C packages/autodiff build
-          python3 -B wasm/compiler/build.py --site "$RUNNER_TEMP/try-assets"
-          node wasm/ui/package.mjs "$RUNNER_TEMP/try-assets"
-          X2C_TRY_DIR="$RUNNER_TEMP/try-assets" PLAYGROUND_THREADS=1 npm --prefix site run build
+          PLAYGROUND_THREADS=1 npm --prefix site run build
       - name: Install pinned PDF tools
         if: inputs.update_book
         env:

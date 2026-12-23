@@ -18,6 +18,9 @@ execution; [deployment operations](../etc/release/README.md) owns provisioning,
 and recovery commands. Ordinary validation gates
 and their costs are unchanged.
 
+A release does not publish x2c.build. That site is a separate project that
+uses the [browser SDK](../wasm/README.md).
+
 ## The pieces
 
 - `Compiler.version` in `src/cli/requests.x` identifies the compiler version.

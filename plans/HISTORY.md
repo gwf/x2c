@@ -367,6 +367,16 @@ separate pthread and cooperative-task builds. The original runtime plan
 records local Node and browser evidence and the deployment requirements
 for threaded examples.
 
+### Browser IDE
+
+The IDE began here as a staging page at `/try/`. On 2026-12-22 it moved to
+the separate [x2c.build](https://x2c.build/) project, which builds against
+one x2c commit. [The project split](x2c-build.md) records the decision and
+the interface that stayed. The IDE, both old editor pages, the staging
+player and `X2C_TRY_DIR` then left this repository. The plans for
+[the IDE](try-ide.md), [its programs](try-apps.md) and
+[installation](try-install.md) are historical.
+
 ## gpu.x package and application rollout
 
 The [gpu package](https://github.com/gwf/x2c/pull/829) added shared WebGPU

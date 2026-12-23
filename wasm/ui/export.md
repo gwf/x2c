@@ -1,14 +1,14 @@
 # Export a standalone application
 
-1. Build the [UI preview](README.md) and open `/try/?example=x2cui/counter`.
-2. Edit the heading and press **Compile**. The program remains stopped.
-3. Click **Export Application** below the output pane. Open `counter.html`
-   in a compatible browser. Click **Add one**.
+The [exporter](export.mjs) writes one HTML file from the last successful
+UI link. It belonged to the original editor, which no site serves now.
+The IDE at [x2c.build](https://x2c.build/) has no export control. Use its
+Install and Share links.
 
-You can also export while the program runs. The editor keeps the bytes
+Export also works while a program runs. The original editor keeps the bytes
 from the last successful UI link alongside the compiled module. Editing
 the source clears both. Export uses those bytes without running the
-compiler or interrupting the app. The [exporter](export.mjs) loads the
+compiler or interrupting the app. The exporter loads the
 display bindings and notices from the site and embeds them in the file.
 The program opens offline with fresh state and a temporary filesystem.
 

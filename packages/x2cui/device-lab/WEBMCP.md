@@ -86,8 +86,10 @@ nor opens a network endpoint for a desktop MCP client.
 ## First IDE delivery
 
 These are proposed operations. The source references below use x2c dev
-at `d8dd930a4`. The original Device Lab prototype at bc9783d predates this IDE. Recheck the paths
-when implementing. The staging deployment was not inspected for parity.
+at `d8dd930a4`. The original Device Lab prototype at bc9783d predates this IDE.
+The IDE has since moved to the separate x2c.build project, which provides
+agent access. This repository no longer holds those paths. The staging
+deployment was not inspected for parity.
 
 | Developer task | Where to connect |
 | --- | --- |

@@ -3,7 +3,7 @@
 > Status: Gary decided on 2026-12-22 that x2c.build is a separate
 > project. This record replaces the plan that split the work between
 > `gwf/x2c` and `gwf/x2c-build-pages`. The interface in section 2 is
-> implemented. Section 3 has not started.
+> implemented, and section 3 removed the IDE from this repository.
 > Companion: [site-revision.md](site-revision.md).
 
 ## 1. Repositories
@@ -45,8 +45,7 @@ and set a cursor image, whose address the browser may request.
 
 ## 3. Remove the IDE from this repository
 
-Start after `gwf/x2c-build` builds the site and passes its browser
-suites.
+Done on 2026-12-22, after the first publication of x2c.build.
 
 1. Delete `examples/ide.x`, `examples/ide/`, its manifest row, and its
    page, scripts and suites under `site/`.
