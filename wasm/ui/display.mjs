@@ -34,9 +34,12 @@ window.launch = async ({module, offset, asm, interruptible, embedded}, report, r
         new Promise(resolve => setTimeout(resolve, 0)));
     }
     if (inspector) inspector.inspectUI(imports.env, () => e.memory.buffer, () => e.ide_wake());
+    const required = WebAssembly.Module.imports(module);
+    if (required.some(({module, name}) => module === 'env' && deviceFileImports.includes(name)))
+      bindDeviceFiles(imports.env, canvas, () => e.memory.buffer);
     // A program may call only the functions provided here. An ordinary
     // lookup would also find names that these objects inherit.
-    for (const {module:from, name} of WebAssembly.Module.imports(module))
+    for (const {module:from, name} of required)
       if (!Object.hasOwn(imports, from) || !Object.hasOwn(imports[from], name))
         throw Error('Unavailable import: ' + from + '.' + name);
     const instance = new WebAssembly.Instance(module, imports);

@@ -5,6 +5,7 @@ import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirS
 import {resolve, dirname, join} from 'node:path';
 import {gunzipSync, gzipSync} from 'node:zlib';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {deviceFileImports} from '../../packages/x2cui/web/file-picker.mjs';
 import {generateWebMCP} from '../../packages/x2cui/tools/gen-webmcp.mjs';
 import {application} from './export.mjs';
 import {writeApp} from '../../tools/app-package/home-screen/package.mjs';
@@ -90,7 +91,11 @@ function bindings(web = false) {
     '-sJSPI', '-sASYNCIFY_IGNORE_INDIRECT=1', '-sMIN_WEBGL_VERSION=2', '-sMAX_WEBGL_VERSION=2',
     '-sGL_ENABLE_GET_PROC_ADDRESS=1'], {cwd:pkg, stdio:'inherit'});
 
-  const host = read(join(work, 'host.mjs')) + '\n' + read(join(here, 'display.mjs'));
+  const host = [
+    read(join(work, 'host.mjs')),
+    read(join(pkg, 'web/file-picker.mjs')),
+    read(join(here, 'display.mjs'))
+  ].join('\n');
   const base = new WebAssembly.Module(read(join(work, 'host.wasm')));
   const imports = WebAssembly.Module.imports(base);
   const exports = WebAssembly.Module.exports(base);
@@ -156,7 +161,7 @@ async function packageSDK(site) {
     .update(JSON.stringify(adapters)).update(JSON.stringify(headers)).digest('hex');
   pack('headers.gz', headers);
   pack('libraries.gz', {
-    imports:imports.map(i => i.name),
+    imports:imports.map(i => i.name).concat(deviceFileImports),
     exports:exports.filter(e => e.kind === 'function' || /^__(start|stop)_/.test(e.name)).map(e => e.name),
     adapters, archives, libraries, offset, asm:asm.toString('base64')
   });

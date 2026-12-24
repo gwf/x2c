@@ -1,4 +1,5 @@
 import marker from './marker.js'
+import {createFilePicker,supportsFolderPicker} from './file-picker.mjs'
 const $=id=>document.getElementById(id)
 const n=navigator, run=$('run'), stop=$('stop'), stage=$('stage')
 const cases=[], groups=new Map(), permissions={Camera:'camera',Microphone:'microphone',Location:'geolocation'}
@@ -557,21 +558,22 @@ test('Dictation','Only if you use dictation. Tap the keyboard microphone and say
 for(const [title,accept] of [['Local file',''],['Photo picker','image/*'],['Video picker','video/*'],['Audio picker','audio/*']])
  test(title,accept==='audio/*'?'Choose File, then an existing audio file. Only size and type are checked.':'Choose an existing '+(accept.split('/')[0]||'nonempty')+' file. Only metadata is checked. Skip if none is handy.','Choose file',s=>{
   s.picker=true
-  const input=s.element('input',{type:'file',hidden:true,accept})
-  s.listen(input,'change',()=>{
-   const file=input.files[0]
-   if(file?.size&&(!accept||file.type.startsWith(accept.split('*')[0])))s.end(9,'Nonempty file selected. Contents untested.')
-   else s.help('Empty file or missing or different type.')
-  })
-  s.listen(input,'cancel',()=>s.end(6,'Picker cancelled.'))
-  input.click()
+  createFilePicker(stage,{
+   select(selection){
+    const file=selection[0]
+    if(file?.size&&(!accept||file.type.startsWith(accept.split('*')[0])))s.end(9,'Nonempty file selected. Contents untested.')
+    else s.help('Empty file or missing or different type.')
+   },
+   cancel:()=>s.end(6,'Picker cancelled.')
+  }).choose({accept})
  },files)
-test('Folder access','Choose an existing test folder. Empty folders work too. No names are retained.','Choose folder',async s=>{
- if(!window.showDirectoryPicker)return s.missing()
- const dir=await showDirectoryPicker({mode:'read'})
- if(!s.alive())return
- const first=await dir.keys().next()
- s.pass(first.done?'Directory opened, empty.':'Directory opened, entry found.')
+test('Folder access','Choose an existing test folder with files. No names are retained.','Choose folder',s=>{
+ if(!supportsFolderPicker())return s.missing()
+ s.picker=true
+ createFilePicker(stage,{
+  select:()=>s.pass('Directory opened, files found.'),
+  cancel:()=>s.end(6,'Picker supplied no files.')
+ }).choose({folder:true})
 },files)
 refresh()
 

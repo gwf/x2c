@@ -54,7 +54,7 @@ const {chromium}=require('playwright')
  await click();await go('Touch or mouse');await p.evaluate(()=>fix());await wait('Ready')
  await click();await p.locator('#pad').dispatchEvent('pointermove',{buttons:1,pointerType:'mouse'});await wait('Measured')
  for(const title of ['Generated sound','Audio file']){
-  await go(title);const picker=title==='Local file'||title.endsWith(' picker')?p.waitForEvent('filechooser'):null;await click()
+  await go(title);await click()
   await p.getByText('I heard nothing',{exact:true}).click()
   await wait('Reported')
  }
@@ -65,7 +65,8 @@ const {chromium}=require('playwright')
  assert(log.includes('audio end')&&log.includes('suspend'))
  const titles=await p.locator('#jump option').allTextContents()
  for(const title of titles.slice(6)){
-  await go(title);const picker=title==='Local file'||title.endsWith(' picker')?p.waitForEvent('filechooser'):null;await click()
+  const needsPicker=title==='Local file'||title==='Folder access'||title.endsWith(' picker')
+  await go(title);const picker=needsPicker?p.waitForEvent('filechooser'):null;await click()
   if(['Motion','Orientation'].includes(title)){
    await p.evaluate(t=>{for(const v of [0,2])window.dispatchEvent(Object.assign(new Event(t==='Motion'?'devicemotion':'deviceorientation'),{beta:v,accelerationIncludingGravity:{x:v}}))},title)
   }
@@ -77,6 +78,11 @@ const {chromium}=require('playwright')
   if(title==='Voice or switch')await p.click('#stage button')
   const mime={'Local file':'text/plain','Audio picker':'audio/wav','Photo picker':'image/png','Video picker':'video/mp4'}[title]
   if(mime)await (await picker).setFiles({name:'secret.txt',mimeType:mime,buffer:Buffer.from('mock')})
+  if(title==='Folder access'){
+   await (await picker).setFiles(require('node:path').join(__dirname,'public'))
+   await wait('Measured')
+   assert.equal((await result())[3],'Directory opened, files found.')
+  }
   const status=mime||['USB','Serial','HID'].includes(title)?'Selected':
     ['QR recognition','Bluetooth LE','NFC','Screen sharing'].includes(title)?'Unavailable':'Measured'
   console.log(title,status)

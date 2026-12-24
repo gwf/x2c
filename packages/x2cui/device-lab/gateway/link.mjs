@@ -1,3 +1,4 @@
+import {supportsFolderPicker} from './file-picker.mjs'
 import {reads,writes,checks} from './tools.mjs'
 
 // The page initiates every connection. The invitation never enters an HTTP URL.
@@ -145,7 +146,7 @@ export function controller(host){
    exposed:{screen:!!navigator.mediaDevices?.getDisplayMedia,clipboard:!!navigator.clipboard?.readText,
     controller:!!navigator.getGamepads,bluetooth:!!navigator.bluetooth?.requestDevice,
     usb:!!navigator.usb?.requestDevice,serial:!!navigator.serial?.requestPort,hid:!!navigator.hid?.requestDevice,
-    nfc:!!window.NDEFReader,folder:!!window.showDirectoryPicker,motion:!!window.DeviceMotionEvent,
+    nfc:!!window.NDEFReader,folder:supportsFolderPicker(),motion:!!window.DeviceMotionEvent,
     orientation:!!window.DeviceOrientationEvent,qr:!!window.BarcodeDetector}}
  }
  function finish(reason){

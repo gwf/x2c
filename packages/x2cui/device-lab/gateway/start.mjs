@@ -48,8 +48,8 @@ try{
 }finally{if(existsSync(key))unlinkSync(key)}
 
 const assets=new Map()
-for(const file of ['index.html','host.js','panel.html','device.js','device.wasm','marker.js','notes.wav','link.mjs','tools.mjs']){
- const folder=file.endsWith('.mjs')?'./':'../../builds/device-lab/'
+for(const file of ['index.html','host.js','panel.html','device.js','device.wasm','marker.js','notes.wav','file-picker.mjs','link.mjs','tools.mjs']){
+ const folder=['link.mjs','tools.mjs'].includes(file)?'./':'../../builds/device-lab/'
  let data=readFileSync(new URL(folder+file,import.meta.url))
  if(file==='index.html'){
   const html=data.toString()

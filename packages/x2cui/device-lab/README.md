@@ -19,7 +19,7 @@ From the repository root with the existing x2c build prerequisites and Emscripte
     sh packages/x2cui/device-lab/build.sh
     python3 "$PWD/packages/x2cui/device-lab/serve.py" run
 
-The last command serves the seven assets at http://127.0.0.1:48762/ on this Mac.
+The last command serves the built assets at http://127.0.0.1:48762/ on this Mac.
 The browser needs Memory64, JSPI and WebGL 2. Stop with Control-C, or run
 the following in another terminal at the repository root.
 
@@ -57,6 +57,9 @@ notes, files, media, coordinates, clipboard contents and device identifiers.
 The browser may remove this history. A browser permission query can return
 unknown. The user supplies the separate prompt observation. Browser grants
 and OS permission lifetimes remain outside this application's control.
+
+The file and folder checks use the x2cui browser file input. Folder selection
+reports whether the browser returned files. Empty folders supply no file entries.
 
 ## What to learn before defining a library API
 
