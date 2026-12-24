@@ -20,6 +20,7 @@ Develop & Inspect:
   env         Show the resolved home, layout, and tools
   help        Show help for x2c or one command
   bind        Generate a package's raw tier from a C header
+  cache       Inspect and prune the compiler cache
   graph       Inspect x2c source graphs
   lint        Inspect x2c source style and idioms
   lsp         Serve editors over the Language Server Protocol
