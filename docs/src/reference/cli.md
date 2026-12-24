@@ -968,6 +968,8 @@ and unrecognized entry names are outside the prune scope.
 Use `--apply` to repeat the scan and remove the entries it selects. Before
 applying, let all processes that use this cache root exit. Active compilers
 can need a helper or support object after releasing their build lock.
+If removal fails after moving an entry out of use, its remaining files stay
+under a `.prune-*` directory in `meta/`.
 Allocated bytes come from file metadata and may differ from the disk space
 reclaimed when files share storage.
 

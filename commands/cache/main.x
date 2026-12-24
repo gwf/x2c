@@ -255,12 +255,15 @@ static int _stat_at(int fd, const char *name, CacheStat &info) {
 
 /* Finish reading the directory before removing entries from it. */
 static void _remove_selected(Cache &c, int fd, CacheStat &meta) {
+  Array selected = c.selected;
+  if (!selected.len()) return;
   Path path = Path.join(c.root, "meta");
   CacheStat current;
   if (lstat(path, &current)) File.path_error("cache prune", path, errno);
   if (current.st_dev != meta.st_dev || current.st_ino != meta.st_ino)
     File.path_error("cache prune", path, ESTALE);
-  Array selected = c.selected;
+  Path staging = _staging_directory(path);
+  defer rmdir(staging);
   foreach (List candidate in selected) {
     (String name, long inode, long modified) = candidate;
     Context entry = auto Context.open_isolated();
@@ -269,8 +272,19 @@ static void _remove_selected(Cache &c, int fd, CacheStat &meta) {
     if (!_stat_at(fd, name, info) || (long) info.st_ino != inode ||
         (long) info.st_mtime != modified)
       File.path_error("cache prune", target, ESTALE);
-    target.remove_tree();
+    /* Detach the entry before any removal can leave it incomplete. */
+    Path detached = staging.join(name);
+    if (renameat(fd, name, AT_FDCWD, detached))
+      File.path_error("cache prune", target, errno);
+    detached.remove_tree();
   }
+}
+
+static Path _staging_directory(Path meta) {
+  String pattern = meta.join(".prune-XXXXXX");
+  char *path = xmemdup(pattern, pattern.len() + 1);
+  if (!mkdtemp(path)) File.path_error("cache prune", meta, errno);
+  return String.new(path);
 }
 
 static void _print(Cache &c) {

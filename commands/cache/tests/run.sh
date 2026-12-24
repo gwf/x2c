@@ -61,3 +61,20 @@ test -d "$meta/project-unknown"
 test -L "$meta/$linked"
 test -f "$scratch/target/keep"
 test -d "$X2C_CACHE_DIR/scripts/entry"
+
+if [ "$(id -u)" -ne 0 ]; then
+  mkdir -p "$meta/$old/protected"
+  printf 'keep\n' >"$meta/$old/protected/keep"
+  chmod a-w "$meta/$old/protected"
+  touch -t 200001010000 "$meta/$old/protected/keep" "$meta/$old/protected" \
+    "$meta/$old"
+  applied=0
+  "$x2c" cache prune --older-than 30d --apply >"$scratch/failure" 2>&1 || \
+    applied=$?
+  find "$meta" -type d -name protected -exec chmod u+w '{}' ';'
+  test "$applied" -ne 0
+  test ! -e "$meta/$old"
+  set -- "$meta"/.prune-*/"$old"/protected/keep
+  test "$#" -eq 1
+  test -f "$1"
+fi
