@@ -1,5 +1,6 @@
 bind|shipped|Generate a package's raw tier from a C header
 build|shipped|Build and execute applications and scripts
+cache|experimental|Inspect and prune the compiler cache
 graph|shipped|Inspect x2c source graphs
 lint|shipped|Inspect x2c source style and idioms
 lsp|shipped|Serve editors over the Language Server Protocol
