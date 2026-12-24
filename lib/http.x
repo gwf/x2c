@@ -373,6 +373,8 @@ int HttpServer.port(HttpServer s) {
 
 /** Runs the acceptor on the calling thread until stopped. Before returning, it
     closes the queue and joins every worker.
+    If the host runs out of descriptors or memory, the acceptor logs a warning
+    and retries until it can accept again.
     Raises: `<bad-arg>` for NULL.
 */
 void HttpServer.serve(HttpServer s) {
@@ -393,11 +395,27 @@ void HttpServer.serve(HttpServer s) {
   _accept_loop(s);
 }
 
+/* Running out of descriptors or memory is temporary, so the acceptor waits and
+   retries. It logs one warning until it accepts again. */
 static void _accept_loop(HttpServer s) {
   defer s.channel.close();
+  int warned = 0;
   for (;;) {
-    int fd = _x2c_net_accept_fd(s.listener);
+    int fd = -1, exhausted = 0;
+    try fd = _x2c_net_accept_fd(s.listener);
+    catch %(io-fail (operation ?)
+            (errno (!or ?error $((int) EMFILE) $((int) ENFILE)
+                        $((int) ENOBUFS) $((int) ENOMEM)))):
+      exhausted = error.integer();
+    if (exhausted) {
+      if (!warned)
+        s.logger.warn(<http>, %(accept-retry (errno $exhausted)));
+      warned = 1;
+      Time.sleep(Duration.milliseconds(100));
+      continue;
+    }
     if (fd < 0) break;
+    warned = 0;
     int sent = 0;
     defer if (!sent) close(fd);
     s.channel.send(fd); sent = 1;

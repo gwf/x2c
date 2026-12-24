@@ -3,7 +3,11 @@
 #include "test-support.x"
 #include "test.x"
 #include "test-macros.x"
+#include <arpa/inet.h>
+#include <errno.h>
+#include <netinet/in.h>
 #include <poll.h>
+#include <sys/resource.h>
 #include <sys/socket.h>
 #include <time.h>
 #include <unistd.h>
@@ -441,6 +445,64 @@ static void http_workers_survive_failed_adoption(void) {
   _survives_failed_adoption(<tasks>);
 }
 
+static void _count_event(Logger logger, const LogEvent *event, Var data) {
+  __atomic_add_fetch((int *) data.pointer(), 1, __ATOMIC_RELEASE);
+}
+
+/* The first client's descriptor exists before the process runs out, so its
+   connection reaches an acceptor that cannot open one. The host may drop that
+   connection, so a second client checks that the server still answers. */
+static void _survives_descriptor_exhaustion(Symbol mode) {
+  Router routes = Router.new();
+  routes.get("/", %!(HttpRequest req, HttpResponse res) => res.text("ok"));
+  int warnings = 0;
+  Logger logger = Logger.new(<warn>);
+  defer logger.free();
+  logger.add_sink(_count_event, NULL, Var.new(<p48>, &warnings));
+  HttpServer server = HttpServer.new(
+    routes, mode: mode, workers: 2, host: "127.0.0.1", port: 0,
+    logger: logger);
+  defer server.close();
+  server.start();
+  int fd = socket(AF_INET, SOCK_STREAM, 0);
+  EXPECT_TRUE(fd >= 0);
+  struct rlimit saved;
+  EXPECT_INT_EQ(getrlimit(RLIMIT_NOFILE, &saved), 0);
+  struct rlimit low = saved;
+  low.rlim_cur = 128;
+  int filler[128], count = 0;
+  EXPECT_INT_EQ(setrlimit(RLIMIT_NOFILE, &low), 0);
+  while (count < 128 && (filler[count] = dup(fd)) >= 0) count++;
+  int exhausted = errno;
+  struct sockaddr_in address = {
+    .sin_family = AF_INET, .sin_port = htons(server.port()),
+    .sin_addr.s_addr = htonl(INADDR_LOOPBACK) };
+  int connected = connect(fd, (struct sockaddr *) &address, sizeof(address));
+  for (int i = 0;
+       i < 200 && !__atomic_load_n(&warnings, __ATOMIC_ACQUIRE); i++)
+    Time.sleep(Duration.milliseconds(10));
+  Time.sleep(Duration.milliseconds(250));
+  for (int i = 0; i < count; i++) close(filler[i]);
+  setrlimit(RLIMIT_NOFILE, &saved);
+  EXPECT_INT_EQ(exhausted, EMFILE);
+  EXPECT_INT_EQ(connected, 0);
+  close(fd);
+  Socket client = auto Socket.connect("127.0.0.1", server.port(), 1000);
+  client.set_timeout(2000);
+  client.output.puts("GET / HTTP/1.1\r\nHost: x\r\n\r\n");
+  client.output.flush();
+  int code = 0;
+  EXPECT_STR_EQ(_response(client, code), "ok");
+  EXPECT_INT_EQ(code, 200);
+  EXPECT_INT_EQ(__atomic_load_n(&warnings, __ATOMIC_ACQUIRE), 1);
+}
+
+static void http_acceptor_survives_descriptor_exhaustion(void) {
+  $test.scoped();
+  _survives_descriptor_exhaustion(<threads>);
+  _survives_descriptor_exhaustion(<tasks>);
+}
+
 void http_suite(void) {
   $test.run(http_task_keep_alive_clients);
 
@@ -451,6 +513,7 @@ void http_suite(void) {
   $test.run(http_route_captures_and_json_failure);
   $test.run(http_loopback);
   $test.run(http_workers_survive_failed_adoption);
+  $test.run(http_acceptor_survives_descriptor_exhaustion);
   $test.run(http_server_rejects_null_logger);
   $test.run(http_null_server_contract);
   $test.run(http_close_twice_is_harmless);
