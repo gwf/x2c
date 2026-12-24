@@ -11,7 +11,8 @@ pidfile = root.parent / 'builds' / '.lab-server.pid'
 address = '127.0.0.1:48762'
 types = {'index.html':'text/html', 'panel.html':'text/html',
          'device.wasm':'application/wasm', 'device.js':'text/javascript',
-         'marker.js':'text/javascript','notes.wav':'audio/wav','host.js':'text/javascript'}
+         'marker.js':'text/javascript','notes.wav':'audio/wav','host.js':'text/javascript',
+         'file-picker.mjs':'text/javascript'}
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):

@@ -46,7 +46,6 @@ module.exports=()=>{
   window.DeviceMotionEvent=window.DeviceOrientationEvent=class{}
   window.NDEFReader=undefined
   window.BarcodeDetector=undefined
-  window.showDirectoryPicker=async()=>({keys:async function*(){yield 'mock'}})
   window.mockReady=true
   let sample=''
   stub('clipboard',{async readText(){return sample},async writeText(v){sample=v}})

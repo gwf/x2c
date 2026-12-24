@@ -85,3 +85,29 @@ Use trusted examples in a browser with Memory64, exception handling,
 JSPI and WebGL 2. Compilation runs in workers. The UI shares the page
 thread. A loop that never yields through `app.frame()` can prevent
 **Stop** from responding.
+
+## Selected file metadata
+
+The browser host supplies two imports to graphical programs that ask users to
+select files. Device Lab uses the same
+[file input](../../packages/x2cui/web/file-picker.mjs) directly from its browser
+button handler. The IDE preview and player use the host bundled by this SDK.
+
+```c
+extern int x2c_device_pick(int mode);
+extern int x2c_device_metadata(void *buffer, uint32_t capacity);
+```
+
+Mode 1 requests a folder and mode 2 requests files. A return of 1 opens a host
+dialog whose Choose button opens the system picker. A return of 0 means the
+request was rejected or another selection is active. A return of -4 means the
+browser does not support folder selection. Use file mode in that case.
+
+Poll from the frame loop with a buffer of 4096 to 65536 bytes. A positive return
+gives the number of bytes written. Zero means the result is pending. The final
+result is -1 for completion, -2 for cancellation, or -3 for rejected metadata.
+Each record has a little-endian 32-bit path length with bit 31 set when the
+browser supplied only a filename, a little-endian 64-bit logical file size, and
+the path as UTF-8 bytes. The path has no terminator. A folder selection lists
+files and their relative paths. Empty directories do not appear in that list.
+The host releases its file objects after completion, cancellation, or failure.
