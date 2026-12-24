@@ -205,6 +205,8 @@ Source: `lib/http.x`
 
 Runs the acceptor on the calling thread until stopped. Before returning, it
 closes the queue and joins every worker.
+If the host runs out of descriptors or memory, the acceptor logs a warning
+and retries until it can accept again.
 
 **Raises:** `<bad-arg>` for NULL.
 
