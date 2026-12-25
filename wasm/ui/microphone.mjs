@@ -1,9 +1,10 @@
 // Per application. Device IDs stay in the host. Enumerating inputs never
 // opens a stream, and refreshing the list cannot retarget an existing choice.
 export const microphoneImports = ['x2c_mic_refresh', 'x2c_mic_count', 'x2c_mic_label',
-  'x2c_mic_configure', 'x2c_mic_status', 'x2c_mic_setting'];
+  'x2c_mic_configure', 'x2c_mic_status', 'x2c_mic_capture_state', 'x2c_mic_setting'];
 
-export function bindMicrophone(env, memory, current) {
+export function bindMicrophone(env, memory, sdl) {
+  const current = () => sdl()?.capture;
   const encoder = new TextEncoder();
   let inputs = [], count = 0, choice, label = '', settings = {};
   env.x2c_mic_refresh = async () => {
@@ -36,7 +37,15 @@ export function bindMicrophone(env, memory, current) {
     choice = {id, exact, unprocessed};
     return 1;
   };
-  env.x2c_mic_status = () => current()?.micStatus ?? 0;
+  // Keep the original four results for callers checking for -1 on failure.
+  env.x2c_mic_status = () => Math.max(-1, current()?.micStatus ?? 0);
+  env.x2c_mic_capture_state = () => {
+    const capture = current();
+    if (capture?.micStatus !== 2) return capture?.micStatus ?? 0;
+    const [track] = capture.stream.getAudioTracks();
+    return track?.readyState === 'live' && !track.muted &&
+      sdl().audioContext.state !== 'interrupted' ? 2 : -3;
+  };
   const keys = ['channelCount', 'sampleRate', 'echoCancellation', 'noiseSuppression', 'autoGainControl'];
   env.x2c_mic_setting = key => {
     const value = settings[keys[key]];
@@ -44,8 +53,10 @@ export function bindMicrophone(env, memory, current) {
   };
 
   async function open(capture, channels, attach) {
-    const {id, exact, unprocessed} = choice;
-    const audio = {channelCount:exact ? {exact:channels} : {ideal:channels}};
+    const {id, exact, unprocessed} = choice ?? {};
+    // Without a choice keep SDL's browser-default request, including
+    // the absence of any channel count preference.
+    const audio = choice ? {channelCount:exact ? {exact:channels} : {ideal:channels}} : true;
     if (id) audio.deviceId = {exact:id};
     if (unprocessed) Object.assign(audio, {
       echoCancellation:false, noiseSuppression:false, autoGainControl:false
@@ -71,17 +82,18 @@ export function bindMicrophone(env, memory, current) {
       track.onended = () => {
         if (current() !== capture) return;
         label = 'Microphone disconnected';
-        capture.micStatus = -1;
+        capture.micStatus = -3;
       };
     } catch (error) {
       if (current() !== capture) return;
       label = error.name === 'Error' ? error.message : error.name;
       if (error.constraint) label += ' (' + error.constraint + ')';
-      capture.micStatus = -1;
+      const denied = error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError';
+      capture.micStatus = denied ? -2 : -1;
     } finally {
       if (stream && capture.micStatus !== 2)
         for (const track of stream.getTracks()) track.stop();
     }
   }
-  return {get configured() { return !!choice; }, open};
+  return {open};
 }

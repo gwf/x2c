@@ -995,6 +995,30 @@ The `path` String is copied into the current pool. The `size` is a
 `uint64_t`. Empty directories have no entries. A batch holds up to 256
 files, so a large folder can take several frames.
 
+### Microphone capture in the browser SDK
+
+Check that `SDL_OpenAudioDevice` returned a nonzero capture device.
+Then poll `App.microphone_status()` in the frame loop. The browser may
+still be asking for permission. Even after a refusal, SDL can supply
+silent buffers to `SDL_DequeueAudio`.
+
+```x2c
+Symbol status = App.microphone_status();
+ui.label(status.str());
+if (status == <pending> || status == <active> || status == <interrupt>)
+  ui.request_wakeup(0.1);
+```
+
+An `<active>` microphone can be quiet. A muted or ended track or an
+interruption of the browser's audio context reports `<interrupt>`.
+Capture can resume after a temporary interruption. Permission refusal
+reports `<denied>`. Other failures such as a missing input report
+`<unavail>`, as do native builds.
+
+Close the device with `SDL_CloseAudioDevice` before retrying. Closing
+returns the status to `<stopped>` even during a prompt. The status
+applies to both default and [configured inputs](../../wasm/ui/README.md#microphone-input).
+
 ## Native API
 
 `src/cui-1.6.h` includes the real upstream headers and rejects a different

@@ -93,7 +93,7 @@ function captureBindings(source) {
         for (const track of stream.getTracks()) track.stop();
         return;
       }`)
-    .replace(request, `if (Module['x2cMic']?.configured) {
+    .replace(request, `if (Module['x2cMic']) {
       Module['x2cMic'].open(capture, $0, have_microphone);
     } else ${request}`)
     .replace(detach, 'tracks[i].stop(); ' + detach);

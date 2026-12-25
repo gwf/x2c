@@ -44,6 +44,7 @@ typedef cui_ctx *Ui;
 typedef cui_app *App;
 
 #include "x2cui-menu-platform.h"
+#include "x2cui-device-platform.h"
 
 /** Standard application and Edit menus for one App. */
 typedef x2cui_app_menu *AppMenu;
@@ -180,6 +181,22 @@ cui_canvas_result Ui.canvas_input(Ui ui, String id, cui_size width, cui_size hei
 
 /** Returns the window's borrowed `Ui`, valid until the window closes. */
 inline Ui App.ui(App app) => cui_app_ui(app);
+
+/** Reports the browser SDK's current SDL microphone request. A live
+    track is <active> even when quiet. An ended or muted track or an
+    interrupted audio context reports <interrupt>. Native builds and
+    capture failures other than permission denial report <unavail>.
+*/
+inline Symbol App.microphone_status(void) {
+  switch (x2c_mic_capture_state()) {
+    case 0: return <stopped>;
+    case 1: return <pending>;
+    case 2: return <active>;
+    case -2: return <denied>;
+    case -3: return <interrupt>;
+    default: return <unavail>;
+  }
+}
 
 /** Maximizes, minimizes, or restores the native window. */
 inline void App.maximize(App app) => cui_app_maximize(app);
