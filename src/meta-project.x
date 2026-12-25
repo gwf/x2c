@@ -45,12 +45,13 @@ static typedef struct Helper {
 
 // reaching meta code
 
-/* The scan of one input. `units` collects included meta providers;
+/* The scan of one input. `units` keeps include order, `required` marks
+   the units needed even when the input has no meta code of its own,
    `seen` holds each file's result bits, and
    `packages` the root of each package imported. */
 static typedef struct Scan {
-  CliRequest request, Compiler c, Array units, Map seen, packages;
-  List includes;
+  CliRequest request, Compiler c, Array units, Map seen, packages, required;
+  List includes, int depth;
 } Scan;
 
 /** Builds the helper that runs the project `meta` functions `inputs`
@@ -187,7 +188,7 @@ static void _scan(Helper &h, List inputs) {
     String path = Path.absolute(input);
     Scan s = {
       .request = h.frontend.request, .c = c, .units = [], .seen = {},
-      .packages = h.packages};
+      .packages = h.packages, .required = {}};
     int meta = _file(s, path);
     if (s.includes) {
       if (!h.frontend.package_includes) h.frontend.package_includes = {};
@@ -197,7 +198,8 @@ static void _scan(Helper &h, List inputs) {
     }
     if (!meta) continue;
     if (meta & 1) _own(h, path, owned);
-    foreach (String unit in s.units) _own(h, unit, owned);
+    foreach (String unit in s.units)
+      if ((meta & 1) || unit in s.required) _own(h, unit, owned);
   }
   Compiler.forget_provisional_entries();
 }
@@ -223,7 +225,10 @@ static int _file(Scan &s, String path) {
   Tokenizer tokens = Tokenizer.new(text, <x2c>);
   tokens.layout = Path.is_layout_source(path);
   tokens.scan();
-  int meta = _file_scope(s, tokens, Path.dirname(path));
+  int meta;
+  with (s.depth = s.depth + 1) {
+    meta = _file_scope(s, tokens, Path.dirname(path));
+  }
   if ((meta & 1) && _compiler_owns(path) &&
       (Compiler.is_prelude_source(path) ||
        s.c.linked_meta_definitions_current(path))) meta &= ~1;
@@ -269,11 +274,20 @@ static int _package(Scan &s, Tokenizer tokens) {
   with (s.request.include_dirs = dirs) {
     meta = _file(s, entry);
   }
-  s.units.push(Path.resolved_absolute(entry));
+  _unit(s, entry, 1);
   return !!meta;
 }
 
-/* An included source is read once; each meta provider joins `units`. */
+/* A direct runtime include of a consumer need not join its helper.
+   Keep packages, meta providers and all nested includes: a provider
+   may use ordinary types or native definitions. Record every edge,
+   even when the consumer already scanned the same file. */
+static void _unit(Scan &s, String path, int required) {
+  String unit = Path.resolved_absolute(path);
+  s.units.push(unit);
+  if (required || s.depth > 1) s.required[unit] = 1;
+}
+
 static int _include(Scan &s, String directive, String directory) {
   int angle = 0;
   String target = Compiler.preproc_include_target(directive, angle);
@@ -284,7 +298,7 @@ static int _include(Scan &s, String directive, String directory) {
   String path = Path.absolute(file);
   int rooted = _compiler_owns(path);
   int meta = _file(s, path);
-  if (!rooted || (meta & 1)) s.units.push(Path.resolved_absolute(path));
+  if (!rooted || (meta & 1)) _unit(s, path, meta);
   return !!meta;
 }
 
