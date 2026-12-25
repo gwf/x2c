@@ -40,8 +40,8 @@ running a shared build.
 Set `globalThis.ideFrameWait` to a function returning a promise for the
 requested delay in milliseconds to control scheduling in an embedded
 window. A regular window uses a timer. To support Copy in a sandbox,
-allow `clipboard-write` on the app frame. Copy needs a user action and
-canvas focus. Listen for `x2cui-copy-error` on the canvas for failures.
+allow `clipboard-write` on the app frame. The browser decides whether
+a write needs focus or a user action. Listen for `x2cui-copy-error` on the canvas for failures.
 Cut removes a selection only after a synchronous copy succeeds.
 
 Import `scenes` and `componentProgram` from `ui/examples.mjs` for an
