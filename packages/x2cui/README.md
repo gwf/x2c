@@ -966,8 +966,11 @@ For example, open the photo picker from a button. Poll while pending and
 stop when leaving the view. The SDK releases live sensors and camera tracks
 when the page becomes hidden. Native builds report `<unavail>`.
 Browser embedding policy still applies.
-The sandboxed shared player can report `<unavail>` for camera access even
-when its frame policy permits it. See [player issue 23](https://github.com/gwf/x2c-build/issues/23).
+An app can request the camera at startup. The browser controls permission.
+The player owns the video stream.
+The app can call `App.camera_stop()` and request another lens. The player's
+Stop camera button revokes access for the rest of the visit. Embedded
+players cannot request the camera.
 
 Import `App`, `LocationFix`, `MotionSample` and `DeviceImage` as needed.
 Each application owns one session of each kind.

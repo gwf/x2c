@@ -228,7 +228,7 @@ async function packageSDK(site) {
   writeFileSync(join(dir, 'host.mjs'), host);
   writeFileSync(join(dir, 'web-host.mjs'), bindings(true).host);
   writeFileSync(join(dir, 'notices.txt'), siteNotices());
-  for (const name of ['toolchain.mjs', 'inspect.mjs', 'export.mjs', 'web-app.mjs'])
+  for (const name of ['camera.mjs', 'toolchain.mjs', 'inspect.mjs', 'export.mjs', 'web-app.mjs'])
     copyFileSync(join(here, name), join(dir, name));
   for (const name of ['bundle.mjs', 'install.js', 'worker.js'])
     copyFileSync(join(root, 'tools/app-package/home-screen', name), join(dir, name));

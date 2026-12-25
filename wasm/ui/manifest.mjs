@@ -35,7 +35,7 @@ export function writeManifest(site, bindings) {
   const runtime = createHash('sha256').update(digest(readFileSync(path('ui/host.mjs'))))
     .update(digest(data)).digest('base64url');
   for (const name of ['assets.mjs', 'translate.mjs', 'execute.mjs', 'project.mjs',
-    'engine.mjs', 'clang/bundle.js', 'ui/host.mjs', 'ui/bindings.json', 'ui/inspect.mjs',
+    'engine.mjs', 'clang/bundle.js', 'ui/host.mjs', 'ui/camera.mjs', 'ui/bindings.json', 'ui/inspect.mjs',
     'ui/toolchain.mjs', 'ui/examples.mjs', 'ui/export.mjs', 'ui/web-app.mjs', 'ui/web-host.mjs',
     'ui/notices.txt', 'ui/bundle.mjs', 'ui/install.js', 'ui/worker.js', 'ui/zip.mjs'])
     add(name);

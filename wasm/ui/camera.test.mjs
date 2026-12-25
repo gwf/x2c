@@ -164,3 +164,35 @@ test('hiding IDE output releases capture while the document stays visible', asyn
   window.frameElement = {style:{visibility:'hidden'}};
   assert.equal(env.x2c_camera_start(0), -3);
 });
+
+test('player reads are bounded and ignore stale replies after stop or restart', t => {
+  let close;
+  t.after(() => close?.());
+  setup(t, () => assert.fail('Sandbox tried to open its own camera'));
+  const env = {}, messages = [];
+  const port = {postMessage:message => messages.push(message), close() {}};
+  let memory = new ArrayBuffer(64);
+  close = bindCamera(env, () => memory, port);
+  const frame = () => env.x2c_camera_frame(16n, 2, 1, 8n);
+  assert.equal(env.x2c_camera_start(1), 1);
+  const session = messages[0].session;
+  port.onmessage({data:{session, status:2, facing:2}});
+  assert.equal(env.x2c_camera_facing(), 2);
+  assert.equal(env.x2c_camera_frame(16, 641, 1, 8), -4);
+  assert.equal(frame(), 0);
+  assert.equal(frame(), 0);
+  assert.equal(messages.length, 2);
+  const data = {session, status:2, facing:2, width:2, height:1, pixels:new Uint8Array(8).fill(27)};
+  port.onmessage({data});
+  memory = new ArrayBuffer(64);
+  assert.equal(frame(), 1);
+  assert.deepEqual([...new Uint32Array(memory, 8, 2)], [2,1]);
+  assert.equal(new Uint8Array(memory)[23], 27);
+  assert.equal(new Uint8Array(memory)[24], 0);
+  env.x2c_camera_stop();
+  port.onmessage({data});
+  assert.equal(env.x2c_camera_status(), 0);
+  assert.equal(env.x2c_camera_start(0), 1);
+  port.onmessage({data});
+  assert.equal(env.x2c_camera_status(), 1);
+});
