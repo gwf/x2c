@@ -4,13 +4,13 @@ import {chromium} from 'playwright';
 import {build, sdk} from '../../wasm/ui/test-app.mjs';
 
 export async function guest(source, test, {
-  width = 820, height = 600, files, input = 'local/test.x', inspect = true
+  width = 820, height = 600, files, input = 'local/test.x', inspect = true, hasTouch = false
 } = {}) {
   const app = await build(input, source, files, inspect);
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH,
     args:['--enable-unsafe-swiftshader']});
   try {
-    const page = await browser.newPage({viewport:{width, height}});
+    const page = await browser.newPage({viewport:{width, height}, hasTouch});
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     const shell = `<!doctype html><style>body { margin:0 } canvas { display:block; width:100vw }</style>

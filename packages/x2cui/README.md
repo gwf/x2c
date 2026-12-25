@@ -962,14 +962,14 @@ browser runtime, and CUI's browser archive.
 
 Open [file-sizes.x](examples/file-sizes.x) in a graphical project built
 with the [browser SDK](../../wasm/ui/README.md#selected-file-metadata).
-Choose files or a folder to chart file counts by size. The browser asks
-the visitor to confirm. The app receives paths and logical sizes in bytes.
+Choose files or a folder to chart file counts by size. Let the system
+picker handle confirmation. The app receives paths and logical sizes in bytes.
 It has no access to file contents or to files outside the selection.
 
 Import `DevicePicker` and `DeviceFile` from `x2cui`. Create one picker with
 `DevicePicker.new()` before the frame loop. It belongs to the current
 scope. From a button, call `picker.pick_files()` or `picker.pick_folder()`.
-Both return `<pending>` when the dialog opens, `<busy>` if another request
+Both return `<pending>` when the request starts, `<busy>` if another request
 is active and `<unavail>` on native builds. If the browser returns
 `<no-folder>`, offer the files button instead. Standalone Emscripten
 hosts need to provide the SDK's two file picker imports.
