@@ -7,10 +7,13 @@ enabled requires additional imports. The exporter embeds the host and
 notices without interrupting the running program.
 The program opens offline with fresh state and a temporary filesystem.
 
-The canvas fills the browser's safe area except for a row below it
-for licenses and notices. A resizable window follows the canvas as the
-browser changes size. Use `ui.viewport_size()` for layout on each frame.
-The width and height passed to `App.open` are startup requests.
+The canvas fills the browser's safe area. Open **App controls** for the
+bundled licenses and notices. Press F6 to move focus there from the canvas.
+When the file opens over HTTPS, supported browsers can share or copy the
+current link from these controls.
+A resizable window follows the canvas as the browser changes size.
+Use `ui.viewport_size()` for layout on each frame. The width and height
+passed to `App.open` are startup requests.
 
 The file includes the gzip-compressed Wasm program, Emscripten's JavaScript,
 the [same display code](display.mjs) as the editor, and notices for the

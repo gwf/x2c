@@ -42,7 +42,7 @@ const html = await (await application(app, host, 'Notices')).text();
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH,
   args:['--enable-unsafe-swiftshader']});
 try {
-  const page = await browser.newPage({isMobile:true, hasTouch:true, viewport:{width:390, height:644}});
+  const page = await browser.newPage({isMobile:true, hasTouch:true, viewport:{width:390, height:600}});
   await page.context().grantPermissions(['clipboard-write'], {origin:'http://localhost'});
   await page.route('http://localhost/', route => route.fulfill({contentType:'text/html', body:html}));
   // A delayed focus can accept physical keystrokes without opening a mobile keyboard.
