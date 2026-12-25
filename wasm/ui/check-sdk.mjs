@@ -52,6 +52,8 @@ const files = Object.fromEntries(readdirSync(directory).filter(n => n.endsWith('
   ['local/planner/' + n, readFileSync(new URL(n, directory), 'utf8')]));
 await check('local/planner/main.x', files['local/planner/main.x'], files, true);
 await check('local/file-sizes.x', readFileSync(new URL('file-sizes.x', examples), 'utf8'));
+// Opening, drawing and closing AppMenu need browser imports absent from Counter.
+await check('local/field.x', readFileSync(new URL('../tests/browser-cut/field.x', examples), 'utf8'));
 // Each family is one translation unit with one table of function pointers.
 // Changing the selection only changes the name looked up in that table.
 for (const [family, name] of representatives)

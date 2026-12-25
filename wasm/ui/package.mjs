@@ -78,13 +78,31 @@ async function buildHelper(site, pack) {
   }
 }
 
+// SDL 2.32.10 detaches tracks without stopping them and lets a late
+// permission result attach to the next device. Fix the two JS callbacks
+// in the SDK host, leaving the Wasm program's em_asm offsets unchanged.
+function captureLifetime(source) {
+  const grant = 'var have_microphone = function(stream) {';
+  const detach = 'SDL2.capture.stream.removeTrack(tracks[i]);';
+  for (const hook of [grant, detach])
+    if (source.split(hook).length !== 2) throw Error('Check the SDL microphone callbacks in the new host');
+  return source.replace(grant, `var capture = SDL2.capture;
+    ${grant}
+      if (SDL2.capture !== capture) {
+        for (const track of stream.getTracks()) track.stop();
+        return;
+      }`)
+    .replace(detach, 'tracks[i].stop(); ' + detach);
+}
+
 function bindings(web = false) {
   // Keep the package's own build flags and archive order. Use the stock
   // counter executable to generate the SDL, WebGL and JSPI bindings.
   execFileSync('tools/wasm-cc', ['-O0', '-g2', '@builds/web/counter.rsp', '-o', join(work, 'host.mjs'),
-    // Retain imports for synchronous Cut and date conversion even
-    // though Counter has no text field or calendar.
-    '-sEXPORTED_FUNCTIONS=_main,_cui_cut_clipboard_text,_mktime',
+    // Counter has no text field, calendar or AppMenu. Keep their browser
+    // bindings, including the link in the menu's About dialog.
+    '-sEXPORTED_FUNCTIONS=_main,_cui_cut_clipboard_text,_mktime,' +
+      '_x2cui_menu_detach,_x2cui_menu_system_paste,_x2cui_menu_shortcut_label,_cui_app_open_url',
     // Emscripten includes the argument in its output. An absolute path
     // would leak the build directory and change the runtime ID.
     '--js-library', 'web/frame-wait.js', '--pre-js', '../../wasm/ui/invoke.js',
@@ -99,7 +117,7 @@ function bindings(web = false) {
     '-sGL_ENABLE_GET_PROC_ADDRESS=1'], {cwd:pkg, stdio:'inherit'});
 
   const host = [
-    read(join(work, 'host.mjs')),
+    captureLifetime(read(join(work, 'host.mjs')).toString()),
     read(join(pkg, 'web/file-picker.mjs')),
     read(join(here, 'display.mjs'))
   ].join('\n');
