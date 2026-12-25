@@ -507,6 +507,13 @@ String; `ui.set_clipboard_text(text)` writes through the platform hook.
 Without hooks, the getter returns an empty String and the setter does nothing.
 `voice_resample(levels, columns)` returns an owned ArrayFloat of peak levels.
 
+In the browser SDK, poll `App.microphone_status()` after opening SDL
+capture. A quiet microphone reports `<active>`. Silent buffers can also
+arrive while permission is `<pending>` or `<denied>`. Other failures
+report `<unavail>`, as do native builds. A muted or ended track or an
+interrupted audio context reports `<interrupt>`. Closing the device
+returns the status to `<stopped>`. Close before retrying.
+
 A custom canvas registers `ui.wheel_region(id, rect)` while painting and
 consumes `ui.wheel_take(id, delta)` before it copies paint data. The region
 uses a separate stable ID and previous-frame geometry. It captures both

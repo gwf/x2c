@@ -160,6 +160,7 @@ extern int x2c_mic_count(void);
 extern int x2c_mic_label(int index, char *buffer, int capacity);
 extern int x2c_mic_configure(int index, int exact, int unprocessed);
 extern int x2c_mic_status(void);
+extern int x2c_mic_capture_state(void);
 extern int x2c_mic_setting(int key);
 ```
 
@@ -179,10 +180,20 @@ reconfigured. An invalid index returns 0 and leaves the old choice intact.
 Only open the device after a successful selection.
 
 Open and close capture as usual with SDL. Poll status with regular frame
-wakeups. After configuration, 0 means closed, 1 pending, 2 live and -1
-failed or disconnected. Close the SDL device on failure. A pinned input
+wakeups. For both default and configured capture, `x2c_mic_status()`
+returns 0 while closed, 1 while pending, 2 for a granted stream and -1
+on failure or disconnection. Close the SDL device on failure. A pinned input
 or exact channel count must be confirmed by the track settings. The host
 stops a stream that fails these checks. Processing requests are best effort.
+
+For more detail, use
+[`App.microphone_status()`](../../packages/x2cui/README.md#microphone-capture-in-the-browser-sdk)
+or its underlying import `x2c_mic_capture_state()`. This returns 0
+for stopped, 1 for pending, 2 for active, -1 for unavailable, -2 for
+permission denied and -3 for interrupted. A muted or ended track or
+an interrupted audio context counts as interrupted. Closing while
+permission is pending immediately resets both status calls to 0.
+A later grant or refusal belongs only to the closed request.
 
 `x2c_mic_label` copies an input label, or the latest track label or error
 for index -1. It returns the number of UTF-8 bytes copied excluding the

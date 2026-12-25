@@ -3,7 +3,8 @@
 
 #include <stdint.h>
 
-/* Imports supplied by the browser SDK's file-picker.mjs. */
+/* Imports supplied by the browser SDK. */
+int x2c_mic_capture_state(void);
 int x2c_device_pick(int mode);
 int x2c_device_metadata(void *buffer, uint32_t capacity);
 
