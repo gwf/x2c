@@ -1,4 +1,4 @@
-// Per application. Start from a user action. No permissions on bind or read.
+// Per application. No permissions on bind or read.
 export const sensorImports = ['x2c_location_start', 'x2c_location_read', 'x2c_location_stop',
   'x2c_motion_start', 'x2c_motion_read', 'x2c_motion_stop'];
 
@@ -12,8 +12,7 @@ export function bindSensors(env, memory) {
   const host = globalThis.window;
   const page = host?.document;
   const canStart = () => !host || host.isSecureContext === false ? unavailable :
-    page?.hidden || host.frameElement?.style.visibility === 'hidden' ? interrupted :
-    host.navigator.userActivation?.isActive === false ? denied : pending;
+    page?.hidden || host.frameElement?.style.visibility === 'hidden' ? interrupted : pending;
 
   function channel(count, reset = () => {}) {
     const values = new Float64Array(count).fill(NaN);

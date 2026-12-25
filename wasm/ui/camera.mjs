@@ -65,7 +65,7 @@ export function bindCamera(env, memory) {
   env.x2c_camera_start = rear => {
     if (rear !== 0 && rear !== 1) return -4;
     if (window.frameElement?.style.visibility === 'hidden') return -3;
-    if (document.hidden || !navigator.userActivation?.isActive) return -2;
+    if (document.hidden) return -2;
     if (!navigator.mediaDevices?.getUserMedia) return -1;
     release(1);
     current = {};

@@ -50,7 +50,7 @@ function setup(t, getUserMedia, callbacks = true) {
   return {env, video, memory, cleanup};
 }
 
-test('activation, denial, retry, camera-only constraints and negotiated facing', async t => {
+test('browser denial and retry without activation, camera-only constraints and negotiated facing', async t => {
   const requests = [], front = stream('user'), rear = stream('environment'), unknown = stream();
   const {env, video} = setup(t, async options => {
     requests.push(options);
@@ -60,9 +60,6 @@ test('activation, denial, retry, camera-only constraints and negotiated facing',
   assert.equal(env.x2c_camera_status(), 0);
   assert.equal(env.x2c_camera_start(2), -4);
   navigator.userActivation.isActive = false;
-  assert.equal(env.x2c_camera_start(1), -2);
-  assert.equal(requests.length, 0);
-  navigator.userActivation.isActive = true;
   assert.equal(env.x2c_camera_start(0), 1);
   await flush();
   assert.equal(env.x2c_camera_status(), -2);
