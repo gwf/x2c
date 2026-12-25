@@ -50,6 +50,38 @@ EOF
 "$X2C" translate --package-dir packages --out-dir out package-meta.x >package-meta.log 2>&1 ||
   fail "package native helper link failed: $(cat package-meta.log)"
 grep -q 'return 37;' out/package-meta.c || fail "package native meta result"
+
+# The consumer's ordinary include does not change the package helper.
+# When the provider also includes it, the same file becomes a dependency,
+# even if the consumer reached it first.
+before=$(ls -i "$X2C_CACHE_DIR"/meta/project-*/helper)
+echo 'enum { Extra = 5 };' >extra.x
+cat >consumer.x <<'EOF'
+#include "extra.x"
+import "nativefixture" with NativeFixture;
+int answer(void) => $NativeFixture.value();
+EOF
+check_consumer() {
+  "$X2C" translate --package-dir packages --out-dir out consumer.x >consumer.log 2>&1 ||
+    fail "consumer translation failed: $(cat consumer.log)"
+  grep -q "return $1;" out/consumer.c || fail "consumer expected $1"
+}
+check_consumer 37
+[ "$before" = "$(ls -i "$X2C_CACHE_DIR"/meta/project-*/helper)" ] ||
+  fail "runtime sibling changed the package helper"
+cat >provider.x <<'EOF'
+#include "extra.x"
+meta int extra(void) => Extra;
+EOF
+cat >consumer.x <<'EOF'
+#include "extra.x"
+#include "provider.x"
+int answer(void) => $extra();
+EOF
+check_consumer 5
+echo 'enum { Extra = 7 };' >extra.x
+check_consumer 7
+
 cat >native/other.c <<'EOF'
 int fixture_link_value(void) { return 73; }
 EOF

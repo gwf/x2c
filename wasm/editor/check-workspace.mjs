@@ -50,8 +50,7 @@ assert.match(invalid.error, /Invalid workspace source/);
 const single = await translate({input:'local/hello.x', source:'int main(void) { puts("hello"); return 0; }', host, packaged:true});
 assert.equal(instantiate((await compile(single)).module).output, 'hello\n');
 console.log('Workspace console checks passed');
-const graphical = await compile(await build(input, {...files,
-  [input]:`import "x2cui" with App, Ui;
+const palette = `import "x2cui" with App, Ui;
 #include "drawing/value.x"
 int main(void) {
   App app = auto App.open(title: "Palette", width: 360, height: 240);
@@ -60,7 +59,14 @@ int main(void) {
     ui.text(%"Color $(value())");
   }
   return 0;
-}`
-}, true), true);
+}`;
+// A separate runtime unit still emits C without replacing the UI helper.
+const sibling = await build(input, {
+  [input]:palette, 'local/Sketch/drawing/value.x':'int value(void) => 42;'
+}, true);
+assert.ifError(sibling.error);
+assert.equal(sibling.stats.packaged, true);
+assert.deepEqual(sibling.sources, ['local/Sketch/main.c', 'local/Sketch/drawing/value.c']);
+const graphical = await compile(await build(input, {...files, [input]:palette}, true), true);
 assert(WebAssembly.Module.exports(graphical.module).some(({name}) => name === 'ide_snapshot'));
 console.log('Workspace graphical link and inspection checks passed');
