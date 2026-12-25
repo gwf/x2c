@@ -68,7 +68,6 @@ export function bindPhoto(env, memory, canvas) {
   env.x2c_photo_start = () => {
     if (state === 1) return state;
     if (typeof createImageBitmap !== 'function') return finish(-1);
-    if (!navigator.userActivation?.isActive) return finish(-2);
     finish(1);
     const request = generation;
     parent = doc.createElement('div');

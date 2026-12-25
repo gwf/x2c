@@ -69,7 +69,7 @@ test('watch updates and terminal errors retire old callbacks', t => {
   assert.deepEqual(cleared, [0,1,2]);
 });
 
-test('invalid parameters, missing APIs and inactive user gesture cannot start a sensor', t => {
+test('invalid parameters and missing APIs fail, inactive requests reach the browser', t => {
   const {env, host, watches} = setup(t);
   assert.equal(env.x2c_location_start(2), -4);
   for (const pointer of [0, 1, -8, 65536 - 56, 2n**62n]) {
@@ -77,10 +77,10 @@ test('invalid parameters, missing APIs and inactive user gesture cannot start a 
     assert.equal(env.x2c_location_read(pointer), -4);
   }
   host.navigator.userActivation.isActive = false;
-  assert.equal(env.x2c_location_start(0), -2);
-  assert.equal(env.x2c_motion_start(), -2);
-  assert.equal(watches.size, 0);
-  host.navigator.userActivation.isActive = true;
+  assert.equal(env.x2c_location_start(0), 1);
+  assert.equal(watches.size, 1);
+  assert.equal(env.x2c_motion_start(), 1);
+  env.x2c_motion_stop();
   delete host.navigator.geolocation;
   delete host.DeviceMotionEvent;
   delete host.DeviceOrientationEvent;
@@ -91,6 +91,7 @@ test('invalid parameters, missing APIs and inactive user gesture cannot start a 
 test('permission requests share the gesture, cancellation prevents late attachment', async t => {
   const {env, host, emit, motion} = setup(t);
   const calls = [];
+  host.navigator.userActivation.isActive = false;
   host.DeviceMotionEvent.requestPermission = () => { calls.push('rates'); return 'granted'; };
   host.DeviceOrientationEvent.requestPermission = absolute => { calls.push(absolute); return 'granted'; };
   assert.equal(env.x2c_motion_start(), 1);

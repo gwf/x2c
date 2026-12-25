@@ -8,7 +8,7 @@ const host = read('../../packages/x2cui/web/file-picker.mjs') + '\n' + read('pho
 const stubs = 'export const navigator = {}; const createImageBitmap = (...args) => navigator.decode(...args);';
 const {bindPhoto, photoImports, navigator} = await import('data:text/javascript,' + encodeURIComponent(host + '\n' + stubs));
 
-function setup(t) {
+function setup(t, showPicker) {
   let input, buffer = new ArrayBuffer(1024);
   const activation = {isActive:true};
   navigator.userActivation = activation;
@@ -21,6 +21,7 @@ function setup(t) {
       append(element) { input = element; },
       remove() { input = null; },
       toggleAttribute() {},
+      showPicker,
       click() { assert.equal(tag, 'input'); },
       getContext:() => ({
         drawImage() {},
@@ -46,12 +47,9 @@ const jpeg = new Blob([new Uint8Array([
   255,216,255,225,0,4,0,0,255,194,0,8,8,1,144,3,32,3
 ])]);
 
-test('explicit activation, pending, cancellation and retry', t => {
+test('browser picker without activation, pending, cancellation and retry', t => {
   const {env, activation, input, dispose} = setup(t);
   activation.isActive = false;
-  assert.equal(env.x2c_photo_start(), -2);
-  assert.equal(input(), undefined);
-  activation.isActive = true;
   assert.equal(env.x2c_photo_start(), 1);
   const chooser = input();
   assert.equal(env.x2c_photo_start(), 1);
@@ -65,6 +63,13 @@ test('explicit activation, pending, cancellation and retry', t => {
   dispose();
   assert.equal(input(), null);
   assert.equal(env.x2c_photo_status(), 0);
+});
+
+test('browser refusal ends the pending photo request', t => {
+  const {env, input} = setup(t, () => { throw new DOMException('Denied', 'NotAllowedError'); });
+  assert.equal(env.x2c_photo_start(), -2);
+  assert.equal(env.x2c_photo_status(), -2);
+  assert.equal(input(), null);
 });
 
 test('orientation, bounded RGBA, memory growth and stop', async t => {

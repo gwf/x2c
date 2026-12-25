@@ -960,10 +960,11 @@ browser runtime, and CUI's browser archive.
 
 ### Browser cameras, photos and sensors
 
-Start each request from a button. Poll while pending and stop when leaving
-the view. The SDK releases live sensors and camera tracks when the page
-becomes hidden. A new request needs another user gesture. Native builds
-report `<unavail>`. Browser permission and embedding policy still apply.
+The browser decides whether a request needs a user gesture or permission.
+For example, open the photo picker from a button. Poll while pending and
+stop when leaving the view. The SDK releases live sensors and camera tracks
+when the page becomes hidden. Native builds report `<unavail>`.
+Browser embedding policy still applies.
 The sandboxed shared player can report `<unavail>` for camera access even
 when its frame policy permits it. See [player issue 23](https://github.com/gwf/x2c-build/issues/23).
 

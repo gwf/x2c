@@ -18,7 +18,9 @@ export function createFilePicker(parent, {select, cancel}) {
       input.accept = accept;
       input.multiple = folder || multiple;
       input.toggleAttribute('webkitdirectory', folder);
-      input.click();
+      // showPicker reports browser denials. A synthetic click can fail silently.
+      if (input.showPicker) input.showPicker();
+      else input.click();
     }
   };
 }
