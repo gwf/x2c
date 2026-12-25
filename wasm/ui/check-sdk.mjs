@@ -19,6 +19,8 @@ const {assets} = await import(sdk('assets.mjs'));
 for (const [key, entry] of Object.entries(assets)) assert.deepEqual(entry, manifest.assets[key]);
 assert.equal(assets['clang/llvm.core.wasm'].encoding, 'gzip');
 const bindings = JSON.parse(read('ui/bindings.json'));
+for (const host of ['ui/host.mjs', 'ui/web-host.mjs'])
+  assert.doesNotMatch(read(host).toString(), /^\/\/ (?:end )?include: (?:\/|[A-Za-z]:[\\/]).*invoke\.js$/m);
 const {imports} = JSON.parse(gunzipSync(read('ui/libraries.gz')));
 const digest = path => createHash('sha256').update(read(path)).digest();
 assert.equal(manifest.runtime, createHash('sha256').update(digest('ui/host.mjs'))

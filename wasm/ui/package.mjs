@@ -85,7 +85,9 @@ function bindings(web = false) {
     // Retain imports for synchronous Cut and date conversion even
     // though Counter has no text field or calendar.
     '-sEXPORTED_FUNCTIONS=_main,_cui_cut_clipboard_text,_mktime',
-    '--js-library', 'web/frame-wait.js', '--pre-js', join(here, 'invoke.js'),
+    // Emscripten includes the argument in its output. An absolute path
+    // would leak the build directory and change the runtime ID.
+    '--js-library', 'web/frame-wait.js', '--pre-js', '../../wasm/ui/invoke.js',
     ...(web ? ['-lidbfs.js', '-sEXPORTED_RUNTIME_METHODS=ENV,FS,IDBFS,callMain']
             : ['-sEXPORTED_RUNTIME_METHODS=ENV']),
     // Safari 27.3 on iPhone compiled the Memory64 program. Emscripten
