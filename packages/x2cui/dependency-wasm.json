@@ -25,6 +25,10 @@
       "sha256": "c151acf48fd42328053663f2d094c6d76cf98a814b2d3752656d758a09eaf1f6"
     },
     {
+      "path": "patches/web-log-knob.patch",
+      "sha256": "8e1c20bbc0f40df471b9603704365e3adc5630532ca207a3fae8a4b9cf10f9be"
+    },
+    {
       "path": "patches/web-opengl-es.patch",
       "sha256": "1f3e4ca19d643bc124154a45627a1324d496b463261dcf4a8b09349ca767f168"
     },
@@ -57,6 +61,15 @@
         "-p1",
         "-i",
         "{package}/patches/table-row-state.patch"
+      ]
+    },
+    {
+      "cwd": "{source_cui}",
+      "argv": [
+        "patch",
+        "-p1",
+        "-i",
+        "{package}/patches/web-log-knob.patch"
       ]
     },
     {

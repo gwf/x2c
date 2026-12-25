@@ -54,6 +54,7 @@ checks use the site's Playwright installation and Chromium.
 ```sh
 node wasm/ui/check-sdk.mjs DIR
 node site/tests/ide-actions.mjs DIR
+node site/tests/ide-instruments.mjs DIR
 node site/tests/ide-picker.mjs DIR
 node site/tests/ide-planner.mjs DIR
 node site/tests/ide-clipboard.mjs DIR

@@ -1,0 +1,21 @@
+--- a/src/cui_dials.c
++++ b/src/cui_dials.c
+@@ -134,6 +134,7 @@
+     cui__knob_state *st = cui_state(ui, id, sizeof *st);
+     bool lg = o->log_scale && min > 0;
+     float old = *value, t = cui__dl_pos(*value, min, max, lg);
++    float initial = t;
+     if (!st->init) { st->shown.x = t; st->init = true; }
+     float reset_t = cui__dl_reset_t(min, max, o->reset, lg);
+     /* drag up to turn right: 200 points for the whole range, Shift for a tenth of that */
+@@ -145,7 +146,9 @@
+         t = cui__clampf(st->ref_t + (st->ref_y - ui->my) / (fine ? 2000.0f : 200.0f), 0, 1);
+     } else st->dragging = false;
+     if (!disabled) t = cui__dl_input(ui, r, wid, t, min, max, lg ? 0 : o->step, reset_t);
+-    float v = cui__dl_value(t, min, max, o->step, lg);
++    /* An idle log/exp round trip can change a valid, unstepped float. */
++    float v = lg && o->step <= 0 && t == initial && old >= min && old <= max
++        ? old : cui__dl_value(t, min, max, o->step, lg);
+     *value = v;
+     t = cui__dl_pos(v, min, max, lg);
+     if (st->dragging) { st->shown.x = t; st->shown.v = 0; }

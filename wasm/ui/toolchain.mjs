@@ -220,11 +220,15 @@ struct {
   char pressed_label[256];
   struct ide_item items[64];
 } ide_snapshot;
+// Input uses the previous layout. Publish the new layout after end_frame.
+struct ide_canvas { cui_id id; struct ide_canvas *next; };
+static struct ide_canvas *ide_canvases;
 void __real_cui_begin_frame(cui_ctx *, float);
 void __wrap_cui_begin_frame(cui_ctx *u, float dt) {
   __real_cui_begin_frame(u, dt);
   ide_tree_click=0;
   ide_grid_depth=0;
+  ide_canvases=0;
   ide_snapshot.frame++;
   ide_snapshot.count = 0;
 }
@@ -276,6 +280,10 @@ void __wrap_cui_inspector_end(cui_ctx *u) {
 void __real_cui_end_frame(cui_ctx *);
 void __wrap_cui_end_frame(cui_ctx *u) {
   __real_cui_end_frame(u);
+  for (struct ide_canvas *c=ide_canvases; c; c=c->next) {
+    cui_rect r=cui_get_rect(u,c->id);
+    __ide_widget("canvas:bounds",c->id,0,0,0,0,r.w,r.h,0,0,0,0);
+  }
   __ide_parameters_done(ide_snapshot.frame);
 }
 ${adapters.map(a=>a.code).join('\n')}
