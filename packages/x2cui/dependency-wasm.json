@@ -50,7 +50,7 @@
     },
     {
       "path": "patches/web-keyboard.patch",
-      "sha256": "a0eea5044622aab7adfaba97089e394785af229d2abd1f47f4532d60f64590e3"
+      "sha256": "7970319790cf7701d5e33c9b9a6d40fa49c5026e2a3650ca3bb2dbc0800d6a10"
     },
     {
       "path": "patches/web-zero-size.patch",
