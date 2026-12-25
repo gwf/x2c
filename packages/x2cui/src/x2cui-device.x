@@ -1,25 +1,10 @@
 #pragma once
 
-/* Browser device queries. Only programs using them need the host imports. */
+/*  User-selected file metadata. Keep the two browser imports in their
+    own unit so programs without a picker need neither import. */
 #include "x2cui.x"
 #include "x2cui-device-platform.h"
 #include <string.h>
-
-/** Reports the browser SDK's current SDL microphone request. A live
-    track is <active> even when quiet. An ended or muted track or an
-    interrupted audio context reports <interrupt>. Native builds and
-    capture failures other than permission denial report <unavail>.
-*/
-inline Symbol App.microphone_status(void) {
-  switch (x2c_mic_capture_state()) {
-    case 0: return <stopped>;
-    case 1: return <pending>;
-    case 2: return <active>;
-    case -2: return <denied>;
-    case -3: return <interrupt>;
-    default: return <unavail>;
-  }
-}
 
 /** Creates a reusable picker in the current scope. Use one per app. */
 DevicePicker DevicePicker.new(void) => xcalloc(1, sizeof(struct DevicePicker));
