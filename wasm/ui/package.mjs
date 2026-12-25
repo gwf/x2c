@@ -6,6 +6,7 @@ import {resolve, dirname, join} from 'node:path';
 import {gunzipSync, gzipSync} from 'node:zlib';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {deviceFileImports} from '../../packages/x2cui/web/file-picker.mjs';
+import {microphoneImports} from './microphone.mjs';
 import {generateWebMCP} from '../../packages/x2cui/tools/gen-webmcp.mjs';
 import {application} from './export.mjs';
 import {writeManifest} from './manifest.mjs';
@@ -78,13 +79,13 @@ async function buildHelper(site, pack) {
   }
 }
 
-// SDL 2.32.10 detaches tracks without stopping them and lets a late
-// permission result attach to the next device. Fix the two JS callbacks
-// in the SDK host, leaving the Wasm program's em_asm offsets unchanged.
-function captureLifetime(source) {
+// Keep SDL 2.32.10's em_asm offsets. Route opt-in requests through the
+// host, stop detached tracks and discard grants for closed devices.
+function captureBindings(source) {
   const grant = 'var have_microphone = function(stream) {';
+  const request = 'if ((navigator.mediaDevices !== undefined) && (navigator.mediaDevices.getUserMedia !== undefined))';
   const detach = 'SDL2.capture.stream.removeTrack(tracks[i]);';
-  for (const hook of [grant, detach])
+  for (const hook of [grant, request, detach])
     if (source.split(hook).length !== 2) throw Error('Check the SDL microphone callbacks in the new host');
   return source.replace(grant, `var capture = SDL2.capture;
     ${grant}
@@ -92,6 +93,9 @@ function captureLifetime(source) {
         for (const track of stream.getTracks()) track.stop();
         return;
       }`)
+    .replace(request, `if (Module['x2cMic']?.configured) {
+      Module['x2cMic'].open(capture, $0, have_microphone);
+    } else ${request}`)
     .replace(detach, 'tracks[i].stop(); ' + detach);
 }
 
@@ -117,8 +121,9 @@ function bindings(web = false) {
     '-sGL_ENABLE_GET_PROC_ADDRESS=1'], {cwd:pkg, stdio:'inherit'});
 
   const host = [
-    captureLifetime(read(join(work, 'host.mjs')).toString()),
+    captureBindings(read(join(work, 'host.mjs')).toString()),
     read(join(pkg, 'web/file-picker.mjs')),
+    read(join(here, 'microphone.mjs')),
     read(join(here, 'display.mjs'))
   ].join('\n');
   const base = new WebAssembly.Module(read(join(work, 'host.wasm')));
@@ -210,7 +215,7 @@ async function packageSDK(site) {
     .update(JSON.stringify(adapters)).update(JSON.stringify(headers)).digest('hex');
   pack('headers.gz', headers);
   pack('libraries.gz', {
-    imports:imports.map(i => i.name).concat(deviceFileImports),
+    imports:imports.map(i => i.name).concat(deviceFileImports, microphoneImports),
     exports:exports.filter(e => e.kind === 'function' || /^__(start|stop)_/.test(e.name)).map(e => e.name),
     adapters, archives, libraries, offset, asm:asm.toString('base64')
   });
