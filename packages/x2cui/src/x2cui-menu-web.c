@@ -25,8 +25,35 @@ int x2cui_browser_edit(x2cui_app_menu *menu, int action, char *text, cui_id targ
     return 1;
 }
 
+/* Safari requires a focus decision inside the touch gesture. CUI confirms
+   the target again after dispatch, including when the field goes away. */
+extern cui_id cui__web_field_at(float x, float y);
+EMSCRIPTEN_KEEPALIVE
+cui_id x2cui_browser_field(float x, float y) {
+    return cui__web_field_at(x, y);
+}
+
+EM_JS(void, x2cui_web_keyboard_focus, (cui_id id), {
+    Module['x2cuiClipboard']?.focusField?.(id);
+});
+
+EMSCRIPTEN_KEEPALIVE
+void x2cui_browser_type(cui_id target, char *text, int key) {
+    cui_ctx *ui = cui_app_ui(NULL);
+    if (ui && target == cui_focused_id(ui)) {
+        if (text) cui_input_text(ui, text);
+        else {
+            cui_input_key(ui, key, true, 0);
+            cui_input_key(ui, key, false, 0);
+        }
+        SDL_Event event = { .type = SDL_USEREVENT };
+        SDL_PushEvent(&event);
+    }
+    free(text);
+}
+
 EM_JS(void, x2cui_browser_attach, (x2cui_app_menu *menu, int cut, int copy, int paste,
-         int undo, int redo, int select_all, int settings), {
+         int undo, int redo, int select_all, int settings, int backspace, int enter), {
     const canvas = Module.canvas;
     if (!canvas || typeof document === 'undefined') return;
     const previous = Module['x2cuiClipboard'];
@@ -38,9 +65,10 @@ EM_JS(void, x2cui_browser_attach, (x2cui_app_menu *menu, int cut, int copy, int 
     const options = {capture: true, signal: controller.signal};
     const state = {menu, controller};
     Module['x2cuiClipboard'] = state;
+    state.owns = element => element === canvas || element === state.input;
     state.transfer = text => {
         const policy = document.permissionsPolicy || document.featurePolicy;
-        if (document.activeElement !== canvas || (policy && !policy.allowsFeature('clipboard-write')))
+        if (!state.owns(document.activeElement) || (policy && !policy.allowsFeature('clipboard-write')))
             return 0;
         let written = false;
         const transfer = event => {
@@ -84,7 +112,8 @@ EM_JS(void, x2cui_browser_attach, (x2cui_app_menu *menu, int cut, int copy, int 
         return _x2cui_browser_edit(state.menu, action, BigInt(ptr), target, physicalKey);
     };
     const handledKeys = new Set();
-    canvas.addEventListener('keydown', event => {
+    document.addEventListener('keydown', event => {
+        if (!state.owns(event.target)) return;
         if (event.altKey || event.metaKey === event.ctrlKey || (mac ? !event.metaKey : !event.ctrlKey)) return;
         if (!event.shiftKey && ['KeyC', 'KeyX', 'KeyV'].includes(event.code)) {
             event.stopPropagation();
@@ -102,18 +131,23 @@ EM_JS(void, x2cui_browser_attach, (x2cui_app_menu *menu, int cut, int copy, int 
             handledKeys.add(event.code);
         }
     }, options);
-    canvas.addEventListener('keyup', event => {
+    document.addEventListener('keyup', event => {
+        if (!state.owns(event.target)) return;
         if (handledKeys.delete(event.code)) event.stopPropagation();
     }, options);
     state.mac = mac;
     state.paste = (text, target) => act(paste, text, target);
+    Module['x2cuiKeyboard']?.(state, _x2cui_browser_field, (target, text, key) => {
+        const ptr = text ? stringToNewUTF8(text) : 0;
+        _x2cui_browser_type(target, BigInt(ptr), key === 'Enter' ? enter : backspace);
+    });
     for (const [type, action] of [['cut', cut], ['copy', copy], ['paste', paste]]) {
-        canvas.addEventListener(type, event => {
-            if (!event.clipboardData) return;
+        document.addEventListener(type, event => {
+            if (!state.owns(event.target) || !event.clipboardData) return;
             state.event = event;
             try {
                 const text = type === 'paste' ? event.clipboardData.getData('text/plain') : undefined;
-                if (act(action, text) && type !== 'cut') event.preventDefault();
+                if (act(action, text, state.target) && type !== 'cut') event.preventDefault();
             } finally { delete state.event; }
         }, options);
     }
@@ -144,7 +178,7 @@ EM_JS(void, x2cui_web_clipboard_write, (const char *bytes), {
     const text = UTF8ToString(Number(bytes));
     if (state.event && state.event.type !== 'paste') {
         state.event.clipboardData.setData('text/plain', text);
-    } else if (document.activeElement !== Module.canvas ||
+    } else if (!state.owns(document.activeElement) ||
                (navigator.userActivation && !navigator.userActivation.isActive)) {
         state.failed('User activation required');
     } else {
@@ -187,7 +221,8 @@ EM_JS(void, x2cui_close_browser_clipboard, (void), {
    Its ordinary running CUI window supplies the focused component. */
 void x2cui_install_browser_clipboard(void) {
     x2cui_browser_attach(NULL, X2CUI_CUT, X2CUI_COPY, X2CUI_PASTE,
-                         X2CUI_UNDO, X2CUI_REDO, X2CUI_SELECT_ALL, X2CUI_SETTINGS);
+                         X2CUI_UNDO, X2CUI_REDO, X2CUI_SELECT_ALL, X2CUI_SETTINGS,
+                         CUI_KEY_BACKSPACE, CUI_KEY_ENTER);
 }
 EM_JS(int, x2cui_browser_mac, (void), {
     return !!(Module['x2cuiClipboard'] && Module['x2cuiClipboard'].mac);
@@ -215,7 +250,8 @@ const char *x2cui_menu_shortcut_label(x2cui_app_menu *menu, int action) {
 
 void x2cui_menu_attach(x2cui_app_menu *menu) {
     x2cui_browser_attach(menu, X2CUI_CUT, X2CUI_COPY, X2CUI_PASTE,
-                         X2CUI_UNDO, X2CUI_REDO, X2CUI_SELECT_ALL, X2CUI_SETTINGS);
+                         X2CUI_UNDO, X2CUI_REDO, X2CUI_SELECT_ALL, X2CUI_SETTINGS,
+                         CUI_KEY_BACKSPACE, CUI_KEY_ENTER);
 }
 void x2cui_menu_detach(x2cui_app_menu *menu) { x2cui_browser_detach(menu); }
 bool x2cui_menu_system_paste(x2cui_app_menu *menu) { return menu->available_target && x2cui_browser_request_paste(menu, menu->available_target); }

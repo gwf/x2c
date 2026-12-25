@@ -49,6 +49,10 @@
       "sha256": "8af8b3d4d3302d9be19e194c76275b7309ae02ab14284d74bc35188d39730770"
     },
     {
+      "path": "patches/web-keyboard.patch",
+      "sha256": "a0eea5044622aab7adfaba97089e394785af229d2abd1f47f4532d60f64590e3"
+    },
+    {
       "path": "patches/web-zero-size.patch",
       "sha256": "09957d2ea9c3800f1907044fdada5992919c578b50436764bf30b7c0c7dbd6e7"
     }
@@ -133,6 +137,15 @@
         "-p1",
         "-i",
         "{package}/patches/web-clipboard.patch"
+      ]
+    },
+    {
+      "cwd": "{source_cui}",
+      "argv": [
+        "patch",
+        "-p1",
+        "-i",
+        "{package}/patches/web-keyboard.patch"
       ]
     },
     {

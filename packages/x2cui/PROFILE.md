@@ -151,6 +151,11 @@ already writes ES 3.0 shaders when it sees an ES context. Without the
 patch CUI falls back to its software renderer, which on a high-density
 display draws into one quarter of the canvas.
 
+The browser applies `patches/web-keyboard.patch` to mark writable text
+fields in the clipped hit list. A touch can then focus a native textarea
+during the user gesture. The SDK checks the target against CUI focus after
+each frame and removes the textarea when the field disappears.
+
 The browser applies `patches/web-clipboard.patch` to forward SDL clipboard
 writes to an attached host bridge and associate a Cut keystroke with the
 control focused at keydown. It also applies `patches/web-zero-size.patch`.
