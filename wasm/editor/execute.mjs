@@ -59,7 +59,7 @@ function evaluate(source) {
   return {value};
 }
 
-self.onmessage = async ({data:{name, c, h, module, lisp, ui, expression, interactive, inspect, line}}) => {
+self.onmessage = async ({data:{name, c, h, files, sources, checks, module, lisp, ui, expression, interactive, inspect, line}}) => {
   if (line !== undefined) return;
   let stage = 'Execution';
   size = sent = 0;
@@ -79,12 +79,13 @@ self.onmessage = async ({data:{name, c, h, module, lisp, ui, expression, interac
     stage = 'Loading Clang';
     if (ui) buildUI = await buildUI ?? await prepareUI();
     else build = await build ?? await prepare();
-    const files = {[name + '.c']:c, [name + '.h']:h};
+    files ??= {[name + '.c']:c, [name + '.h']:h};
+    sources ??= [name + '.c'];
     const compile = ui ? buildUI : build;
-    postMessage(compile(files, [name + '.c'], lisp && 'lisp', name => {
+    postMessage(compile(files, sources, lisp && 'lisp', name => {
       stage = name;
       postMessage({stage});
-    }, interactive, inspect));
+    }, interactive, inspect, checks));
   } catch (e) {
     session = null;
     pending += decoder.decode();
