@@ -9,12 +9,18 @@ const app = await build('local/viewport.x', `
 import "x2cui" with App, Ui;
 int main(void) {
   App app = auto App.open(title: "Viewport", width: 420, height: 740);
-  cui_vec2 tap = {0};
+  cui_vec2 previous = {0};
   while (app.frame()) {
     Ui ui = app.ui();
     cui_vec2 size = ui.viewport_size();
-    if (ui.mouse_clicked(left)) tap = ui.mouse_pos();
-    app.set_title(String.format("%.0fx%.0f %.0f,%.0f", size.x, size.y, tap.x, tap.y));
+    bool clicked = ui.mouse_clicked(left);
+    if (clicked || size.x != previous.x || size.y != previous.y) {
+      Pool.open();
+      defer Pool.close();
+      cui_vec2 tap = clicked ? ui.mouse_pos() : (cui_vec2){0};
+      app.set_title(String.format("%.0fx%.0f %.0f,%.0f", size.x, size.y, tap.x, tap.y));
+      previous = size;
+    }
     ui.column (width: fill, height: fill) { ui.label("Viewport"); }
   }
   return 0;
