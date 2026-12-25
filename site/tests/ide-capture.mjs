@@ -33,6 +33,8 @@ int main(void) {
   if (SDL_InitSubSystem(0x10)) return 1;
   uint32_t mic = 0;
   while (menu.frame()) {
+    Pool.open();
+    defer Pool.close();
     menu.draw();
     Ui ui = app.ui();
     char label[128];
@@ -49,7 +51,8 @@ int main(void) {
       mic = 0;
       ui.request_redraw();
     }
-    if (x2c_mic_count() == -1 || x2c_mic_status() == 1) ui.request_wakeup(0.02);
+    ui.label(App.microphone_status().str());
+    if (x2c_mic_count() == -1 || mic) ui.request_wakeup(0.02);
     if (x2c_mic_status() == -1 && x2c_mic_label(-1, label, sizeof label) > 0)
       ui.text(String.new(label));
     if (x2c_mic_status() == 2)
@@ -62,8 +65,6 @@ int main(void) {
 await guest(source, async page => {
   await page.evaluate(() => {
     const audio = new AudioContext();
-    window.grants = [];
-    window.tracks = [];
     window.requests = [];
     navigator.mediaDevices.enumerateDevices = async () => [
       {kind:'audioinput', deviceId:'a', label:'Built-in'},
@@ -71,17 +72,17 @@ await guest(source, async page => {
       {kind:'audioinput', deviceId:'c', label:'USB'}
     ];
     navigator.mediaDevices.getUserMedia = constraints => new Promise((resolve, reject) => {
-      requests.push(constraints);
-      if (window.refuse) {
-        reject({name:'OverconstrainedError', constraint:'channelCount'});
-        return;
-      }
-      const {stream} = audio.createMediaStreamDestination();
-      const [track] = stream.getAudioTracks();
-      track.getSettings = () => ({deviceId:'c', channelCount:2, sampleRate:44100,
-        echoCancellation:false, autoGainControl:true});
-      tracks.push(track);
-      grants.push(() => resolve(stream));
+      requests.push({
+        constraints, reject,
+        grant() {
+          // The stream is live and silent.
+          const {stream} = audio.createMediaStreamDestination();
+          this.track = stream.getAudioTracks()[0];
+          this.track.getSettings = () => ({deviceId:'c', channelCount:2, sampleRate:44100,
+            echoCancellation:false, autoGainControl:true});
+          resolve(stream);
+        }
+      });
     });
   });
   async function press(label) {
@@ -90,41 +91,90 @@ await guest(source, async page => {
     const result = await button.evaluate(({id}) => window.interactUI({id, action:'press'}, () => true));
     assert(result.delivered, result.error);
   }
-  const grant = index => page.evaluate(i => grants[i](), index);
-  const states = () => page.evaluate(() => tracks.map(track => track.readyState));
+  const grant = (index = -1) => page.evaluate(i => requests.at(i).grant(), index);
+  const fail = (name, constraint) => page.evaluate(error => requests.at(-1).reject(error), {name, constraint});
+  const states = () => page.evaluate(() => requests.map(r => r.track?.readyState));
+  const visible = label => page.waitForFunction(label => window.inspectUI?.()?.nodes.some(
+    n => n.label === label), label);
+  await visible('stopped');
   await press('Start');
-  assert.deepEqual(await page.evaluate(() => requests[0]), {audio:true, video:false});
+  await visible('pending');
+  assert.deepEqual(await page.evaluate(() => requests[0].constraints), {audio:true, video:false});
   await grant(0);
+  await visible('active');
   await press('Stop');
+  await visible('stopped');
   assert.deepEqual(await states(), ['ended']);
   await press('Start');
+  await visible('pending');
   await press('Stop');
   await grant(1);
+  await visible('stopped');
   assert.deepEqual(await states(), ['ended','ended']);
   await press('Start');
   await press('Stop');
   await press('Start');
   await grant(3);
   await grant(2);
+  await visible('active');
   assert.deepEqual(await states(), ['ended','ended','ended','live']);
   await press('Stop');
   assert.deepEqual(await states(), ['ended','ended','ended','ended']);
   console.log('PASS AppMenu, capture close, late grant and superseded grant');
-  const visible = label => page.waitForFunction(label => window.inspectUI().nodes.some(
-    n => n.label === label), label);
+
+  for (const [error, state] of [['NotAllowedError','denied'], ['NotFoundError','unavail']]) {
+    await press('Start');
+    await fail(error);
+    await visible(state);
+    await visible(error);
+    await press('Stop');
+  }
+
+  // A denial arriving after a retry cannot change the replacement stream.
+  await press('Start');
+  await press('Stop');
+  await press('Start');
+  await grant();
+  await visible('active');
+  const frame = await page.evaluate(() => {
+    requests.at(-2).reject({name:'NotAllowedError'});
+    return window.inspectUI().frame;
+  });
+  await page.waitForFunction(f => window.inspectUI().frame > f, frame);
+  await visible('active');
+  for (const muted of [true, false]) {
+    await page.evaluate(muted => {
+      const {track} = requests.at(-1);
+      Object.defineProperty(track, 'muted', {value:muted, configurable:true});
+      track.dispatchEvent(new Event(muted ? 'mute' : 'unmute'));
+    }, muted);
+    await visible(muted ? 'interrupt' : 'active');
+  }
+  await page.evaluate(() => {
+    const {track} = requests.at(-1);
+    track.stop();
+    track.dispatchEvent(new Event('ended'));
+  });
+  await visible('interrupt');
+  await visible('Microphone disconnected');
+  await press('Stop');
+  await visible('stopped');
+  console.log('PASS denial, unavailable input, retry, mute and disconnection');
+
   await press('Refresh');
   await press('USB');
-  assert.deepEqual(await page.evaluate(() => requests[4]), {video:false, audio:{
+  assert.deepEqual(await page.evaluate(() => requests.at(-1).constraints), {video:false, audio:{
     deviceId:{exact:'c'}, channelCount:{exact:2}, echoCancellation:false,
     noiseSuppression:false, autoGainControl:false
   }});
-  await grant(4);
+  await grant();
   await visible('Granted 2 44100 0 -1 1');
   await press('Stop');
   assert.equal((await states()).at(-1), 'ended');
-  await page.evaluate(() => { window.refuse = true; });
   await press('USB');
+  await fail('OverconstrainedError', 'channelCount');
   await visible('OverconstrainedError (channelCount)');
+  await visible('unavail');
   await press('Stop');
   console.log('PASS microphone selection, exact channels, track settings and rejection');
 });
