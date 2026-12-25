@@ -17,6 +17,13 @@ checkout. Native windows use Cocoa on macOS and X11 on Linux by default.
 You can also run the gallery in a browser. The package's `PROFILE.md`
 covers the optional Wayland, SDL3, Vulkan, Metal and text shaping builds.
 
+The [planner](https://github.com/gwf/x2c/tree/main/packages/x2cui/examples/planner)
+shares one model between a board and a grouped table. In a browser,
+the [file size chart](https://github.com/gwf/x2c/blob/main/packages/x2cui/examples/file-sizes.x)
+uses `DevicePicker` to request file metadata. Iterate over each batch of
+`DeviceFile` records before the next poll. Commit the chart on `<done>`
+so cancelling a selection leaves the previous chart intact.
+
 Build the UI on one thread. A worker can call `app.wake()` after publishing
 a result. Join the worker before closing the window. See [Limits](#limits)
 for the remaining restrictions.

@@ -158,6 +158,41 @@ static String text(Lisp lisp, String name) {
   return value;
 }
 
+static void drawing_and_refocusing_preserve_long_bound_text(void) {
+  Lisp lisp = auto Lisp.new();
+  Offscreen screen = auto Offscreen.open(320, 200);
+  View view = start(lisp, %"
+    (def draft \"short\")
+    (def ui '(column ((pad 20))
+               (input ((bind draft) (width 200)) \"draft\")
+               (button () \"Other\")))");
+  frame(screen, view);
+  // The two bytes of e-acute straddle the old 1023-byte limit.
+  String original = "x".repeat(1022) + "\xc3\xa9" + "y".repeat(476);
+  lisp.set_global("draft", original);
+  frame(screen, view);
+  EXPECT_STR_EQ(text(lisp, "draft"), original);
+  Ui ui = screen.ui();
+  click(screen, view, 48, 36);
+  cui_id draft = ui.focused_id();
+  EXPECT_TRUE(draft != 0);
+  click(screen, view, 48, 70);
+  EXPECT_TRUE(ui.focused_id() != draft);
+  click(screen, view, 48, 36);
+  EXPECT_TRUE(ui.focused_id() == draft);
+  EXPECT_STR_EQ(text(lisp, "draft"), original);
+  ui.input_key(end, true, 0);
+  frame(screen, view);
+  ui.input_key(end, false, 0);
+  ui.input_text("!");
+  frame(screen, view);
+  frame(screen, view);
+  EXPECT_STR_EQ(text(lisp, "draft"), original + "!");
+  lisp.set_global("draft", original.repeat(4));
+  frame(screen, view);
+  EXPECT_STR_EQ(text(lisp, "draft"), original.repeat(4));
+}
+
 static void a_message_goes_up_to_the_first_handler(void) {
   Lisp lisp = auto Lisp.new();
   Offscreen screen = auto Offscreen.open(320, 200);
@@ -402,6 +437,7 @@ int main(void) {
   $test.run(a_handler_replaces_part_of_the_tree);
   $test.run(a_bound_component_keeps_its_value_in_a_global);
   $test.run(a_bound_input_edits_the_text_of_a_global);
+  $test.run(drawing_and_refocusing_preserve_long_bound_text);
   $test.run(a_misspelled_option_raises_and_closes_its_blocks);
   $test.run(options_convert_by_the_type_of_their_field);
   $test.run(a_message_goes_up_to_the_first_handler);

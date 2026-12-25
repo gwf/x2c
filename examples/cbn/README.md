@@ -1,7 +1,9 @@
 # The Computational Beauty of Nature
 
-Open the CBN group at [x2c.build](https://x2c.build/). Select a file and
-press **Run**. Change an equation and run it again, or use the controls to
+Copy a model from this directory into a new file at
+[x2c.build](https://x2c.build/ide/) and press **Run**. The browser SDK
+supplies the shared `chrome.x` file for a model in the workspace root.
+Change an equation and run it again, or use the controls to
 explore the current build.
 
 - **Parameters** opens the model or view settings. Drag a numeric field

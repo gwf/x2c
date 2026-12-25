@@ -61,9 +61,9 @@ static int ide_action(cui_ctx *u,const char *role,const char *key,const char *la
   if (result) cui_request_redraw(u);
   return result;
 }
-static int ide_view(cui_ctx *u,const char *role,const char *id,cui_node_view *view,float low,float high,int read_only) {
+static int ide_view(cui_ctx *u,const char *role,const char *id,cui_node_view *view,float low,float high,int read_only,int no_connect) {
   float xyz[]={view->x,view->y,view->zoom>0?view->zoom:1};
-  if (!ide_action(u,role,id,id,0,xyz,low,high,read_only,0,0,0)) return 0;
+  if (!ide_action(u,role,id,id,0,xyz,low,high,read_only,0,no_connect,0)) return 0;
   view->x=xyz[0]; view->y=xyz[1]; view->zoom=xyz[2];
   return 1;
 }
@@ -257,20 +257,21 @@ void ide_wake(void) {
 }
 static const char *ide_field;
 void x2cui_parameter_field(const char *name) { ide_field = name; }
-extern void __ide_inspector(const char *);
+extern void __ide_inspector(const char *,unsigned);
 extern void __ide_parameters_done(unsigned);
 extern int __ide_property(int, const char *, void *, int, float, float, float,
-                          const char *, const char *const *, int, const char *);
+                          const char *, const char *const *, int, const char *,unsigned);
 _Bool __real_cui_inspector_begin_ex(cui_ctx *, const char *, const cui_inspector_opts *);
 _Bool __wrap_cui_inspector_begin_ex(cui_ctx *u, const char *id, const cui_inspector_opts *opts) {
+  unsigned key=cui_make_id(u,id);
   if (!__real_cui_inspector_begin_ex(u,id,opts)) return 0;
-  __ide_inspector(id);
+  __ide_inspector(id,key);
   return 1;
 }
 void __real_cui_inspector_end(cui_ctx *);
 void __wrap_cui_inspector_end(cui_ctx *u) {
   __real_cui_inspector_end(u);
-  __ide_inspector(0);
+  __ide_inspector(0,0);
 }
 void __real_cui_end_frame(cui_ctx *);
 void __wrap_cui_end_frame(cui_ctx *u) {
@@ -341,6 +342,6 @@ export async function prepareUI() {
       'libcui.a', ...libraries
     ], {...archives, 'imports.txt':allowed.join('\n'), ...objects})['app.wasm'];
     // WebAssembly.Module has no API to recover bytes for a later export.
-    return {...executable(linked), binary:linked, offset, asm};
+    return {...executable(linked), binary:linked, offset, asm, inspect};
   };
 }

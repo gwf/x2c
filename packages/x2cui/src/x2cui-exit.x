@@ -31,6 +31,7 @@ static App _opened(App app, String operation) {
   if (!app)
     raise %(init-fail (library "cui") (operation $operation)
             (reason "CUI did not create a window"));
+  x2cui_install_browser_clipboard();
   return app;
 }
 
@@ -79,7 +80,10 @@ static bool _draw_live_frame(Ui ui, struct LiveFrame *call) {
 /** Closes the window; idempotent on NULL, and returns NULL. */
 App App.close(App app) {
   _exit_check_close(app);
-  if (app) cui_app_destroy(app);
+  if (app) {
+    x2cui_close_browser_clipboard();
+    cui_app_destroy(app);
+  }
   return NULL;
 }
 

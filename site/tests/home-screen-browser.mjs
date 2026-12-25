@@ -14,12 +14,14 @@ const types = {
   'index.html':'text/html', 'app.webmanifest':'application/manifest+json',
   'icon.png':'image/png', 'data/message.txt':'text/plain', 'worker.js':'text/javascript'
 };
-let version = 'first', fault;
+let version = 'first', fault, iconRequests = 0;
 const server = createServer((request, response) => {
+  if (request.url === '/outside') return response.writeHead(200, {'Content-Type':'text/html'}).end('<title>Outside</title>');
   const name = new URL(request.url, 'http://localhost/').pathname.slice('/apps/test/'.length) || 'index.html';
   if (!request.url.startsWith('/apps/test/') || !Object.hasOwn(types, name))
     return response.writeHead(404).end();
   if (name === 'data/message.txt' && fault === 'missing') return response.writeHead(404).end();
+  if (name === 'icon.png') iconRequests++;
   response.writeHead(200, {'Content-Type':types[name], 'Cache-Control':'no-store'});
   if (name === 'data/message.txt' && fault === 'invalid') return response.end('wrong bytes');
   response.end(readFileSync(tmp + '/' + version + '/' + name));
@@ -65,6 +67,7 @@ try {
   assert.equal(await page.locator('link[rel=apple-touch-icon]').getAttribute('href'), './icon.png');
 
   // A running multi-file app may still request old assets after an update.
+  const initialRequests = iconRequests;
   version = 'second';
   for (fault of ['missing', 'invalid']) {
     const result = await page.evaluate(async () => {
@@ -89,6 +92,7 @@ try {
   fault = undefined;
   await page.evaluate(async () => { await (await navigator.serviceWorker.ready).update(); });
   await page.locator('#offline').getByText(/Update ready/).waitFor();
+  assert.equal(iconRequests, initialRequests, 'the unchanged icon should be reused from the old cache');
   assert.equal(await message(page), 'one');
   const next = await context.newPage();
   await next.goto(origin + '/outside');

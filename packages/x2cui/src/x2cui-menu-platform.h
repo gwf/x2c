@@ -25,6 +25,7 @@ cui_key_combo x2cui_action_shortcut(int action);
 unsigned x2cui_menu_available(x2cui_app_menu *menu);
 void x2cui_edit_send(x2cui_app_menu *menu, cui_ctx *ui, int action);
 const char *x2cui_menu_shortcut_label(x2cui_app_menu *menu, int action);
+void x2cui_close_browser_clipboard(void);
 void x2cui_install_browser_clipboard(void);
 bool x2cui_action_enabled(x2cui_app_menu *menu, int action);
 bool x2cui_native_about(x2cui_app_menu *menu);

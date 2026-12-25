@@ -8,6 +8,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {deviceFileImports} from '../../packages/x2cui/web/file-picker.mjs';
 import {generateWebMCP} from '../../packages/x2cui/tools/gen-webmcp.mjs';
 import {application} from './export.mjs';
+import {writeManifest} from './manifest.mjs';
 import {writeApp} from '../../tools/app-package/home-screen/package.mjs';
 import {packageInterfaces} from '../compiler/interfaces.mjs';
 
@@ -81,6 +82,10 @@ function bindings(web = false) {
   // Keep the package's own build flags and archive order. Use the stock
   // counter executable to generate the SDL, WebGL and JSPI bindings.
   execFileSync('tools/wasm-cc', ['-O0', '-g2', '@builds/web/counter.rsp', '-o', join(work, 'host.mjs'),
+    // Retain imports for synchronous Cut and date conversion even
+    // though Counter has no text field or calendar.
+    '-sEXPORTED_FUNCTIONS=_main,_cui_cut_clipboard_text,_mktime',
+    '--js-library', 'web/frame-wait.js', '--pre-js', join(here, 'invoke.js'),
     ...(web ? ['-lidbfs.js', '-sEXPORTED_RUNTIME_METHODS=ENV,FS,IDBFS,callMain']
             : ['-sEXPORTED_RUNTIME_METHODS=ENV']),
     // Safari 27.3 on iPhone compiled the Memory64 program. Emscripten
@@ -127,6 +132,29 @@ async function lowerApplication() {
   await writeApp(output, files, manifest, {singleDocument:true});
 }
 
+function writeExamples(dir) {
+  const root = join(pkg, 'examples/scenes');
+  const source = name => read(join(root, name)).toString().replace(/^#pragma once\s*/, '');
+  const common = source('scene.x');
+  const families = {}, scenes = {};
+  for (const file of readdirSync(root).sort()) {
+    if (!file.endsWith('.x') || file === 'scene.x') continue;
+    const family = file.slice(0, -2);
+    const text = source(file);
+    families[family] = text.replace('#include "scene.x"', () => common);
+    const functions = new Map(Array.from(text.matchAll(
+      /^static void (scene_\w+)\(Ui ui\) \{\n([\s\S]*?)^\}/gm),
+      ([,name,body]) => [name, body.replace(/^  /gm, '').trim()]));
+    for (const [,name,fn] of text.matchAll(/\{\s*"(\w+)",\s*(scene_\w+)\s*\}/g)) {
+      if (!functions.has(fn) || scenes[name]) throw Error('Check the scene for ' + name);
+      scenes[name] = {family, example:functions.get(fn)};
+    }
+  }
+  writeFileSync(join(dir, 'examples.mjs'), read(join(here, 'examples.mjs')) +
+    '\nObject.assign(families, ' + JSON.stringify(families) + ');\n' +
+    'Object.assign(scenes, ' + JSON.stringify(scenes) + ');\n');
+}
+
 async function packageSDK(site) {
   const dir = join(site, 'ui');
   const pack = (name, data) => writeFileSync(join(dir, name), gzipSync(JSON.stringify(data)));
@@ -148,6 +176,7 @@ async function packageSDK(site) {
     [name, read(path).toString('base64')]));
 
   mkdirSync(dir, {recursive:true});
+  writeExamples(dir);
   const headers = {
     chrome:read(join(root, "examples/cbn/chrome.x")).toString(),
     units:files(join(pkg, 'src'), /\.[xh]$/),
@@ -180,6 +209,7 @@ async function packageSDK(site) {
   writeFileSync(join(dir, 'zip.mjs'), '/*\n' + read(join(zip, 'LICENSE')) + '*/\n' +
     read(join(zip, 'esm/browser.js')));
   await buildHelper(site, pack);
+  writeManifest(site, {asm:asm.toString('base64'), offset});
 }
 
 try {

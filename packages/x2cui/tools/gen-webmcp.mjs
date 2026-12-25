@@ -5,7 +5,7 @@ const hierarchy = {
     if (r) {
       float low=a3 && a3->min_zoom>0?a3->min_zoom:0.1f;
       float high=a3 && a3->max_zoom>=low?a3->max_zoom:(low>4?low:4);
-      ide_view(u,"board:graph",a1?a1:"board",a2,low,high,a3 && a3->read_only);
+      ide_view(u,"board:graph",a1?a1:"board",a2,low,high,a3 && a3->read_only,a3 && a3->no_connect);
     }`],
   board_item_begin: ['board_item','graph',`
     if (r) {
@@ -16,6 +16,15 @@ const hierarchy = {
   board_link: ['board_link','link',`
     const char *label=a4?(a4->label_edit?a4->label_edit:a4->label):0;
     ide_action(u,"board_link:graph","link",label,0,0,a1,a2,a3,0,r,0);`],
+  // Board events are polled before the app draws its items. A negative
+  // result requests a redraw to validate them without delivering an edit.
+  board_link_created: ['board','event',`
+    int pair[2];
+    if (!r && a1 && a2 && ide_action(u,"board_connect:graph","wire",0,0,pair,0,0,0,0,0,0)>0) {
+      *a1=pair[0]; *a2=pair[1]; r=1;
+    }`],
+  board_link_removed: ['board','event',`
+    if (!r && a1 && ide_action(u,"board_disconnect:graph","unlink",0,0,a1,0,0,0,0,0,0)>0) r=1;`],
   table_group_row: ['table_group_row','bool',`
     if (ide_action(u,"table_group_row:bool","group",0,!a1 || (a2 && a2->disabled),
                    a1,0,0,0,0,0,0)) r=1;`],
@@ -23,7 +32,7 @@ const hierarchy = {
     if (r) {
       float low=a3 && a3->min_zoom>0?a3->min_zoom:0.25f;
       float high=a3 && a3->max_zoom>low?a3->max_zoom:(low>2?low:2);
-      ide_view(u,"node_editor:graph",a1?a1:"node-editor",a2,low,high,0);
+      ide_view(u,"node_editor:graph",a1?a1:"node-editor",a2,low,high,0,0);
     }`],
   node_begin: ['node','graph',`
     if (a2 && a3) {
@@ -49,7 +58,7 @@ const hierarchy = {
     if (a2) {
       const float *steps=a3 && a3->step_count>0?a3->steps:0;
       float zoom=a2->zoom;
-      if (ide_view(u,"canvas_controls:graph",a1,a2,steps?steps[0]:0.25f,steps?steps[a3->step_count-1]:4,0)
+      if (ide_view(u,"canvas_controls:graph",a1,a2,steps?steps[0]:0.25f,steps?steps[a3->step_count-1]:4,0,0)
           && zoom!=a2->zoom) r|=CUI_CANVAS_ZOOMED;
     }`],
 
@@ -334,6 +343,24 @@ ${result} __wrap_${fn}(${params}) {
       }`);
       continue;
     }
+    if (role==='table_begin') {
+      // The caller owns both the sort key and the selected row. Mirror a
+      // header click by changing only the key before the app resumes.
+      emit(fn,'table','scope','_Bool',types,`if (r) {
+        cui_table_sort *sort=a4?a4->sort:0;
+        __ide_widget("table",table_key,a1,1,cui_is_disabled(u),0,0,0,0,0,0,0);
+        for (int i=0;i<a3;i++) {
+          _Bool direction=sort && sort->descending;
+          if (ide_action(u,"table_column:header","column",a2[i].title,0,
+              sort && a2[i].sortable?&direction:0,i,sort && sort->column==i,
+              a2[i].descending_first,0,0,0)) {
+            sort->column=i;
+            sort->descending=direction;
+          }
+        }
+      }`, 'unsigned table_key=cui_make_id(u,a1);');
+      continue;
+    }
     if (role==='scroll_begin') {
       // Resolve the target before CUI pushes the scroll area's ID scope.
       emit(fn,scope,'scope',ret,types,'',`if (!ide_depth) {
@@ -376,9 +403,9 @@ ${result} __wrap_${fn}(${params}) {
       const choice = type==='enum';
       const expected = choice ? 'const char * const *,int,int *' : (type==='color'?'cui_color':type)+' *';
       if (shape!==expected || opts!=='cui_prop_opts' || ret!=='bool') throw Error('Unexpected property '+fn);
-      bind('property',`if (__ide_property(${index},a1,${choice?'a4':'a2'},cui_is_disabled(u) || (${o} && ${o}->disabled),
+      bind('property',`if (a1 && __ide_property(${index},a1,${choice?'a4':'a2'},cui_is_disabled(u) || (${o} && ${o}->disabled),
         ${o} ? ${o}->min : 0, ${o} ? ${o}->max : 0, ${o} ? ${o}->step : 0,
-        ${o} ? ${o}->suffix : 0, ${choice?'a2,a3':'0,0'}, field)) {
+        ${o} ? ${o}->suffix : 0, ${choice?'a2,a3':'0,0'}, field,cui_make_id(u,field?field:a1))) {
         cui_request_redraw(u);
         r=1;
       }`);

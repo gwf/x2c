@@ -47,9 +47,18 @@ def stage(work, site, meta):
             # YoWASP always opens this archive. Supply an empty tar because
             # we provide the wasm64 headers and libraries in sysroot.gz.
             asset.write_bytes(bytes(1024))
+        elif asset.name == "bundle.js":
+            # Adapt the pinned YoWASP resource loader once. Keep its Node
+            # file reader and progress reporting, including for local SDKs.
+            source = (tools / asset.name).read_text()
+            hook = "var fetch_default = fetch2;"
+            if source.count(hook) != 1:
+                raise ValueError("Check the resource loader in the new YoWASP bundle")
+            asset.write_text(source.replace(hook, """import {loadAsset} from '../assets.mjs';
+var fetch_default = url => loadAsset('clang/' + url.pathname.split('/').pop(), fetch2);"""))
         else:
             shutil.copyfile(tools / asset.name, asset)
-    for name in ("engine.mjs", "execute.mjs"):
+    for name in ("assets.mjs", "engine.mjs", "execute.mjs"):
         shutil.copyfile(EDITOR / name, site / name)
 
     # The generated C uses the same ABI as the runtime. YoWASP's bundled
@@ -90,5 +99,4 @@ def stage(work, site, meta):
         # A worker can identify a saved helper without loading the C SDK.
         (site / "project.mjs").write_text(
             f"const toolchainStamp = '{stamp.hexdigest()}';\n" + PROJECT.read_text())
-    with gzip.open(site / "sysroot.gz", "wt") as out:
-        json.dump(sdk, out)
+    (site / "sysroot.gz").write_bytes(gzip.compress(json.dumps(sdk).encode(), mtime=0))

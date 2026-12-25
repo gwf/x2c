@@ -1,5 +1,6 @@
 ---
 import { codeToHtml } from "shiki";
+import { gzipSync } from "node:zlib";
 import grammar from "../../../../../etc/vsc-extension/syntaxes/x2c.tmLanguage.json";
 import { x2cDarkTheme } from "../../../../shiki-x2c-theme.mjs";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
@@ -36,6 +37,18 @@ const next = galleryPages[(index + 1) % galleryPages.length];
 const app = sitePath(`/demos/gallery/app/?page=${page.slug}`);
 const sourceRoot = "https://github.com/gwf/x2c/blob/main/packages/x2cui/examples/gallery";
 const sourceUrl = `${sourceRoot}/${page.file}`;
+const ide = process.env.SITE_IDE_URL ?? "https://x2c.build/ide/";
+function plannerLink() {
+  const sources = import.meta.glob("../../../../../packages/x2cui/examples/planner/*.x",
+    { query: "?raw", import: "default", eager: true });
+  const files = Object.fromEntries(Object.entries(sources).map(([path, text]) =>
+    ["local/planner/" + path.split("/").pop(), text]));
+  const project = { format: "x2c-source-1", input: "local/planner/main.x", files };
+  const url = new URL(ide);
+  url.searchParams.set("name", "planner");
+  url.hash = "bundle." + gzipSync(JSON.stringify(project)).toString("base64url");
+  return url.href;
+}
 ---
 
 <BaseLayout title={`${page.title} | x2cui gallery | x2c`} description={page.description}>
@@ -61,6 +74,10 @@ const sourceUrl = `${sourceRoot}/${page.file}`;
       </p>
       <h1>{page.title}</h1>
       <p class="lede">{page.description}</p>
+      {page.slug === "board" && ide && <p class="lede">
+        Try an editable project planner with linked cards and undo.{" "}
+        <a href={plannerLink()} target="_blank" rel="noopener">Edit a copy in x2c.build</a>
+      </p>}
       <div class="toolbar">
         <div role="group" aria-label="Show">
           <button type="button" data-view="both" aria-pressed="true">Both</button>

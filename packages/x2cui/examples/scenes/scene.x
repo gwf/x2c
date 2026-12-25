@@ -6,7 +6,7 @@
     static table, and exports one function that returns its Family.
 */
 
-import "x2cui" with CalEvents, Candles, CheckSteps, CurveKeys, DocTabs,
+import "x2cui" with App, CalEvents, Candles, CheckSteps, CurveKeys, DocTabs,
   FeatureFlags, FlameSpans, GanttTasks, GradientStops, KvPairs, Offscreen,
   PromptSuggestions, QueryNodes, ScatterSeries, Series, SpeedActions,
   TextField, TimelineTracks, TourSteps, TraceSpans, TraceTracks, TreeNodes, Ui,

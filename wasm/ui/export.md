@@ -1,15 +1,10 @@
 # Export a standalone application
 
-The [exporter](export.mjs) writes one HTML file from the last successful
-UI link. It belonged to the original editor, which no site serves now.
-The IDE at [x2c.build](https://x2c.build/) has no export control. Use its
-Install and Share links.
-
-Export also works while a program runs. The original editor keeps the bytes
-from the last successful UI link alongside the compiled module. Editing
-the source clears both. Export uses those bytes without running the
-compiler or interrupting the app. The exporter loads the
-display bindings and notices from the site and embeds them in the file.
+The [exporter](export.mjs) writes one HTML file from a successful UI
+link. Call `application(app)` with the binary and display bindings of
+the running app. Use a normal run for export. A build with inspection
+enabled requires additional imports. The exporter embeds the host and
+notices without interrupting the running program.
 The program opens offline with fresh state and a temporary filesystem.
 
 The file includes the gzip-compressed Wasm program, Emscripten's JavaScript,

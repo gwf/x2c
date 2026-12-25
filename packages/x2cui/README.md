@@ -8,6 +8,10 @@ records the build. The book's
 [Building Interfaces with x2cui](../../docs/src/guide/x2cui.md) chapter
 teaches the package from a first program.
 
+The [project planner](examples/planner/README.md) combines a board,
+grouped table, details panel and undo history. Run `make planner` and
+`make check-planner` in this directory to build it and test its controls.
+
 It is an importable package: `src/x2cui.x` is its entry unit and every
 public name compiles to `x2cui__*`.
 
@@ -135,7 +139,10 @@ Each CUI component keeps its name. The C calling conventions change:
   a `bool`, an `int`, a `float`, a `cui_date`.
 - **Text** that a component edits is a `TextField`, which holds a buffer of
   fixed capacity. `TextField.new(capacity)` makes an empty one and
-  `TextField.of(text, capacity)` one that starts with text.
+  `TextField.of(text, capacity)` one that starts with text. The capacity
+  includes the terminating byte and must be positive. On overflow, `of`
+  and `set` keep the longest prefix that fits without splitting a UTF-8
+  character.
   `field.text()` returns its text as a String, `field.set`
   replaces it, `field.take()` returns the text and clears the field, and
   `field.empty()` tests it.
@@ -395,10 +402,12 @@ access from the browser. A denied request leaves the document unchanged.
 Custom editors should use `cui_cut_clipboard_text(ui, selected_text)` for
 Cut and remove their selection only if it returns true. A browser that denies
 the transfer retains both the text and the selection.
-A browser host that only needs clipboard events can call
-`x2cui_install_browser_clipboard()` during startup. The ordinary CUI window
-then supplies the focused component. A browser host that opens an AppMenu
-gets these listeners automatically.
+`App.open` connects the browser clipboard even without an AppMenu.
+Call `ui.set_clipboard_text(text)` from a user action on the focused canvas.
+An embedded page needs the browser's `clipboard-write` permission. If Copy
+fails the canvas emits `x2cui-copy-error` with a reason in `detail` and
+the page displays a brief explanation. Installing these handlers does not
+grant background access to the clipboard.
 
 To check browser Cut, set `X2C_HOME` to an installation with the Wasm x2cui
 bundle and run `packages/x2cui/tests/browser-cut/check.sh` from the checkout.
@@ -720,7 +729,9 @@ children. A name is spelled with `-` or `_`.
 - `(bind name)` keeps the value a component edits in the global `name`: a
   number for a checkbox, switch, radio, slider, number field, select,
   segmented control, tabs, or chip, and text for an input or a text area.
-  The session reads and sets the global like any other.
+  The session reads and sets the global like any other. The view grows
+  its own editing buffer to fit the global before each draw, so drawing
+  or refocusing a field preserves long text.
 - `(on-click form)`, also spelled `on-change`, is evaluated to a
   procedure. It runs after the frame's tree is drawn, when the component
   reports its event.
@@ -946,6 +957,43 @@ A program of your own builds the same way as the gallery does in the
 `Makefile`: `x2c build -c --cc tools/wasm-cc` compiles its units, and
 `tools/wasm-cc` links them with the package's browser archive, x2c's
 browser runtime, and CUI's browser archive.
+
+### File and folder metadata in the browser SDK
+
+Open [file-sizes.x](examples/file-sizes.x) in a graphical project built
+with the [browser SDK](../../wasm/ui/README.md#selected-file-metadata).
+Choose files or a folder to chart file counts by size. The browser asks
+the visitor to confirm. The app receives paths and logical sizes in bytes.
+It has no access to file contents or to files outside the selection.
+
+Import `DevicePicker` and `DeviceFile` from `x2cui`. Create one picker with
+`DevicePicker.new()` before the frame loop. It belongs to the current
+scope. From a button, call `picker.pick_files()` or `picker.pick_folder()`.
+Both return `<pending>` when the dialog opens, `<busy>` if another request
+is active and `<unavail>` on native builds. If the browser returns
+`<no-folder>`, offer the files button instead. Standalone Emscripten
+hosts need to provide the SDK's two file picker imports.
+
+While a selection is active, call `picker.poll()` once per frame.
+
+| Result | What to do |
+| --- | --- |
+| `<pending>` | Wait for the visitor. Use `ui.request_wakeup(0.1)` in an idle app. |
+| `<batch>` | Read this batch before the next poll and request a redraw. |
+| `<done>` | Publish the newly collected results. |
+| `<cancelled>` or `<rejected>` | Discard the partial results and keep the previous selection. |
+| `<idle>` | No request is active. |
+
+```x2c
+foreach (DeviceFile file in picker) {
+  String kind = file.name_only ? "Name" : "Relative path";
+  ui.text(%"$kind $(file.path) ($(file.size) bytes)");
+}
+```
+
+The `path` String is copied into the current pool. The `size` is a
+`uint64_t`. Empty directories have no entries. A batch holds up to 256
+files, so a large folder can take several frames.
 
 ## Native API
 

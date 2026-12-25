@@ -1,5 +1,7 @@
 // Run against a complete site build served at the URL in argv[2].
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { chromium } from "playwright";
 
 const site = new URL(process.argv[2]);
@@ -64,6 +66,20 @@ try {
   for (let attempt = 0; attempt < 30 && shown < 15000; attempt++)
     shown = (await frame.locator("#canvas").screenshot()).length;
   assert.ok(shown >= 15000, "the buttons page did not render a frame");
+  await component.goto(new URL("demos/gallery/board/", site).href);
+  const link = component.getByRole("link", { name: "Edit a copy in x2c.build" });
+  if (process.env.SITE_IDE_URL === "") assert.equal(await link.count(), 0);
+  else {
+    const url = new URL(await link.getAttribute("href"));
+    assert.equal(url.searchParams.get("name"), "planner");
+    assert.ok(url.hash.startsWith("#bundle."));
+    const project = JSON.parse(gunzipSync(Buffer.from(url.hash.slice(8), "base64url")));
+    const files = {};
+    for (const file of ["main.x", "model.x", "view.x"])
+      files["local/planner/" + file] = readFileSync(
+        new URL("../../packages/x2cui/examples/planner/" + file, import.meta.url), "utf8");
+    assert.deepEqual(project, { format: "x2c-source-1", input: "local/planner/main.x", files });
+  }
   await component.close();
   console.log(`buttons: rendered ${shown}-byte canvas beside its source`);
 

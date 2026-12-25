@@ -5,14 +5,12 @@ Press **Run** and click **Add one**.
 Change `clicks++` to `clicks += 7` and rename the button. Run again.
 The filename menu lists the generated C and header.
 
-The SDK supplies the compiled [project helper](../editor/meta.md) for the
-first run.
-
-The Graphics folder also includes [orders](../../packages/x2cui/examples/orders.x),
-[mail](../../packages/x2cui/examples/mail.x) and
-[todo](../../packages/x2cui/examples/todo.x). Try sorting a column,
-selecting a message or adding a task. The app's filesystem lasts only
-until its window closes.
+The three starters are `hello.x`, `foreach.x` and `counter.x`. To run
+[Orders](../../packages/x2cui/examples/orders.x), copy its source into
+a new file. To try a project with three files, open the Board gallery
+page and choose **Edit a copy in x2c.build**. The [planner](../../packages/x2cui/examples/planner/README.md)
+uses one model for the board, groups and inspector. Press **Run** to start
+it. Its preview filesystem lasts until the preview closes.
 
 ## Build the browser SDK
 
@@ -27,7 +25,39 @@ page uses the result.
 
 [export.mjs](export.mjs) and [web-app.mjs](web-app.mjs) create
 [standalone applications](export.md) and [Home Screen apps](web-app.md).
-The IDE at x2c.build has no control for them.
+
+## Embed the SDK
+
+Copy `sdk.json` and each `assets[name].file` to the same relative path.
+Version 1 lists the stored byte count and SHA-256 in base64. Serve the
+files as stored. A gzip entry is a compressed file the loader inflates
+itself. The loader uses the hash of each download in its URL and verifies
+the bytes with Subresource Integrity. `revision` identifies the complete
+asset map. `runtime` identifies the pair `ui/host.mjs` and
+`ui/bindings.json`. Check both the runtime and the app digest before
+running a shared build.
+
+Set `globalThis.ideFrameWait` to a function returning a promise for the
+requested delay in milliseconds to control scheduling in an embedded
+window. A regular window uses a timer. To support Copy in a sandbox,
+allow `clipboard-write` on the app frame. Copy needs a user action and
+canvas focus. Listen for `x2cui-copy-error` on the canvas for failures.
+Cut removes a selection only after a synchronous copy succeeds.
+
+Import `scenes` and `componentProgram` from `ui/examples.mjs` for an
+excerpt or a complete runnable program by scene name. See [inspection
+and editing](inspection.md) for scoped parameters, tables and boards.
+
+Run these checks from the repository root with a packaged SDK. Browser
+checks use the site's Playwright installation and Chromium.
+
+```sh
+node wasm/ui/check-sdk.mjs DIR
+node site/tests/ide-actions.mjs DIR
+node site/tests/ide-picker.mjs DIR
+node site/tests/ide-planner.mjs DIR
+node site/tests/ide-clipboard.mjs DIR
+```
 
 ## What the browser builds
 
@@ -87,6 +117,11 @@ thread. A loop that never yields through `app.frame()` can prevent
 **Stop** from responding.
 
 ## Selected file metadata
+
+Use `DevicePicker.new()` to request files or a directory. See the
+[file size chart](../../packages/x2cui/examples/file-sizes.x) for
+iteration over `DeviceFile` records. The picker reports names and logical
+sizes. It never reads file contents.
 
 The browser host supplies two imports to graphical programs that ask users to
 select files. Device Lab uses the same

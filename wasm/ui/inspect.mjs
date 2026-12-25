@@ -1,5 +1,6 @@
 // The inspector publishes copies at frame end. Never retain guest pointers.
 export function inspectUI(env, memory, wake) {
+  const frameWait = ms => globalThis.ideFrameWait?.(ms) ?? new Promise(resolve => setTimeout(resolve,ms));
   const decoder = new TextDecoder();
   const groups = [];
   let snapshot, pending;
@@ -7,8 +8,10 @@ export function inspectUI(env, memory, wake) {
     const bytes = new Uint8Array(memory(), Number(address));
     return decoder.decode(bytes.subarray(0, bytes.indexOf(0)));
   }
-  // Struct fields are scoped by inspector ID. A hand-written row has only its label.
-  const same = (a,b) => a.inspector === b.inspector && a.field === b.field;
+  // A scoped ID survives a reorder. Keep name-only requests for unique
+  // fields, but bind the edit itself to the ID that resolved the request.
+  const same = (row,args) => args.id === undefined ?
+    row.inspector === args.inspector && row.field === args.field : row.id === args.id;
   function valid(row, value) {
     switch (row.type) {
       case 'bool': return typeof value === 'boolean';
@@ -230,8 +233,8 @@ export function inspectUI(env, memory, wake) {
     command.done=true;
     return edit.op;
   };
-  // Only offer structural changes when the app polls after submitting
-  // its nodes and links. The application owns topology and may veto edits.
+  // Only offer structural changes when the app polls for the event.
+  // The application owns topology and may veto edits.
   const graphEvents=['connect','disconnect','delete_node'];
   function graphError(editor,action,value,tree) {
     const children=tree.filter(n=>n.editor===editor.id);
@@ -241,6 +244,21 @@ export function inspectUI(env, memory, wake) {
       const found=children.filter(n=>n[key]===id);
       if (found.length===1 && !found[0].disabled) return found[0];
     };
+    if (editor.role==='board') {
+      const remove=action==='disconnect';
+      const link=remove && unique('linkId',value);
+      if (remove && !link) return 'Expected one enabled Board link ID';
+      const pair=remove?[link.from,link.to]:value;
+      if (!Array.isArray(pair) || pair.length!==2) return 'Expected [fromItemId,toItemId]';
+      const from=unique('itemId',pair[0]), to=unique('itemId',pair[1]);
+      if (!from || !to) return 'Expected two visible, enabled Board items';
+      if (from===to) return 'Connect different Board items';
+      if (from.locked || to.locked) return 'Board item locked';
+      if (!remove && children.some(n=>n.role==='board_link' &&
+          ((n.from===pair[0] && n.to===pair[1]) || (n.from===pair[1] && n.to===pair[0]))))
+        return 'Board items already linked';
+      return null;
+    }
     if (action==='disconnect') return unique('linkId',value)?null:'Expected one enabled link ID';
     if (action==='delete_node') {
       const card=unique('nodeId',value);
@@ -270,8 +288,41 @@ export function inspectUI(env, memory, wake) {
     for (const n of members) if (n.pinId!==undefined) n.connected=connected.has(n.pinId);
     graphStart=undefined;
   }
+  // CUI reports Board events at begin, before the application submits its
+  // items. Request a full frame without changing the model first. Only hand
+  // the event to the next poll if the targets are still valid in that frame.
+  function boardEvent(action,address,disabled) {
+    const board=parents.findLast(n=>n.role==='board');
+    if (!board || board.readOnly || board.disabled || disabled ||
+        (action==='connect' && board.noConnect)) return 0;
+    if (!board.actions.includes(action)) board.actions.push(action);
+    if (!command || command.id!==board.id || command.action!==action ||
+        command.done || command.error || !command.active()) return 0;
+    if (!command.ready) return -1;
+    const values=[command.value].flat();
+    new Int32Array(memory(),Number(address),values.length).set(values);
+    command.done=true;
+    return 1;
+  }
+  function checkBoard() {
+    const {id,action,value}=command;
+    const boards=nodes.filter(n=>n.id===id);
+    if (boards.length!==1 || !allowed(boards[0],action,value) || command.ready)
+      return 'Board or event handler changed. Inspect again.';
+    const error=graphError(boards[0],action,value,nodes);
+    if (error) return error;
+    if (action==='disconnect') {
+      const link=tree=>tree.find(n=>n.editor===id && n.linkId===value);
+      const before=link(snapshot.nodes), current=link(nodes);
+      if (before.from!==current.from || before.to!==current.to)
+        return 'Board link changed. Inspect again.';
+    }
+    command.ready=true;
+  }
   function graph(node,key,address,a,b,c,count) {
     const {role}=node;
+    if (role==='board_connect' || role==='board_disconnect')
+      return boardEvent(role==='board_connect'?'connect':'disconnect',address,node.disabled);
     const board=role==='board_item' || role==='board_link';
     const editor=parents.findLast(n=>n.role===(board?'board':'node_editor'));
     const event=graphEvents.includes(role);
@@ -286,7 +337,7 @@ export function inspectUI(env, memory, wake) {
         if (a>0 && b>0) node.actions=['click_at'];
       } else if (role==='node_editor' || role==='board' || role==='canvas_controls') {
         node.minZoom=a; node.maxZoom=b;
-        if (role==='board') node.readOnly=!!c;
+        if (role==='board') Object.assign(node,{readOnly:!!c,noConnect:!!count});
         if (role==='node_editor') graphStart=nodes.length+1;
       } else {
         if (!editor) return 0;
@@ -323,7 +374,7 @@ export function inspectUI(env, memory, wake) {
     if (node.sequence) return !!plan(node,action,value);
     if (action==='scroll_to') return Number.isFinite(value) && value>=0 && Number.isFinite(Math.fround(value));
     if (['open','dismiss','confirm','cancel','submit','focus'].includes(action)) return value===undefined;
-    if (action === 'press') return true;
+    if (action === 'press') return node.role!=='table_column' || value===undefined;
     if (action==='activate') return Number.isInteger(value) && value>=0 && value<node.markCount;
     if (node.type==='interval') return Array.isArray(value) && value.length===2 && value.every(Number.isFinite) &&
       value[0]>=node.min && value[1]<=node.max && value[0]<=value[1];
@@ -394,19 +445,24 @@ export function inspectUI(env, memory, wake) {
         if (!address) node.actions.push('press');
       } else node.depth=step;
       add(node,role==='tree' && !!min);
-    } else if (!grid) return 0;
-    else if (kind==='header') {
-      node.id=grid.node.id+'/column/'+min;
+    } else if (kind==='header') {
+      const table=role==='table_column';
+      const owner=table?parent():grid?.node;
+      if (!owner?.columns) return 0;
+      node.id=owner.id+'/column/'+min;
       node.column=min;
-      grid.node.columns.push(label);
+      owner.columns.push(label);
+      if (table) Object.assign(node,{sortable:!!address,descendingFirst:!!step});
       if (address) {
         flag();
         node.sorted=!!max;
-        if (node.sorted) grid.order='/sort/'+min+'/'+Number(node.value);
+        if (table) node.actions.push('press');
+        else if (node.sorted) grid.order='/sort/'+min+'/'+Number(node.value);
         if (!max) node.value=null;
       }
       add(node);
-    } else if (role==='grid_row' || role==='tree_row') {
+    } else if (!grid) return 0;
+    else if (role==='grid_row' || role==='tree_row') {
       closeRow(grid);
       node.id=grid.node.id+(role==='grid_row'?grid.order||'':'')+'/row/'+min;
       node.row=min;
@@ -446,8 +502,17 @@ export function inspectUI(env, memory, wake) {
       add(node,kind==='custom');
       if (kind==='custom') grid.cell=node;
     }
-    if (!command || command.done || command.frame || command.id!==node.id ||
+    if (!command || command.error || command.done || command.frame || command.id!==node.id ||
         !command.active() || !allowed(node,command.action,command.value)) return 0;
+    if (role==='table_column') {
+      if (node.label!==command.before.label || node.value!==command.before.value ||
+          node.descendingFirst!==command.before.descendingFirst) return 0;
+      command.direction=command.action==='press' ?
+        (node.sorted ? !node.value : node.descendingFirst) : command.value;
+      apply(command.direction);
+      command.done=true;
+      return 1;
+    }
     if (role==='grid_edit' && (node.value!==command.before.value || node.title!==command.before.title)) return 0;
     command.done=true;
     if (command.action==='press') return 2;
@@ -586,7 +651,7 @@ export function inspectUI(env, memory, wake) {
     send('mousemove',0);
     wake();
     while (active() && snapshot.frame===frame && performance.now()<until)
-      await new Promise(resolve=>setTimeout(resolve,10));
+      await frameWait(10);
     const current=snapshot.nodes.find(n=>n.id===node.id);
     const hit=clickTargets.get(current);
     // Arming a confirmation animates its width. Require a fresh hover
@@ -600,7 +665,7 @@ export function inspectUI(env, memory, wake) {
     send('mousedown',1);
     send('mouseup',0);
     while (active() && performance.now()<until) {
-      await new Promise(resolve=>setTimeout(resolve,10));
+      await frameWait(10);
       const observed=snapshot.nodes.find(n=>n.id===node.id);
       if (node.role==='confirm_button' && snapshot.frame>pressed)
         return {dispatched:true,frame:snapshot.frame,observed};
@@ -616,7 +681,7 @@ export function inspectUI(env, memory, wake) {
   const tableRow = role => role==='table_row' || role==='table_group_row';
   env.__ide_widget = (rolePtr,key,labelPtr,scope,disabled,address,min,max,step,items,count,cap) => {
     const [role,kind] = string(rolePtr).split(':');
-    if (tableRow(parent()?.role) && (tableRow(role) || role === 'table')) parents.pop();
+    if (tableRow(parent()?.role) && (tableRow(role) || (role==='table' && scope<0))) parents.pop();
     if (scope<0 && (role==='data_grid' || role==='tree_table')) {
       const grid=grids.pop();
       if (grid) closeRow(grid);
@@ -635,6 +700,10 @@ export function inspectUI(env, memory, wake) {
       Object.assign(node,{id:role+':'+(key>>>0).toString(16),danger:true,confirmLabel:string(items),actions:['confirm']});
       clickTarget(node,address,count);
       add(node);
+      return 0;
+    }
+    if (role==='table') {
+      add({...node,id:'table:'+(key>>>0).toString(16),columns:[]},true);
       return 0;
     }
     if (kind==='graph') return graph(node,key,address,min,max,step,count);
@@ -741,6 +810,7 @@ export function inspectUI(env, memory, wake) {
   window.wakeUI = wake;
   window.inspectUI = () => snapshot && {frame:snapshot.frame,nodes:snapshot.nodes};
   window.interactUI = async ({id,action,value}, active) => {
+    if (Array.isArray(value)) value=value.slice();
     const matches = () => snapshot.nodes.filter(n=>n.id===id);
     const found = matches(), node = found[0];
     if (!node) return {error:'Component missing. Inspect again.'};
@@ -757,7 +827,8 @@ export function inspectUI(env, memory, wake) {
     if (node.role==='parameter') {
       const result=await window.setParameter({...node,value},active);
       if (result.error) return result;
-      return {frame:result.frame, delivered:true, retained:true, observed:matches()[0]};
+      if (result.unchanged) return {unchanged:true,node};
+      return {frame:result.frame, delivered:true, retained:true, observed:result.parameter};
     }
     if (command) return {error:'Another interaction is pending'};
     if (clickTargets.has(node) && ['focus','open','confirm'].includes(action)) return clickTrigger(node,active);
@@ -770,7 +841,8 @@ export function inspectUI(env, memory, wake) {
     try {
       wake();
       while(command.active()) {
-        await new Promise(resolve=>setTimeout(resolve,10));
+        await frameWait(10);
+        if (command.error) return {error:command.error,delivered:false};
         if (command.frame && snapshot.frame>command.frame) {
           if (command.ambiguous)
             return {error:"Target became ambiguous during delivery. Inspect the app before retrying.",delivered:true};
@@ -780,6 +852,9 @@ export function inspectUI(env, memory, wake) {
             if (action==='open' && !observed?.open) continue;
             return {delivered:true,frame:snapshot.frame,observed,retained:!!observed?.open===(action==='open')};
           }
+          if (node.role==='table_column')
+            return {delivered:true,frame:snapshot.frame,observed,
+              retained:observed?.label===node.label && observed?.value===command.direction};
           if (node.role==='data_grid' && observed?.value===value &&
               (value<observed.first || value>=observed.lastExclusive)) continue;
           if (node.sequence && action!=='press') {
@@ -803,20 +878,22 @@ export function inspectUI(env, memory, wake) {
             ...(!['press','submit','scroll_to','activate','click_at'].includes(action) && {retained:equal(action==='select'?observed?.selection:action==='set_selected'?observed?.selected:observed?.value,expected)})};
         }
       }
-      return {error:'Unconfirmed interaction. Inspect again.'};
+      return {error:'Unconfirmed interaction. Inspect again.',delivered:command.done===true};
     } finally { command=undefined; }
   };
 
-  env.__ide_inspector = id => {
+  env.__ide_inspector = (id,key) => {
     if (id) {
-      groups.push(string(id));
-      add({role:"inspector",label:string(id)},true);
+      const group={role:"inspector",label:string(id),id:"inspector:"+(key>>>0).toString(16)};
+      groups.push(group);
+      add(group,true);
     } else { groups.pop(); parents.pop(); }
   };
-  env.__ide_property = (kind,label,address,disabled,min,max,step,suffix,items,count,field) => {
+  env.__ide_property = (kind,label,address,disabled,min,max,step,suffix,items,count,field,key) => {
     if (!groups.length || !label) return 0;
     const type = ['float','int','bool','color','enum'][kind];
-    const row = {inspector:groups.at(-1), label:string(label), type, disabled:!!disabled};
+    const group=groups.at(-1);
+    const row = {inspector:group.label, label:string(label), type, disabled:!!disabled};
     row.field = field ? string(field) : row.label;
     row.keySource = field ? "struct" : "label";
     if (type === 'float' || type === 'int') {
@@ -832,8 +909,11 @@ export function inspectUI(env, memory, wake) {
       : type === 'bool' ? !!data.getUint8(p) : type === 'float' ? data.getFloat32(p,true)
       : data.getInt32(p,true);
     row.value = read();
-    add({...row,role:'parameter',id:'parameter:'+JSON.stringify([row.inspector,row.field]),actions:['set_value']});
-    if (!pending || pending.applied || !same(row,pending.row) || row.disabled ||
+    // CUI's field key includes pushed IDs and inspector groups. The field
+    // comes from the struct member even when its display label changes.
+    row.id='parameter:'+JSON.stringify([group.id,key>>>0,row.field]);
+    add({...row,role:'parameter',actions:['set_value']});
+    if (!pending || pending.error || pending.applied || !same(row,pending.row) || row.disabled ||
         type !== pending.row.type || !valid(row,pending.value) || !pending.active()) return 0;
     const {value} = pending;
     const before = row.value;
@@ -857,6 +937,12 @@ export function inspectUI(env, memory, wake) {
       if (duplicate.has(node.id)) node.disabled=true;
       if (node.disabled) node.actions=[];
     }
+    if (command && !command.done && !command.error) {
+      if (command.before.role==='board' && graphEvents.includes(command.action))
+        command.error=checkBoard();
+      if (command.before.role==='table_column')
+        command.error="Table header changed or disappeared before delivery. Inspect again.";
+    }
     snapshot = {frame,nodes};
     plot=undefined;
     grids.length=0;
@@ -867,36 +953,44 @@ export function inspectUI(env, memory, wake) {
       command.ambiguous=duplicate.has(command.id);
     }
     groups.length = 0;
-    if (pending?.applied && !pending.frame) pending.frame = frame;
+    if (pending && !pending.frame) {
+      if (!pending.applied) pending.error="Parameter changed or disappeared before delivery. Inspect again.";
+      else if (duplicate.has(pending.row.id)) pending.error="Parameter became ambiguous during delivery. Inspect again.";
+      pending.frame=frame;
+    }
   };
   const parameters = () => snapshot.nodes.filter(n=>n.role==='parameter');
   window.inspectParameters = () => snapshot && {frame:snapshot.frame,parameters:parameters()};
   window.setParameter = async (args, active) => {
-    const matches = () => parameters().filter(row => same(row,args));
-    const found = matches();
-    if (found.length !== 1) return {error:"Expected one visible parameter"};
+    const found = parameters().filter(row => same(row,args));
+    if (!found.length) return {error:"Parameter missing. Inspect again."};
+    if (found.length !== 1) return {error:"Parameter is ambiguous. Use a unique scoped id."};
     const row = found[0];
     if (row.disabled)
       return {error:"Parameter disabled"};
     if (!valid(row,args.value)) return {error:"Invalid parameter type or range",parameter:row};
     if (pending) return {error:"Parameter edit in progress"};
+    const stored=row.type==='color'?args.value.toLowerCase():storedValue(row,args.value);
+    if (stored===row.value)
+      return {unchanged:true,frame:snapshot.frame,before:row.value,parameter:row};
     const until = performance.now()+2500;
     pending = {row,value:args.value,active:() => performance.now()<until && active()};
     try {
       // A paused app may be blocked in SDL_WaitEvent. The wake carries no data.
       wake();
       while (pending.active()) {
-        await new Promise(resolve => setTimeout(resolve,10));
+        await frameWait(10);
+        if (pending.error) return {error:pending.error,delivered:!!pending.applied};
         // Allow the app to consume the change and render its own state again.
         if (pending.frame && (snapshot.frame > pending.frame ||
             pending.applied.before === pending.applied.value)) {
-          const current = matches();
+          const current=parameters().filter(item=>same(item,row));
           if (current.length !== 1 || current[0].value !== pending.applied.value)
-            return {error:"Parameter did not retain the edit",observed:current};
+            return {error:"Parameter did not retain the edit",delivered:true,retained:false,observed:current};
           return {frame:snapshot.frame,before:pending.applied.before,parameter:current[0]};
         }
       }
-      return {error:"Parameter edit unconfirmed. Inspect again."};
+      return {error:"Parameter edit unconfirmed. Inspect again.",delivered:!!pending.applied};
     } finally { pending = undefined; }
   };
 }

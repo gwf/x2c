@@ -38,6 +38,46 @@ EM_JS(void, x2cui_browser_attach, (x2cui_app_menu *menu, int cut, int copy, int 
     const options = {capture: true, signal: controller.signal};
     const state = {menu, controller};
     Module['x2cuiClipboard'] = state;
+    state.transfer = text => {
+        const policy = document.permissionsPolicy || document.featurePolicy;
+        if (document.activeElement !== canvas || (policy && !policy.allowsFeature('clipboard-write')))
+            return 0;
+        let written = false;
+        const transfer = event => {
+            if (!event.isTrusted || !event.clipboardData) return;
+            event.stopImmediatePropagation();
+            event.clipboardData.setData('text/plain', text);
+            event.preventDefault();
+            written = true;
+        };
+        try {
+            if (state.event && state.event.type === 'cut') {
+                transfer(state.event);
+                return written;
+            }
+            document.addEventListener('copy', transfer, true);
+            return document.execCommand('copy') && written;
+        } catch (_) {
+            return 0;
+        } finally {
+            document.removeEventListener('copy', transfer, true);
+        }
+    };
+    state.failed = reason => {
+        if (state !== Module['x2cuiClipboard']) return;
+        canvas.dispatchEvent(new CustomEvent('x2cui-copy-error', {detail: reason}));
+        const notice = state.notice || document.createElement('output');
+        if (!state.notice) {
+            notice.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);padding:8px 12px;border-radius:8px;background:#262626;color:white;font:14px system-ui;pointer-events:none;z-index:1000';
+            notice.setAttribute('role', 'status');
+            document.body.append(notice);
+            state.notice = notice;
+        }
+        notice.textContent = 'Copy failed. Check clipboard access.';
+        notice.hidden = false;
+        clearTimeout(state.hide);
+        state.hide = setTimeout(() => { notice.hidden = true; }, 3500);
+    };
     const mac = /Mac|iPhone|iPad/.test(navigator.platform);
     const act = (action, text, target = 0, physicalKey = 0) => {
         const ptr = text === undefined ? 0 : stringToNewUTF8(text);
@@ -82,8 +122,8 @@ EM_JS(void, x2cui_browser_attach, (x2cui_app_menu *menu, int cut, int copy, int 
 EM_JS(void, x2cui_browser_detach, (x2cui_app_menu *menu), {
     const state = Module['x2cuiClipboard'];
     if (state && state.menu === menu) {
-        state.controller.abort();
-        delete Module['x2cuiClipboard'];
+        // Closing the menu leaves ordinary focused-field editing available.
+        state.menu = 0n;
     }
 });
 
@@ -93,31 +133,7 @@ EM_JS(void, x2cui_browser_detach, (x2cui_app_menu *menu), {
 EM_JS(int, x2cui_web_clipboard_cut, (const char *bytes), {
     const state = Module['x2cuiClipboard'];
     if (!state) return -1;
-    const canvas = Module.canvas;
-    const policy = document.permissionsPolicy || document.featurePolicy;
-    if (document.activeElement !== canvas || (policy && !policy.allowsFeature('clipboard-write')))
-        return 0;
-    const text = UTF8ToString(Number(bytes));
-    let written = false;
-    const transfer = event => {
-        if (!event.isTrusted || !event.clipboardData) return;
-        event.stopImmediatePropagation();
-        event.clipboardData.setData('text/plain', text);
-        event.preventDefault();
-        written = true;
-    };
-    try {
-        if (state.event && state.event.type === 'cut') {
-            transfer(state.event);
-            return written;
-        }
-        document.addEventListener('copy', transfer, true);
-        return document.execCommand('copy') && written;
-    } catch (_) {
-        return 0;
-    } finally {
-        document.removeEventListener('copy', transfer, true);
-    }
+    return state.transfer(UTF8ToString(Number(bytes)));
 });
 
 /* Called by CUI's SDL clipboard hook after a field or custom selection
@@ -128,8 +144,20 @@ EM_JS(void, x2cui_web_clipboard_write, (const char *bytes), {
     const text = UTF8ToString(Number(bytes));
     if (state.event && state.event.type !== 'paste') {
         state.event.clipboardData.setData('text/plain', text);
-    } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).catch(error => console.warn('Copy failed:', error.name));
+    } else if (document.activeElement !== Module.canvas ||
+               (navigator.userActivation && !navigator.userActivation.isActive)) {
+        state.failed('User activation required');
+    } else {
+        const policy = document.permissionsPolicy || document.featurePolicy;
+        if (policy && !policy.allowsFeature('clipboard-write')) {
+            state.failed('Clipboard write denied');
+            return;
+        }
+        // A sandboxed app may have a writable copy event but no permission
+        // to use the asynchronous system clipboard.
+        if (state.transfer(text)) return;
+        if (!navigator.clipboard) state.failed('Clipboard unavailable');
+        else navigator.clipboard.writeText(text).catch(error => state.failed(error.name));
     }
 });
 
@@ -144,6 +172,15 @@ EM_JS(int, x2cui_browser_request_paste, (x2cui_app_menu *menu, cui_id target), {
         if (Module['x2cuiClipboard'] === state) state.paste(text, target);
     }).catch(error => console.warn('Paste failed:', error.name));
     return 1;
+});
+
+EM_JS(void, x2cui_close_browser_clipboard, (void), {
+    const state = Module['x2cuiClipboard'];
+    if (!state) return;
+    state.controller.abort();
+    clearTimeout(state.hide);
+    state.notice?.remove();
+    delete Module['x2cuiClipboard'];
 });
 
 /* A browser host can adopt clipboard events independently of an AppMenu.

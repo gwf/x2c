@@ -25,8 +25,8 @@ Screen app can have separate storage. A reload in the editor starts fresh.
 
 ## Create your own
 
-No site serves the original editor's **Export Web App** control now. The
-[exporter](web-app.mjs) remains and produces the ZIP file described here.
+Call `webApp(app, name)` in the [exporter](web-app.mjs) with the result
+of a normal graphical link. Save the returned Blob as a ZIP file.
 Its Home Screen name also supplies initials for the icons. The program
 chooses its window title with `App.open`.
 

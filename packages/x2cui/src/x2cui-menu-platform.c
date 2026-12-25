@@ -60,6 +60,7 @@ bool x2cui_action_perform(x2cui_app_menu *menu, int action) {
 }
 
 #if !defined(__EMSCRIPTEN__)
+void x2cui_close_browser_clipboard(void) {}
 void x2cui_install_browser_clipboard(void) {}
 
 const char *x2cui_menu_shortcut_label(x2cui_app_menu *menu, int action) {

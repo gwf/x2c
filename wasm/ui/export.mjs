@@ -5,7 +5,8 @@ export async function text(path) {
   return response.text();
 }
 
-export async function application({binary, offset, asm}, bindings = text('host.mjs'), credits = text('notices.txt'), name) {
+export async function application({binary, offset, asm, inspect}, bindings = text('host.mjs'), credits = text('notices.txt'), name) {
+  if (inspect) throw Error('Run without inspection before exporting this app.');
   const compressed = new Blob([binary]).stream().pipeThrough(new CompressionStream('gzip'));
   const [host, notices, program] = await Promise.all([
     bindings, credits, new Response(compressed).arrayBuffer()
@@ -75,7 +76,7 @@ try {
   const bytes = Uint8Array.fromBase64(document.getElementById('program').textContent);
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
   const module = await WebAssembly.compile(await new Response(stream).arrayBuffer());
-  await window.launch({module, offset:${offset}, asm:Uint8Array.fromBase64('${asm.toBase64()}')}, report${name ? ', restore' : ''});
+  await window.launch({module, interruptible:true, offset:${offset}, asm:Uint8Array.fromBase64('${asm.toBase64()}')}, report${name ? ', restore' : ''});
 } catch (error) {
   report({error:'Cannot start the application. ' + error});
 }

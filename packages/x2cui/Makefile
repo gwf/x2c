@@ -30,7 +30,7 @@ PACKAGE_X_FLAGS += --x-include-dir examples
 
 .PHONY: wasm-stage check-hover-help
 
-check: test run run-lisp refused-literal check-hover-help
+check: test run run-lisp refused-literal check-hover-help check-planner
 
 check-hover-help: builds/check-hover-help
 	./builds/check-hover-help
@@ -50,7 +50,7 @@ refused-literal: build | builds
 
 short-example: builds/todo
 
-example: builds/gallery builds/mail builds/orders builds/particle-studio
+example: builds/gallery builds/mail builds/orders builds/particle-studio builds/file-sizes builds/planner
 
 # The gated runs draw off screen and write PNGs. A window needs a
 # WindowServer connection, which no gate has.
@@ -72,6 +72,19 @@ run-interactive: builds/todo
 
 run-gallery: builds/gallery
 	./builds/gallery
+
+.PHONY: planner check-planner
+planner: builds/planner
+
+check-planner: builds/check-planner
+	./builds/check-planner
+
+builds/planner: MAIN := examples/planner/main.x
+builds/check-planner: MAIN := tests/planner.x
+builds/check-planner: tests/planner.x
+builds/planner builds/check-planner: $(wildcard examples/planner/*.x) $(PACKAGE_CONSUMER_DEPS) | builds
+	$(X2C) build --output $@ --build-dir $@-build \
+	  $(PACKAGE_X_FLAGS) $(PACKAGE_C_FLAGS) $(MAIN)
 
 # The frame rate stops at the display's rate; `stress --no-vsync` lifts it.
 run-stress: builds/stress
@@ -177,9 +190,9 @@ builds/web/%.rsp: $(APP_DIR)/%.x \
 
 .PRECIOUS: builds/web/%.rsp
 
-builds/web/%.js: builds/web/%.rsp $(WASM_RUNTIME) Makefile
+builds/web/%.js: builds/web/%.rsp $(WASM_RUNTIME) Makefile web/frame-wait.js
 	$(WASM_CC) -Os @$< $(WEB_NATIVE) -o $@ $(WASM_LINK) -sMODULARIZE=1 -sEXPORT_ES6=1 \
-	  -sENVIRONMENT=web $(WASM_JSPI) -sMIN_WEBGL_VERSION=2 \
+	  -sENVIRONMENT=web $(WASM_JSPI) --js-library web/frame-wait.js -sMIN_WEBGL_VERSION=2 \
 	  -sMAX_WEBGL_VERSION=2 -sGL_ENABLE_GET_PROC_ADDRESS=1
 
 builds/web/%-node.cjs: builds/web/%.rsp $(WASM_RUNTIME) Makefile

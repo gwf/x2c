@@ -39,9 +39,15 @@ window.launch = async ({module, offset, asm, interruptible, embedded}, report, r
       bindDeviceFiles(imports.env, canvas, () => e.memory.buffer);
     // A program may call only the functions provided here. An ordinary
     // lookup would also find names that these objects inherit.
-    for (const {module:from, name} of required)
-      if (!Object.hasOwn(imports, from) || !Object.hasOwn(imports[from], name))
+    for (const {module:from, name, kind} of required) {
+      if (Object.hasOwn(imports, from) && Object.hasOwn(imports[from], name)) continue;
+      // Emscripten emits invoke wrappers for calls in a try block. Only
+      // numeric arguments and a void or numeric return type are supported.
+      const signature = /^invoke_([vijfd])[ijfd]*$/.exec(name);
+      if (from !== 'env' || kind !== 'function' || !signature)
         throw Error('Unavailable import: ' + from + '.' + name);
+      imports.env[name] = options.x2cInvoke(signature[1]);
+    }
     const instance = new WebAssembly.Instance(module, imports);
     const e = instance.exports;
     if (embedded && e.ide_snapshot) window.inspectApp = () => {
@@ -102,7 +108,7 @@ window.launch = async ({module, offset, asm, interruptible, embedded}, report, r
     ready(e.main ? instance : {exports:{...e, main:e.__main_argc_argv}});
   }
   canvas.onpointerdown = () => canvas.focus();
-  const runtime = await Module({canvas, instantiateWasm, noInitialRun:!!restore,
+  const options = {canvas, instantiateWasm, noInitialRun:!!restore,
     // Report touchscreen availability at startup, including on hybrid laptops.
     preRun: [({ENV}) => {
       if (navigator.maxTouchPoints > 0) ENV.X2C_TOUCH = '1';
@@ -112,7 +118,8 @@ window.launch = async ({module, offset, asm, interruptible, embedded}, report, r
     onRuntimeInitialized:() => { if (!restore) report({ready:true}); },
     onAbort:message => report({error:String(message)}),
     onExit:code => report({code})
-  });
+  };
+  const runtime = await Module(options);
   if (restore) {
     await restore(runtime);
     report({ready:true});

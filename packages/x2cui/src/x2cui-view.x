@@ -253,9 +253,19 @@ static TextField _view_field(ViewState view, List node) {
   if (!kept) auto (view.lisp.storage()) kept = _view_field_new(view, name);
   TextField field = kept.field;
   Var value = void;
-  if (view.lisp.try_get(name, value) && value is <string> &&
-      (String) value != field.text())
-    field.set(value);
+  if (view.lisp.try_get(name, value) && value is <string>) {
+    String text = value;
+    // Keep room for a frame of text input. Resizing preserves the Lisp
+    // session's ownership, even when drawing in a temporary scope.
+    size_t n = text.len();
+    if (n + 256 >= field.capacity) {
+      size_t size = n + 1024;
+      if (size > INT_MAX) size = INT_MAX;
+      field.buffer = xrealloc(field.buffer, size);
+      field.capacity = size;
+    }
+    if (text != field.text()) field.set(text);
+  }
   return field;
 }
 

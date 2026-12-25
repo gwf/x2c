@@ -1,4 +1,6 @@
 // Shared by the execution worker and the optional project helper host.
+import {loadAsset} from './assets.mjs';
+
 const compile = [
   'clang', '-cc1', '-triple', 'wasm64-unknown-emscripten', '-Os', '-emit-obj',
   '-target-feature', '+exception-handling', '-target-feature', '+multivalue',
@@ -21,8 +23,7 @@ const unsupported = [
 ].map(name => '__syscall_' + name);
 
 export async function archive(path) {
-  const response = await fetch(new URL(path, import.meta.url));
-  if (!response.ok) throw Error('Unable to load ' + path);
+  const response = await loadAsset(path);
   const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
   return new Response(stream).json();
 }

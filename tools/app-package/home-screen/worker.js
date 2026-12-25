@@ -5,11 +5,33 @@ const cacheName = prefix + revision;
 const resources = new Map(files.map(([name, digest]) =>
   [new URL(name, self.registration.scope).href, digest]));
 
+async function reuse(previous, cache, url, integrity) {
+  const response = await previous.match(url);
+  if (!response || !response.ok) return false;
+  const bytes = await response.clone().arrayBuffer();
+  const sha = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  if ('sha256-' + btoa(String.fromCharCode(...sha)) !== integrity) return false;
+  await cache.put(url, response);
+  return true;
+}
+
 self.oninstall = event => event.waitUntil((async () => {
+  const old = (await caches.keys()).find(name => name.startsWith(prefix) && name !== cacheName);
+  const previous = old && await caches.open(old);
   const cache = await caches.open(cacheName);
-  // A partial upload must not replace a working offline copy.
-  await cache.addAll(Array.from(resources, ([url, integrity]) =>
-    new Request(url, {cache:'reload', integrity})));
+  // Reuse verified bytes in a separate cache. Keep the active worker and
+  // its complete version intact if any new file is missing or corrupt.
+  try {
+    const missing = [];
+    for (const [url, integrity] of resources) {
+      if (previous && await reuse(previous, cache, url, integrity)) continue;
+      missing.push(new Request(url, {cache:'reload', integrity}));
+    }
+    if (missing.length) await cache.addAll(missing);
+  } catch (error) {
+    await caches.delete(cacheName);
+    throw error;
+  }
   // An embedded program needs no more files. A multi-file viewer can
   // still start workers, so keep its matching files until it closes.
   if (singleDocument) await self.skipWaiting();

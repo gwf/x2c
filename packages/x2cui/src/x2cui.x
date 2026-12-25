@@ -78,6 +78,22 @@ $region.effect(AppExit.cleanup, %(free));
 /** Draws frames into pixels with the software renderer, with no window. */
 typedef struct Offscreen *Offscreen;
 
+/** A file the user selected. The browser supplies its logical byte size
+    and a relative path, or just a filename when name_only is true.
+*/
+typedef struct DeviceFile {
+  String path;
+  uint64_t size;
+  bool name_only;
+} DeviceFile;
+
+/** Holds one batch of selected file metadata from the browser SDK. */
+typedef struct DevicePicker {
+  bool active;
+  int used;
+  char batch[65536];
+} *DevicePicker;
+
 /** Holds text that a component edits in place, up to a fixed capacity. */
 typedef struct TextField {
   char *buffer;
@@ -304,6 +320,8 @@ $region.effect(Offscreen.close, %(free));
 
 /** Returns an empty field that holds up to `capacity - 1` bytes of text. */
 TextField TextField.new(int capacity) {
+  if (capacity < 1)
+    raise %(bad-arg (operation "TextField.new") (capacity $capacity));
   TextField field = xmalloc(sizeof *field);
   field.buffer = xcalloc(1, capacity);
   field.capacity = capacity;
@@ -328,10 +346,15 @@ $region.effect(TextField.text, %(alloc pool));
 /** Tests whether the field holds no text. */
 bool TextField.empty(TextField field) => !field.buffer[0];
 
-/** Replaces the field's text with `text`, cut to the field's capacity. */
+/** Keeps as much of `text` as fits, without splitting a UTF-8 character. */
 void TextField.set(TextField field, String text) {
-  strncpy(field.buffer, text ? text : "", field.capacity - 1);
-  field.buffer[field.capacity - 1] = 0;
+  size_t n = text.len();
+  if (n >= field.capacity) {
+    n = field.capacity - 1;
+    while (n && ((unsigned char) text[n] & 0xc0) == 0x80) n--;
+  }
+  if (n) memcpy(field.buffer, text, n);
+  field.buffer[n] = 0;
 }
 
 /** Returns the field's text and leaves the field empty. */
@@ -1649,6 +1672,7 @@ macro Unit(Name $method, Literal @pairs) {
 // A UI held as a List is a unit of its own, linked only when used.
 #include "x2cui-view.x"
 
+#include "x2cui-device.x"
 #include "x2cui-exit.x"
 #include "x2cui-menu.x"
 

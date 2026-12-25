@@ -1,6 +1,7 @@
 # Language site revision: run first, four destinations
 
-> Status: Proposed 2026-12-21. Nothing is implemented or published.
+> Status: Proposed 2026-12-21. The Board gallery now offers a link to
+> edit a copy of the planner. Section 4.6 describes the wider rollout.
 > Facts below were checked at dev `9901f4403` and against the live sites
 > on 2026-12-21. Gary settled the direction in conversation that day:
 > a home page that runs prebuilt programs and is not editable; no Try
@@ -221,14 +222,13 @@ built site satisfies both copies.
   source file. Packages and in-depth articles have no Edit.
 - **What it does.** The panel's source and output are replaced by a
   frame. `IDE` is `https://x2c.build/ide/` unless the build sets
-  `SITE_IDE_URL`. [x2c-build.md](x2c-build.md) section 5 defines both
-  forms.
-  - A console lesson loads `IDE/?embed=1&name=NAME#src.PAYLOAD`.
-    `PAYLOAD` is the complete program text the panel runs.
-  - A nature or app program loads `IDE/?embed=1&open=PATH`, such as
-    `open=examples/cbn/hp.x`. The IDE shows its own copy. That copy can
-    differ from the page when the two sites come from different
-    commits.
+  `SITE_IDE_URL`. [x2c-build.md](x2c-build.md) section 5 defines the forms.
+  - A console lesson or a single-file example loads
+    `IDE/?embed=1&name=NAME#src.PAYLOAD` with the program it shows.
+    Reserve `?open=PATH` for a built-in starter.
+  - A project such as the Board planner uses `?name=NAME#bundle.PAYLOAD`
+    with its entry point and helper sources. The IDE opens a copy.
+    The visitor chooses when to run it.
 - **One editor per page.** Opening Edit on another lesson closes the
   first. Close restores the static panel. Edits are not kept.
 - **Size.** The frame is as wide as the reading column and

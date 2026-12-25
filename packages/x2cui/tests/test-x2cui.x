@@ -4,8 +4,8 @@
     components through CUI's own input functions, so none needs a window.
 */
 
-import "x2cui" with App, KvPairs, Offscreen, Reactions, RowState, TextField, Ui,
-  x2cui_arguments;
+import "x2cui" with App, DevicePicker, KvPairs, Offscreen, Reactions, RowState,
+  TextField, Ui, x2cui_arguments;
 
 #ifdef __APPLE__
 #include <malloc/malloc.h>
@@ -154,6 +154,13 @@ static void typed_text_reaches_a_text_field(void) {
   EXPECT_INT_EQ(form.name.text().len(), 7);
 }
 
+static void native_builds_report_the_device_picker_unavailable(void) {
+  DevicePicker picker = DevicePicker.new();
+  EXPECT_TRUE(picker.pick_files() == <unavail>);
+  EXPECT_TRUE(picker.pick_folder() == <unavail>);
+  EXPECT_TRUE(picker.poll() == <idle>);
+}
+
 static void a_text_field_sets_and_takes_text(void) {
   TextField field = TextField.new(8);
   EXPECT_TRUE(field.empty());
@@ -169,6 +176,12 @@ static void a_text_field_sets_and_takes_text(void) {
   field.set("again");
   field.set(String.new(""));
   EXPECT_TRUE(field.empty());
+  field.set("123456\xc3\xa9");
+  EXPECT_STR_EQ(field.text(), "123456");
+  field.set("12345\xc3\xa9!");
+  EXPECT_STR_EQ(field.text(), "12345\xc3\xa9");
+  field.set("1234\xf0\x9f\x8c\x90");
+  EXPECT_STR_EQ(field.text(), "1234");
 }
 
 // A block left early must still end, or CUI's layout stack is unbalanced.
@@ -927,6 +940,7 @@ void x2cui_suite(void) {
   $test.run(closing_nothing_returns_null);
   $test.run(a_click_reaches_a_button_and_a_reference);
   $test.run(typed_text_reaches_a_text_field);
+  $test.run(native_builds_report_the_device_picker_unavailable);
   $test.run(a_text_field_sets_and_takes_text);
   $test.run(a_block_left_early_still_ends);
   $test.run(a_text_result_is_a_string);

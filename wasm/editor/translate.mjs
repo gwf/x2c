@@ -3,8 +3,8 @@ export async function loadCompiler({bytes, host, ui, packaged}, print, saveHelpe
   // The standalone HTML embeds the compiler and has no site interfaces.
   const pendingInterfaces = bytes ? null : interfaces(ui);
   if (!bytes) {
-    const file = await fetch(new URL('./compiler.wasm', import.meta.url));
-    if (!file.ok) throw Error('Cannot load the x2c compiler.');
+    const {loadAsset} = await import('./assets.mjs');
+    const file = await loadAsset('compiler.wasm');
     bytes = new Uint8Array(await file.arrayBuffer());
   }
   const code = await WebAssembly.compile(bytes);
@@ -43,10 +43,10 @@ export async function loadCompiler({bytes, host, ui, packaged}, print, saveHelpe
 // An unavailable archive leaves the sources in place for a cold walk.
 // x2c checks each .xi against the compiler, sources and include roots.
 async function interfaces(ui) {
-  const path = ui ? './ui/interfaces.gz' : './interfaces.gz';
+  const path = ui ? 'ui/interfaces.gz' : 'interfaces.gz';
   try {
-    const response = await fetch(new URL(path, import.meta.url));
-    if (!response.ok) return;
+    const {loadAsset} = await import('./assets.mjs');
+    const response = await loadAsset(path);
     return await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
   } catch { return; }
 }
