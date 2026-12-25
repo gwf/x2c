@@ -37,6 +37,8 @@ window.launch = async ({module, offset, asm, interruptible, embedded}, report, r
     const required = WebAssembly.Module.imports(module);
     if (required.some(({module, name}) => module === 'env' && deviceFileImports.includes(name)))
       bindDeviceFiles(imports.env, canvas, () => e.memory.buffer);
+    if (required.some(({module, name}) => module === 'env' && microphoneImports.includes(name)))
+      options.x2cMic = bindMicrophone(imports.env, () => e.memory.buffer, () => options.SDL2?.capture);
     // A program may call only the functions provided here. An ordinary
     // lookup would also find names that these objects inherit.
     for (const {module:from, name, kind} of required) {

@@ -147,3 +147,49 @@ browser supplied only a filename, a little-endian 64-bit logical file size, and
 the path as UTF-8 bytes. The path has no terminator. A folder selection lists
 files and their relative paths. Empty directories do not appear in that list.
 The host releases its file objects after completion, cancellation, or failure.
+
+## Microphone input
+
+SDL capture uses the browser default unless the program configures an
+input before opening the device. These optional imports work in the SDK
+preview and exported applications.
+
+```c
+extern void x2c_mic_refresh(void);
+extern int x2c_mic_count(void);
+extern int x2c_mic_label(int index, char *buffer, int capacity);
+extern int x2c_mic_configure(int index, int exact, int unprocessed);
+extern int x2c_mic_status(void);
+extern int x2c_mic_setting(int key);
+```
+
+Call `x2c_mic_refresh()` to enumerate selectable inputs without opening a
+microphone. Poll the count from the frame loop. It returns -1 while pending
+and -2 on failure. The list or labels may be empty until the user grants
+access. Refresh after a grant to see newly visible devices. Indices start
+at zero and belong to the most recent list.
+
+For example, `x2c_mic_configure(0, 1, 1)` pins the first input, requires the
+SDL channel count and requests echo cancellation, noise suppression and
+automatic gain control off. Use index -1 to let the browser choose an input,
+which can change with the channel request. Zero for `exact` makes the count
+a preference. Zero for `unprocessed` leaves browser processing at its defaults.
+A valid choice returns 1 and applies to subsequent capture opens until
+reconfigured. An invalid index returns 0 and leaves the old choice intact.
+Only open the device after a successful selection.
+
+Open and close capture as usual with SDL. Poll status with regular frame
+wakeups. After configuration, 0 means closed, 1 pending, 2 live and -1
+failed or disconnected. Close the SDL device on failure. A pinned input
+or exact channel count must be confirmed by the track settings. The host
+stops a stream that fails these checks. Processing requests are best effort.
+
+`x2c_mic_label` copies an input label, or the latest track label or error
+for index -1. It returns the number of UTF-8 bytes copied excluding the
+terminator, truncating at a character boundary, or -1 for an invalid
+index or buffer. Setting keys 0 through 4 read the track's channel count,
+sample rate in Hz, echo cancellation, noise suppression and automatic
+gain control at grant. Flags are 0 or 1. Missing settings return -1.
+The last result remains available after close. SDL can resample or
+duplicate a mono track across channels, so check the track settings and
+compare samples before using a pair for timing.
