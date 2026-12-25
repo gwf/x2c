@@ -3,7 +3,37 @@
 export const cameraImports = ['x2c_camera_start', 'x2c_camera_status',
   'x2c_camera_stop', 'x2c_camera_facing', 'x2c_camera_frame'];
 
-export function bindCamera(env, memory) {
+function cameraOutput(memory, pixels, dimensions, width, height) {
+  const buffer = memory(), dst = Number(pixels), size = Number(dimensions);
+  const length = width * height * 4;
+  if (!Number.isSafeInteger(dst) || dst < 1 || dst > buffer.byteLength - length ||
+      !Number.isSafeInteger(size) || size < 1 || size > buffer.byteLength - 8 ||
+      (size < dst + length && dst < size + 8)) return null;
+  return data => {
+    new Uint8Array(buffer, dst, length).set(data);
+    const view = new DataView(buffer, size, 8);
+    view.setInt32(0, width, true);
+    view.setInt32(4, height, true);
+  };
+}
+
+export function bindCamera(env, memory, cameraPort) {
+  // Only the top-level IDE and standalone host omit this option. A null
+  // player port explicitly denies capture without any browser request.
+  if (cameraPort !== undefined) return bindPlayerCamera(env, memory, cameraPort);
+  const camera = openCameraSource();
+  env.x2c_camera_start = camera.start;
+  env.x2c_camera_status = camera.status;
+  env.x2c_camera_stop = camera.stop;
+  env.x2c_camera_facing = camera.facing;
+  env.x2c_camera_frame = (pixels, maxWidth, maxHeight, dimensions) =>
+    camera.read(maxWidth, maxHeight, (w, h) => cameraOutput(memory, pixels, dimensions, w, h));
+  return camera.close;
+}
+
+// Used by the IDE, standalone exports and the trusted player. The frame
+// destination is acquired after sizing and consumed within one read.
+export function openCameraSource() {
   let current, status = 0;
   function release(next) {
     const session = current;
@@ -62,7 +92,7 @@ export function bindCamera(env, memory) {
     }
   }
 
-  env.x2c_camera_start = rear => {
+  function start(rear) {
     if (rear !== 0 && rear !== 1) return -4;
     if (window.frameElement?.style.visibility === 'hidden') return -3;
     if (document.hidden) return -2;
@@ -71,18 +101,16 @@ export function bindCamera(env, memory) {
     current = {};
     open(current, rear);
     return status;
-  };
-  env.x2c_camera_status = () => status;
-  env.x2c_camera_stop = () => release(0);
-  env.x2c_camera_facing = () => {
+  }
+  function facing() {
     const facing = current?.track?.getSettings?.().facingMode;
     return facing === 'user' ? 1 : facing === 'environment' ? 2 : 0;
-  };
+  }
 
   // Copy the newest presented frame, unmirrored in browser display
   // orientation, as packed top-down RGBA8. Dimensions are little-endian i32.
   // Reacquire memory on each call. No guest view survives a frame yield.
-  env.x2c_camera_frame = (pixels, maxWidth, maxHeight, dimensions) => {
+  function read(maxWidth, maxHeight, target) {
     if (status !== 2) return status < 0 ? status : 0;
     const session = current;
     const {video, context} = session;
@@ -94,20 +122,14 @@ export function bindCamera(env, memory) {
     const scale = Math.min(1, maxWidth / w, maxHeight / h);
     const width = Math.max(1, Math.round(w * scale));
     const height = Math.max(1, Math.round(h * scale));
-    const buffer = memory(), dst = Number(pixels), size = Number(dimensions);
-    const length = width * height * 4;
-    if (!Number.isSafeInteger(dst) || dst < 1 || dst > buffer.byteLength - length ||
-        !Number.isSafeInteger(size) || size < 1 || size > buffer.byteLength - 8 ||
-        (size < dst + length && dst < size + 8)) return -4;
+    const output = target(width, height);
+    if (!output) return -4;
     try {
       const canvas = context.canvas;
       if (canvas.width !== width) canvas.width = width;
       if (canvas.height !== height) canvas.height = height;
       context.drawImage(video, 0, 0, width, height);
-      new Uint8Array(buffer, dst, length).set(context.getImageData(0, 0, width, height).data);
-      const view = new DataView(buffer, size, 8);
-      view.setInt32(0, width, true);
-      view.setInt32(4, height, true);
+      output(context.getImageData(0, 0, width, height).data);
       session.time = video.currentTime;
       session.fresh = false;
       return 1;
@@ -115,17 +137,77 @@ export function bindCamera(env, memory) {
       release(-3);
       return status;
     }
-  };
+  }
 
   function interrupt() { if (current) release(-3); }
   function visibility() { if (document.hidden) interrupt(); }
   window.addEventListener('pagehide', interrupt);
   window.addEventListener('x2c-output-hidden', interrupt);
   document.addEventListener('visibilitychange', visibility);
-  return () => {
+  function close() {
     window.removeEventListener('pagehide', interrupt);
     window.removeEventListener('x2c-output-hidden', interrupt);
     document.removeEventListener('visibilitychange', visibility);
     release(0);
+  }
+  return {start, facing, read, status:() => status, stop:() => release(0), close};
+}
+
+// The player owns the browser-authorized stream. Ask for one bounded
+// frame at a time and never retain Wasm views.
+function bindPlayerCamera(env, memory, port) {
+  let session = 0, status = 0, facing = 0, waiting = false, frame;
+  function stop(next) {
+    if (status > 0) port.postMessage({session, action:'stop'});
+    ++session;
+    status = next;
+    facing = 0;
+    waiting = false;
+    frame = undefined;
+  }
+  if (port) port.onmessage = ({data}) => {
+    if (data.session !== session) return;
+    if (data.status < 0) return stop(data.status);
+    status = data.status;
+    facing = data.facing;
+    if (data.pixels) {
+      waiting = false;
+      frame = data;
+    }
+  };
+  env.x2c_camera_start = rear => {
+    if (rear !== 0 && rear !== 1) return -4;
+    if (document.hidden) return -2;
+    if (!port) {
+      status = -2;
+      return status;
+    }
+    stop(1);
+    port.postMessage({session, action:'start', rear});
+    return status;
+  };
+  env.x2c_camera_status = () => status;
+  env.x2c_camera_facing = () => facing;
+  env.x2c_camera_stop = () => stop(0);
+  env.x2c_camera_frame = (pixels, maxWidth, maxHeight, dimensions) => {
+    if (status !== 2) return status < 0 ? status : 0;
+    if (maxWidth < 1 || maxHeight < 1 || maxWidth > 640 || maxHeight > 640) return -4;
+    if (waiting) return 0;
+    const image = frame;
+    frame = undefined;
+    waiting = true;
+    port.postMessage({session, action:'read', maxWidth, maxHeight});
+    if (!image || image.width > maxWidth || image.height > maxHeight) return 0;
+    const output = cameraOutput(memory, pixels, dimensions, image.width, image.height);
+    if (!output) return -4;
+    output(image.pixels);
+    return 1;
+  };
+  function interrupt() { if (status > 0) stop(-3); }
+  window.addEventListener('pagehide', interrupt);
+  return () => {
+    window.removeEventListener('pagehide', interrupt);
+    stop(0);
+    port?.close();
   };
 }
