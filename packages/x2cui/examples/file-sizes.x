@@ -33,6 +33,14 @@ int main(void) {
     Pool.open();
     defer Pool.close();
     Ui ui = app.ui();
+    if (state == <pending> || state == <batch>) {
+      state = picker.poll();
+      if (state == <batch>) {
+        foreach (DeviceFile file in picker) add(next, file);
+        ui.request_redraw();
+      }
+      if (state == <done>) shown = next;
+    }
     bool reading = state == <pending> || state == <batch>;
     ui.column (pad: 16, gap: 12, width: fill) {
       ui.heading("File sizes", 2);
@@ -44,12 +52,6 @@ int main(void) {
           state = picker.pick_folder();
       }
       if (!reading && state == <pending>) next = (Summary){};
-      if (state == <pending> || state == <batch>) state = picker.poll();
-      if (state == <batch>) {
-        foreach (DeviceFile file in picker) add(next, file);
-        ui.request_redraw();
-      }
-      if (state == <done>) shown = next;
       if (shown.count) chart(ui, shown, series);
       switch (state) {
         case <pending>: ui.request_wakeup(0.1); break;

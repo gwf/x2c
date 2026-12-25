@@ -1,4 +1,4 @@
-// Keep the input in the host page. Call choose from a browser button handler.
+// Keep the input in the host page. Call choose while user activation is live.
 export function supportsFolderPicker() {
   return 'webkitdirectory' in HTMLInputElement.prototype;
 }
@@ -30,20 +30,19 @@ export function bindDeviceFiles(env, canvas, memory) {
   const chooser = document.createElement('dialog');
   chooser.setAttribute('aria-label', 'Device files');
   chooser.style.cssText = 'max-width: calc(100% - 2rem); padding: 1rem; color-scheme: light dark; font: 16px system-ui';
-  const notice = document.createElement('p');
-  notice.textContent = 'This app can read the names, paths and sizes of your selection.';
   const open = document.createElement('button');
   open.type = 'button';
   const cancel = document.createElement('button');
   cancel.type = 'button';
   cancel.textContent = 'Cancel';
-  chooser.append(notice, open, ' ', cancel);
+  chooser.append(open, ' ', cancel);
   document.body.append(chooser);
 
   const encode = new TextEncoder();
-  let files = null, cursor = 0, state = 0, folder = false;
+  let files = null, cursor = 0, state = 0, mode = 0;
   function finish(result) {
     files = null;
+    mode = 0;
     state = result;
     picker.clear();
     chooser.close();
@@ -59,17 +58,22 @@ export function bindDeviceFiles(env, canvas, memory) {
     },
     cancel: () => finish(-2)
   });
-  open.onclick = () => picker.choose({folder, multiple:true});
+  function choose() { picker.choose({folder:mode === 1, multiple:true}); }
+  open.onclick = choose;
   cancel.onclick = () => finish(-2);
   chooser.oncancel = event => { event.preventDefault(); finish(-2); };
 
-  env.x2c_device_pick = mode => {
-    if ((mode !== 1 && mode !== 2) || chooser.open || files) return 0;
-    if (mode === 1 && !supportsFolderPicker()) return -4;
-    folder = mode === 1;
+  env.x2c_device_pick = request => {
+    if ((request !== 1 && request !== 2) || mode) return 0;
+    if (request === 1 && !supportsFolderPicker()) return -4;
+    mode = request;
     state = 0;
-    open.textContent = folder ? 'Choose Folder...' : 'Choose Files...';
-    chooser.showModal();
+    // click() silently fails if the Wasm frame outlives the tap's activation.
+    if (navigator.userActivation?.isActive) choose();
+    else {
+      open.textContent = mode === 1 ? 'Choose Folder...' : 'Choose Files...';
+      chooser.showModal();
+    }
     return 1;
   };
 

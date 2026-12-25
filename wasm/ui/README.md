@@ -135,10 +135,13 @@ extern int x2c_device_pick(int mode);
 extern int x2c_device_metadata(void *buffer, uint32_t capacity);
 ```
 
-Mode 1 requests a folder and mode 2 requests files. A return of 1 opens a host
-dialog whose Choose button opens the system picker. A return of 0 means the
-request was rejected or another selection is active. A return of -4 means the
-browser does not support folder selection. Use file mode in that case.
+Mode 1 requests a folder and mode 2 requests files. A return of 1 starts a
+selection. Call from the original button action so the host can open the
+system picker directly. If user activation has expired by the time the
+frame runs, the host offers a Choose button and Cancel.
+A return of 0 means the request was rejected or another selection is active.
+A return of -4 means the browser does not support folder selection. Use file
+mode in that case.
 
 Poll from the frame loop with a buffer of 4096 to 65536 bytes. A positive return
 gives the number of bytes written. Zero means the result is pending. The final
