@@ -57,6 +57,7 @@ node site/tests/ide-actions.mjs DIR
 node site/tests/ide-picker.mjs DIR
 node site/tests/ide-planner.mjs DIR
 node site/tests/ide-clipboard.mjs DIR
+node site/tests/ide-capture.mjs DIR
 ```
 
 ## What the browser builds
