@@ -1,0 +1,76 @@
+--- a/src/platform/cui_app_sdl2.c
++++ b/src/platform/cui_app_sdl2.c
+@@ -5,6 +5,8 @@
+ 
+ typedef struct {
+     SDL_Window *win;
++    /* Emscripten sends one touch device with arbitrary browser finger IDs. */
++    struct { SDL_FingerID id; bool active; } fingers[CUI_TOUCH_MAX];
+     Uint32 wake_event;
+     SDL_GLContext gl;
+     SDL_Cursor *cursors[CUI_CURSOR_COUNT];
+@@ -111,6 +113,9 @@
+     /* the OS draws the candidate list; SDL hides it unless this hint is set */
+     SDL_SetHint(SDL_HINT_IME_SHOW_UI, "1");
+ #endif
++    /* SDL keeps its emulated mouse pressed if the page misses touchend.
++     * Drive it from slot zero so cancellation also releases the pointer. */
++    SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "0");
+     int init = SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS);
+ #if !defined(_WIN32)
+     if (set_x11) unsetenv("SDL_VIDEO_X11_WMCLASS");
+@@ -303,6 +308,33 @@
+     return r;
+ }
+ 
++static void cui__sdl_finger(cui_app *app, const SDL_TouchFingerEvent *t) {
++    if (t->touchId == SDL_MOUSE_TOUCHID) return;
++    cui__sdl *s = cui__s(app);
++    cui_ctx *ui = app->ui;
++    bool down = t->type == SDL_FINGERDOWN, move = t->type == SDL_FINGERMOTION;
++    for (int i = 0; i < CUI_TOUCH_MAX; i++) {
++        if (down) {
++            if (s->fingers[i].active) continue;
++            s->fingers[i].id = t->fingerId;
++        } else if (!s->fingers[i].active || s->fingers[i].id != t->fingerId) continue;
++        /* SDL normalizes to the canvas. CUI uses window points. */
++        int w, h;
++        SDL_GetWindowSize(s->win, &w, &h);
++        float x = t->x * w, y = t->y * h;
++        if (i == 0) {
++            cui_input_mouse_move(ui, x, y);
++            if (!move) cui_input_mouse_button(ui, CUI_MOUSE_LEFT, down);
++        }
++        if (move) cui_input_touch_move(ui, i, x, y);
++        else {
++            s->fingers[i].active = down;
++            cui_input_touch(ui, i, down, x, y);
++        }
++        return;
++    }
++}
++
+ /** Dispatch SDL2 input, window events and quit requests to the app. */
+ static void cui__sdl_event(cui_app *app, SDL_Event *e) {
+     cui_ctx *ui = app->ui;
+@@ -313,7 +345,20 @@
+         else if (e->window.event == SDL_WINDOWEVENT_LEAVE) cui_input_mouse_leave(ui);
+         else if (e->window.event == SDL_WINDOWEVENT_FOCUS_GAINED) cui_input_focus(ui, true);
+         else if (e->window.event == SDL_WINDOWEVENT_FOCUS_LOST) cui_input_focus(ui, false);
++        if (e->window.event == SDL_WINDOWEVENT_HIDDEN || e->window.event == SDL_WINDOWEVENT_FOCUS_LOST) {
++            cui__sdl *s = cui__s(app);
++            if (s->fingers[0].active && cui_mouse_down(ui, CUI_MOUSE_LEFT))
++                cui_input_mouse_button(ui, CUI_MOUSE_LEFT, false);
++            for (int i = 0; i < CUI_TOUCH_MAX; i++) {
++                if (!s->fingers[i].active) continue;
++                cui_input_touch_cancel(ui, i);
++                s->fingers[i].active = false;
++            }
++        }
+         cui_request_redraw(ui);
++        break;
++    case SDL_FINGERDOWN: case SDL_FINGERMOTION: case SDL_FINGERUP:
++        cui__sdl_finger(app, &e->tfinger);
+         break;
+     case SDL_MOUSEMOTION: cui_input_mouse_move(ui, (float)e->motion.x, (float)e->motion.y); break;
+     case SDL_MOUSEBUTTONDOWN: case SDL_MOUSEBUTTONUP: {

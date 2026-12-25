@@ -685,11 +685,15 @@ and set the count to 40 while the window is open.
   limited bidirectional text support in the optional shaping build.
 - A program draws from one thread. The package keeps one unlocked table,
   shared by every `Ui`, of the arrays it builds for Lists of Strings.
-- The package maintains ten patches across its profiles, including
-  `table-row-state`, `slanted-text`,
-  `hover-help`, `edit-commands`, `cut-transfer`, `frameless-cocoa`,
-  `web-clipboard`, `web-zero-size`, `external-present`, and `web-opengl-es`.
-  An upstream upgrade must revalidate them; `PROFILE.md` records the profile.
+- Recheck the [local patches](https://github.com/gwf/x2c/blob/dev/packages/x2cui/PROFILE.md)
+  when upgrading CUI.
+
+In the browser, `ui.touch_count()` reports the number of active fingers.
+Scan slots from zero to `CUI_TOUCH_MAX - 1` and use `ui.touch_down(i)`
+before reading `ui.touch_pos(i)` in window points. Each finger keeps
+its slot until it lifts, so the slots can have gaps. Slot zero also
+drives the left mouse button. The app cancels touches when the page
+hides or the window loses focus.
 
 `AppMenu` adds native About and Edit menus, browser clipboard actions, and
 context menus. Call `menu.presenting()` before handling a custom pointer
