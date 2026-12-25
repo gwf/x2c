@@ -27,6 +27,12 @@ END = "/* gen-arrays: end generated %s */"
 SKIP = {"cui_signature_points",
         # The canvas and item methods own these lower-level calls.
         "cui_canvas_ex", "cui_focus_visible",
+        # Ui.json_view_selection preserves the distinction between no
+        # selection and an empty path or value.
+        "cui_json_view_selected_path", "cui_json_view_selected_value",
+        # The AppMenu and clipboard adapters own these patch entry points.
+        "cui_cut_clipboard_text", "cui_edit_commands", "cui_menu_open",
+        "cui_command_item",
         # Available through the raw header.
         "cui_push_focus_scope", "cui_pop_focus_scope", "cui_image_update",
         "cui_frame_alloc", "cui_frame_strdup"}
@@ -265,7 +271,7 @@ NOT_RECORDS = {"cui_renderer_iface", "cui_allocator", "cui_ctx_desc",
                "cui_platform_iface", "cui_theme", "cui_strings",
                "cui_text_metrics", "cui_size", "cui_box", "cui_color",
                "cui_corners", "cui_shadow", "cui_vertex", "cui_draw_cmd",
-               "cui_draw_data", "cui_series"}
+               "cui_draw_data", "cui_scroll_blit", "cui_window_frame", "cui_series"}
 
 # The records a program keeps by name: the arrays a component edits in
 # place, and the arrays a program both reads and passes to a component.

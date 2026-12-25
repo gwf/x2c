@@ -67,6 +67,15 @@ static String _view_name(Var value) {
 static String _view_string(Var value) =>
   value is <string> ? (String) value : value.repr();
 
+// CUI indexes parallel arrays of badges and icons by the label count.
+static const char *const *_view_items(List items, int count) {
+  if (!items) return NULL;
+  if (items.len() < count)
+    raise %(bad-arg (operation "View.draw")
+            (reason "expected one entry per label") (items $items));
+  return items.c_strings();
+}
+
 static double _view_number(Var value) => value.double();
 
 static cui_size _view_size(Var value) {
@@ -128,11 +137,12 @@ static int _view_own(String name) =>
 
 /* Sets each row of the node's options in `record` through `set`. */
 static void _view_options(
-  ViewState view, List node, int (*set)(void *, String, Var), void *record) {
+  ViewState view, List node, int (*set)(void *, String, Var, int),
+  void *record, int count) {
   foreach (List row in (List) node[1]) {
     String name = _view_name(row[0]);
     if (_view_own(name)) continue;
-    if (!set(record, name, _view_value(view, row[1])))
+    if (!set(record, name, _view_value(view, row[1]), count))
       raise %(bad-arg (operation "View.draw") (reason "no such option")
               (option $name) (node $node));
   }

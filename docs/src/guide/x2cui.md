@@ -5,8 +5,7 @@ For the full component forms, collections, and build profile, see the
 This chapter belongs to [Advanced Topics](../library/advanced-topics.md).
 
 The `x2cui` package draws windows and user interfaces from x2c. It is an
-interface to [CUI](https://github.com/yappologistic/CUI) revision
-`532c9c23fcbc` (after 1.4.0), a C99
+interface to [CUI](https://github.com/yappologistic/CUI) 1.6.0, a C99
 immediate-mode UI library that draws its own components. A program
 describes the whole screen with calls on every frame. CUI lays the screen
 out, handles the mouse and keyboard, and draws it in a window or into
@@ -14,13 +13,13 @@ pixels. The entry unit is `packages/x2cui/src/x2cui.x`, and every public
 name compiles to `x2cui__*`.
 
 The package is experimental and has no release bundle. Build it from a
-checkout. The pinned revision builds and renders off screen on macOS arm64
-and Ubuntu 24.04 arm64, and under Node with WebAssembly. We have not tested
-windowed applications on Linux. You can also run the gallery in a browser.
+checkout. Native windows use Cocoa on macOS and X11 on Linux by default.
+You can also run the gallery in a browser. The package's `PROFILE.md`
+covers the optional Wayland, SDL3, Vulkan, Metal and text shaping builds.
 
-Draw from one thread. CUI has no accessibility tree, inline input-method
-composition, or bidirectional text support. See [Limits](#limits) for the
-remaining restrictions.
+Build the UI on one thread. A worker can call `app.wake()` after publishing
+a result. Join the worker before closing the window. See [Limits](#limits)
+for the remaining restrictions.
 
 ## A first program
 
@@ -206,6 +205,15 @@ components puts them in one `ui.column` or `ui.row`. Each arm of
 Pass `ui.table` a Map literal of column titles and widths. Specify a width
 in pixels or use `fill`, `fit`, or `grow(w)`. Use `right(w)` or `center(w)`
 to align a column and `unsorted(w)` to disable sorting for it.
+Use `descending_first(right(100))` to start a numeric column high to low.
+To group rows, call `ui.table_group_row(open)`, draw the header cells and
+show that group's data rows while `open` is true. `ui.table_reveal_row(i)`
+keeps data row `i` visible in a scrolling table. Group headers do not count.
+
+Pass `draggable: true` and `events: events` to `ui.tree_table` to capture
+a drop in a `cui_tree_table_events` variable. When `events.drop_count` is
+nonzero, `root = nodes.move(root, events)` applies it. Use the result before
+building another tree. Place a `ui.tree_table_menu` after the tree block.
 
 Start a row with `ui.table_row` and add cells with `ui.cell () { ... }` or
 `ui.cell_text(text)`. When you click a sortable header, CUI writes the
@@ -230,7 +238,7 @@ also describes the data grid, which draws only the rows on screen.
 
 ## Instruments
 
-CUI 1.4 supplies `ui.dot_chart`, `ui.event_track`, `ui.readout`, and
+CUI supplies `ui.dot_chart`, `ui.event_track`, `ui.readout`, and
 `ui.dot_display`. The Instruments gallery page shows all four. A dot
 chart takes `DotSeries` records and a separate sample count; each record
 borrows its sample array. Dot, line, and bar charts accept `annotations`
@@ -354,6 +362,28 @@ static void promote(void) {
 
 </div>
 
+## Boards and editable links
+
+The Board gallery page keeps the pan and zoom in a `cui_node_view`. It
+stores a rectangle for each step and a `TextField` for each link label.
+Keep them alive across frames. The board writes new positions and sizes
+into the rectangles. Items outside the view can skip their content block.
+
+<!-- ignore: this excerpt uses the gallery's persistent board model. -->
+```x2c,ignore
+ui.board ("plan", view, height: 420, snap: 8) {
+  ui.board_item (1, draft, tone: info) { ui.text("Draft"); }
+  ui.board_item (2, review, tone: success) { ui.text("Review"); }
+  ui.board_link(1, 1, 2, label_edit: label, path: elbow, end_cap: arrow);
+}
+```
+
+At the start of the board block, read creation, activation, deletion and
+label changes before drawing the model. Keep IDs stable and remove links
+to deleted items. Use `ui.board_menu ("plan", target)` after the board
+block to show actions for the item, link or empty spot under the pointer.
+See [the complete example](https://github.com/gwf/x2c/blob/dev/packages/x2cui/examples/gallery/board.x).
+
 ## Window titles and footer help
 
 On macOS, `app.set_title_visible(false)` hides title text while keeping native
@@ -417,10 +447,10 @@ to-do list, the mail list, the orders table, and every scene off screen:
   menu. `builds/mail --shot IMAGE.png` draws the inbox.
 - `orders.x` is a table of recent orders with a Map of columns, sorted
   by the header clicked. `builds/orders --shot IMAGE.png` draws it.
-- `gallery.x` has 27 pages, with each page and its state in a file under
+- `gallery.x` has 28 pages, with each page and its state in a file under
   `examples/gallery/`. It ports CUI's gallery and adds an Instruments
   page for dot charts, event tracks, readouts, and dot displays. Further pages
-  cover creative controls, voice displays, and loading patterns.
+  cover creative controls, voice displays, loading patterns and boards.
   `make -C packages/x2cui run-gallery` opens it,
   `builds/gallery --page buttons` shows one page without the sidebar, and
   `builds/gallery --shots DIR` draws every page.
@@ -429,7 +459,7 @@ to-do list, the mail list, the orders table, and every scene off screen:
   it. `builds/stress --frames N` times N frames off screen and prints the
   means.
 - `scenes.x` is a check, not an application. It draws one small scene for
-  each of CUI's 233 component entries, and `--check` fails when a component in
+  each of CUI's 241 component entries, and `--check` fails when a component in
   CUI's header has no scene.
 
 Run the gallery and stress test in your browser at the
@@ -451,7 +481,15 @@ see the package's `PROFILE.md` for verification details.
 
 ## Additional controls and input services
 
-The experimental revision adds creative sliders and palette tools, grouped
+Use `ui.click_on_press (true) { ... }` for controls that should act on
+press. Drag controls still act on release. `ui.focus_id(id)` requests
+focus. `ui.command_palette_query()` reads the search text. A successful
+`ui.json_view_selection(id, path, value)` copies the two Strings. The
+selected root has an empty path. Decode PNG or JPEG bytes with
+`ui.image_load_memory(bytes, width, height)` and release a nonzero result
+with `ui.image_destroy(texture)`.
+
+CUI also supplies creative sliders and palette tools, grouped
 and floating toolbars, text formatting, canvas controls, selection actions,
 voice waveforms and notes, and loading patterns. `ui.spinner` accepts style
 options while preserving the default ring. `ui.skeleton_group`, `ui.veil`,
@@ -469,9 +507,17 @@ axes; content-edge handoff to a parent is the custom component's decision.
 Focused-component keyboard handling is described below. IME composition
 remains outside that contract.
 
-The native App methods include maximize, minimize, restore, window_state,
-placement, set_position, and follow_system_theme. They retain CUI's platform
-contracts; see the pinned raw header for placement support on each backend.
+`app.fullscreen()` enters fullscreen and `app.restore()` returns to the
+previous placement. A window manager may report `CUI_WINDOW_FULLSCREEN`
+a few frames later. `app.frame_live(draw, user)` also registers a resize
+callback for the duration of a frame step. Keep the ordinary frame loop.
+Native title-bar controls and translucent backdrops depend on the platform.
+Check `app.custom_title_bar()` and `app.backdrop()` after requesting them.
+
+Use `app.set_sw_threads(n)` or `screen.set_threads(n)` to set the software
+renderer thread count. `Offscreen` can reuse pixels between frames with
+`screen.set_incremental(true)`. After `screen.end()`, use
+`screen.last_damage(x, y, width, height)` to get the changed area in pixels.
 
 ## Focused-component keyboard handling
 
@@ -530,12 +576,16 @@ request pending. Answer with the token and either `<accept>` or `<cancel>`.
 Repeated requests count as one. A quit request replaces a pending close and
 gets a fresh token. A response with a stale token returns false.
 
+On Linux, AppExit keeps an intercepted window close pending until answered.
+A loop without AppExit can use `app.set_intercept_close(true)`, read each
+request once with `app.close_requested()` and call `app.quit()` to accept.
+
 The macOS implementation forwards the existing native delegate and intercepts
 ordinary close and AppKit quit. It supports one window per process with
 CUI-owned delegates. A browser supports the same in-application decisions and
 `set_unsaved(bool)` for its standard unload notification. The browser controls
 that notification and does not permit an asynchronous custom save dialog on
-unload. Other native platforms and Node cannot attach AppExit in this version.
+unload. Node has no browser window to attach.
 
 The host owns document state, the decision dialog, and saving. It can keep a
 request pending across asynchronous saves and use `Ui.request_wakeup` while
@@ -547,7 +597,7 @@ shows construction, request handling, cleanup, and support reporting.
 ## The native API
 
 Importing the package also makes CUI's C API available under its own
-names, through the published header `src/cui-1.4.h`. `Ui` is CUI's
+names, through the published header `src/cui-1.6.h`. `Ui` is CUI's
 `cui_ctx *` and `App` is its `cui_app *`, so a raw CUI call and a method
 form can act on the same object. `tests/test-raw-api.x` calls CUI's C
 functions directly after `import "x2cui"`.
@@ -620,18 +670,18 @@ and set the count to 40 while the window is open.
 ## Limits
 
 - The package is experimental. Native builds are supported on macOS arm64
-  and Linux arm64 and x86_64. On Linux the package passes its off-screen
-  checks; the windowed path has not been tested there.
+  and Linux arm64 and x86_64. The X11 window checks can run under Xvfb.
 - There is no release bundle; build the package from a checkout.
 - The browser build needs Memory64, JavaScript Promise Integration, and
   WebGL 2.
 - CUI has no accessibility tree, no inline input-method composition, and
-  no bidirectional text.
+  limited bidirectional text support in the optional shaping build.
 - A program draws from one thread. The package keeps one unlocked table,
   shared by every `Ui`, of the arrays it builds for Lists of Strings.
-- The package applies nine CUI patches: `table-row-state`, `slanted-text`,
+- The package maintains ten patches across its profiles, including
+  `table-row-state`, `slanted-text`,
   `hover-help`, `edit-commands`, `cut-transfer`, `frameless-cocoa`,
-  `web-clipboard`, `external-present`, and `web-opengl-es`.
+  `web-clipboard`, `web-zero-size`, `external-present`, and `web-opengl-es`.
   An upstream upgrade must revalidate them; `PROFILE.md` records the profile.
 
 `AppMenu` adds native About and Edit menus, browser clipboard actions, and

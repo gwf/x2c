@@ -1,9 +1,9 @@
 /*  gallery.x -- CUI's component gallery, in x2c.
 
     This is a port of CUI's own gallery (examples/gallery_ui.c and
-    examples/gallery_more.c in CUI's source): the same pages, sections,
-    and layout, with each page in a file under gallery/. Read a page
-    beside its C original to compare the two forms.
+    examples/gallery_more.c in CUI's source). Each page has its own file
+    under gallery/. The Board page shows how to keep cards and links
+    in x2c maps.
 
       gallery              browse the pages in a window
       gallery --page NAME [--dark]
@@ -41,6 +41,7 @@
 #include "gallery/grid.x"
 #include "gallery/social.x"
 #include "gallery/planning.x"
+#include "gallery/board.x"
 #include "gallery/viz.x"
 #include "gallery/motion.x"
 #include "gallery/ai.x"
@@ -62,7 +63,7 @@ static Page pages[] = {
   { "Feedback", CUI_ICON_BELL, page_feedback },
   { "Data display", CUI_ICON_DATABASE, page_data },
   { "Charts", CUI_ICON_CHART_LINE, page_charts },
-  // The extended pages, from CUI's gallery_more.c.
+  // The extended pages.
   { "Actions", CUI_ICON_COMMAND, page_actions },
   { "Smart inputs", CUI_ICON_SQUARE_PEN, page_smart_inputs },
   { "Pickers", CUI_ICON_CALENDAR, page_pickers },
@@ -72,6 +73,7 @@ static Page pages[] = {
   { "Data grid", CUI_ICON_GRID_3X3, page_grid },
   { "Social and media", CUI_ICON_MESSAGE_SQUARE, page_social },
   { "Planning", CUI_ICON_LIST_CHECKS, page_planning },
+  { "Board", CUI_ICON_GIT_BRANCH, page_board },
   { "More charts", CUI_ICON_CHART_PIE, page_viz },
   { "Motion", CUI_ICON_ACTIVITY, page_motion },
   { "AI", CUI_ICON_MESSAGE_SQUARE, page_ai },
@@ -165,8 +167,8 @@ static void sidebar(Ui ui, bool in_drawer) {
                      color: background, line_height: 1.0f);
       ui.text("CUI", font: medium, size: 15, nowrap: true);
       ui.spacer();
-      ui.badge("532c9c2", size: sm);
-      ui.tooltip("Experimental CUI revision 532c9c2");
+      ui.badge(CUI_VERSION_STRING, size: sm);
+      ui.tooltip("CUI version");
     }
     ui.scroll (id: "nav", height: fill, gap: 2) {
       ui.nav_section("Components");

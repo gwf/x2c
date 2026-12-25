@@ -42,7 +42,8 @@
    method names: `cui_button_ex` is `button`, `cui_row_begin` is `row`. */
 meta static List _view_functions = %(
   "cui_box_begin" "cui_row_begin" "cui_column_begin" "cui_card_begin"
-  "cui_grid_begin" "cui_stack_begin" "cui_scroll_begin" "cui_text_ex" "cui_heading" "cui_label" "cui_muted"
+  "cui_grid_begin" "cui_stack_begin" "cui_scroll_begin" "cui_title_bar_begin"
+  "cui_text_ex" "cui_heading" "cui_label" "cui_muted" "cui_metric_ex"
   "cui_code" "cui_kbd" "cui_link" "cui_separator" "cui_spacer"
   "cui_button_ex" "cui_checkbox_ex" "cui_switch_ex" "cui_radio_ex"
   "cui_slider_ex" "cui_number_ex" "cui_input_ex" "cui_textarea_ex"
@@ -60,11 +61,12 @@ meta static String _view_component(String function) {
   return name.endswith("_begin") ? name[:name.len() - 6] : name;
 }
 
-/* How a tree gives a value of the C type `type`: "size", "color",
-   "text", "enum", "bool", or "number"; NULL for a type it cannot give. */
+/* How a tree gives a value of the C type `type`: "size", "color", "text",
+   "items", "enum", "bool", or "number". NULL for a type it cannot give. */
 meta static String _view_kind(Type type) {
   if (type ~= %("cui_size")) return "size";
   if (type ~= %("cui_color")) return "color";
+  if (_view_spelled(type, "(* const * const char)")) return "items";
   if (Type.is_text(type)) return "text";
   Type resolved = Type.resolve(type);
   if (resolved ~= %(enum *)) return "enum";
@@ -74,12 +76,13 @@ meta static String _view_kind(Type type) {
 
 /* The expression that converts the Var `value` to the C type `type`, or
    NULL for a type a tree cannot give. */
-meta static List _view_convert(Type type, List value) {
+meta static List _view_convert(Type type, List value, List item_count) {
   String kind = _view_kind(type);
   if (!kind) return NULL;
   if (kind == "size") return $!( _view_size($value) );
   if (kind == "color") return $!( _view_color($value) );
   if (kind == "text") return $!( _view_string($value) );
+  if (kind == "items") return $!( _view_items($value, $item_count) );
   if (kind == "bool") return $!( _view_number($value) != 0 );
   if (kind == "number") return $!( ($type) _view_number($value) );
   List members = Type.members(Type.resolve(type));
@@ -106,11 +109,12 @@ meta static List _view_setter(String record) {
   Type type = %($record);
   List o = x2c_ident("o"), p = x2c_ident("p");
   List name = x2c_ident("name"), value = x2c_ident("value");
+  List count = x2c_ident("count");
   Array arms = [];
   foreach (List field in Type.fields(type)) {
     String spelled = field.car();
     if (spelled.startswith("_")) continue;
-    List convert = _view_convert(field[1], value);
+    List convert = _view_convert(field[1], value, count);
     if (!convert) continue;
     List member = x2c_ident(spelled);
     arms.push($!{
@@ -119,7 +123,7 @@ meta static List _view_setter(String record) {
   List body = arms.list_free();
   List setter = x2c_ident(%"_view_set_$record");
   return $!Unit{
-    static int $setter(void *$p, String $name, Var $value) {
+    static int $setter(void *$p, String $name, Var $value, int $count) {
       $type *$o = $p;
       @body
       return 0;
@@ -154,8 +158,9 @@ meta static List _view_draw(String function) {
   List was = x2c_ident("was"), fired = x2c_ident("fired");
   Type view_type = %("ViewState"), ui_type = %("Ui");
   Array before = [], args = [], after = [];
-  List identity = NULL;
+  List identity = NULL, item_count = $!( 0 );
   args.push($!( $u ));
+  int block = function.endswith("_begin");
   int at = 2, count = types.len();
   for (int i = 1; i < count; i++) {
     Type type = types[i];
@@ -173,7 +178,8 @@ meta static List _view_draw(String function) {
              _view_spelled(next, "(int)")) {
       before.push($!{ List $items = _view_argument($view, $node, $at); });
       args.push($!( $items.c_strings() ));
-      args.push($!( (int) $items.len() ));
+      item_count = $!( (int) $items.len() );
+      args.push(item_count);
       at++;
       i++;
     }
@@ -182,7 +188,8 @@ meta static List _view_draw(String function) {
       Type record = Type.element(type);
       List setter = x2c_ident(%"_view_set_$((String) record.car())");
       before.push($!{ $record $options = {}; });
-      before.push($!{ _view_options($view, $node, $setter, &$options); });
+      before.push($!{
+        _view_options($view, $node, $setter, &$options, $item_count); });
       args.push($!( &$options ));
       // A block is found again by the id its record carries.
       if (_view_has_id(record))
@@ -197,21 +204,27 @@ meta static List _view_draw(String function) {
     }
     else {
       List convert = _view_convert(
-        type, $!( _view_argument($view, $node, $at) ));
+        type, $!( _view_argument($view, $node, $at) ), item_count);
       if (!convert)
         raise %(bad-arg (operation "x2cui view component")
                 (function $function) (reason "a parameter has no tree form"));
+      // The title bar takes its id as an argument. Evaluate it once,
+      // even when the tree gives it as an expression.
+      if (block && i == 1 && Type.is_text(type)) {
+        List id = x2c_ident("id");
+        before.push($!{ String $id = $convert; });
+        identity = $!( cui_make_id($u, $id) );
+        convert = $!( $id );
+      }
       args.push(convert);
       at++;
     }
   }
   String name = _view_component(function);
   List draw = x2c_ident(%"_view_draw_$name");
-  int block = function.endswith("_begin");
   /* A component is reported with the id CUI gave it, which the view
-     finds by comparing the last id before and after the call. A block has
-     an id only through its record, and is reported before it opens; a
-     block whose record has none is reported with 0. */
+     finds by comparing the last id before and after the call. A block is
+     reported before it opens, with its id if it has one or 0 otherwise. */
   if (!block) {
     before.push($!{ _view_mark($view, $u); });
     after.push($!{ _view_drawn_leaf($view, $u, $node); });
@@ -264,9 +277,9 @@ meta static List _view_records(void) {
     with children, and `reports` is 1 for a component without children
     whose call reports an event, which runs its `on-click` or `on-change`
     handler. Each argument and option is `(name kind member...)`, where
-    `kind` is "text", "number", "bool", "size", "color", or "enum" with
-    its member names; an argument can also be "items" for a List of
-    labels, "bound" for a number kept by a `bind` option, and "field" for
+    `kind` is "text", "number", "bool", "size", "color", "items" for a List
+    of labels or badges, or "enum" with its member names. An argument can
+    also be "bound" for a number kept by a `bind` option, and "field" for
     text kept by one.
 */
 meta List x2cui_view_table(void) {

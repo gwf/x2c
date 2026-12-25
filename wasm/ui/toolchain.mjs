@@ -61,9 +61,9 @@ static int ide_action(cui_ctx *u,const char *role,const char *key,const char *la
   if (result) cui_request_redraw(u);
   return result;
 }
-static int ide_view(cui_ctx *u,const char *role,const char *id,cui_node_view *view,float low,float high) {
+static int ide_view(cui_ctx *u,const char *role,const char *id,cui_node_view *view,float low,float high,int read_only) {
   float xyz[]={view->x,view->y,view->zoom>0?view->zoom:1};
-  if (!ide_action(u,role,id,id,0,xyz,low,high,0,0,0,0)) return 0;
+  if (!ide_action(u,role,id,id,0,xyz,low,high,read_only,0,0,0)) return 0;
   view->x=xyz[0]; view->y=xyz[1]; view->zoom=xyz[2];
   return 1;
 }

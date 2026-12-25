@@ -1,17 +1,25 @@
 --- a/src/platform/cui_app.c
 +++ b/src/platform/cui_app.c
-@@ -244,6 +244,14 @@
+@@ -1,6 +1,9 @@
+ /* The shared app loop: renderer selection, frame pacing, event driven
+  * sleeping and screenshots. Backends supply windows and events. */
+ #include "cui_platform.h"
 +#ifdef __EMSCRIPTEN__
 +#include <emscripten/emscripten.h>
 +#endif
- bool cui_app_frame(cui_app *app) {
+ 
+ static cui_app *cui__current_app;
+ static void cui__app_set_clip(void *user, const char *utf8);
+@@ -446,6 +449,12 @@
+     if (app->in_live_resize) return app->running;   /* from a live frame: that frame stays open */
      if (app->in_frame) {
          cui__app_render(app);
 +#ifdef __EMSCRIPTEN__
++        /* Without a swap, let the browser deliver the next resize. */
 +        const cui_draw_data *draw = cui_get_draw_data(app->ui);
 +        if (draw->width_px <= 0 || draw->height_px <= 0)
 +            emscripten_sleep(0);
 +#endif
-         if (app->screenshot_path && ++app->frames >= app->screenshot_frames) {
+         if (!app->discard_frame && app->screenshot_path && ++app->frames >= app->screenshot_frames) {
              const cui_draw_data *dd = cui_get_draw_data(app->ui);
              int w = dd->width_px, h = dd->height_px;

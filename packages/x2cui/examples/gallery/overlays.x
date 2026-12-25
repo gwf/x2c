@@ -58,7 +58,11 @@ static void windows(Ui ui) {
     {title: "Open settings", icon: settings, group: "Actions",
      shortcut: "Ctrl ,"},
     {title: "Toggle dark mode", icon: moon, group: "Preferences"}]);
-  if (chosen >= 0) ui.toast("Command chosen");
+  if (chosen >= 0) {
+    String query = ui.command_palette_query();
+    ui.toast("Command chosen", description: query.len() ? %"Search for $query"
+                                                        : NULL);
+  }
 }
 
 void page_overlays(Ui ui) {

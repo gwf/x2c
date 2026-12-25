@@ -18,7 +18,9 @@ void page_charts(Ui ui) {
       {name: "Costs",
        values: [12, 13, 15, 14, 18, 19, 21, 22, 24, 25, 27, 29]}],
     months, area: true, smooth: true, height: 240, format: "$%.0fk",
-    annotations: [{kind: y, y: 50, label: "TARGET $50k"}]);
+    x_min: 1, x_max: 12,
+    annotations: [{kind: y, y: 50, label: "TARGET $50k", color: success},
+                  {kind: x, x: 7, label: "JULY LAUNCH", color: info}]);
   ui.box (dir: grid, columns: 2, min_column_width: 260, gap: 16) {
     ui.column (gap: 12) {
       section(ui, "Bar chart", NULL);
@@ -27,7 +29,9 @@ void page_charts(Ui ui) {
           {name: "Desktop", values: [42, 51, 38, 64, 58, 71]},
           {name: "Mobile", values: [28, 33, 30, 41, 46, 49]}],
         %("Jan" "Feb" "Mar" "Apr" "May" "Jun"), height: 200,
-        annotations: [{kind: point, x: 5, y: 71, label: "PEAK"}]);
+        x_min: 1, x_max: 6,
+        annotations: [{kind: point, x: 6, y: 71, label: "PEAK",
+                       color: success}]);
     }
     ui.column (gap: 12) {
       section(ui, "Donut chart", NULL);

@@ -1,6 +1,6 @@
 /*  test-raw-api.x -- The pinned CUI API reached through the package.
 
-    The package publishes src/cui-1.4.h, so importing it is enough to call
+    The package publishes src/cui-1.6.h, so importing it is enough to call
     upstream declarations under their own names, including the ones the
     client never wraps.
 */
@@ -13,10 +13,14 @@ import "x2cui" with Ui;
 
 static void cui_raw_header(void) {
   EXPECT_INT_EQ(CUI_VERSION_MAJOR, 1);
-  EXPECT_INT_EQ(CUI_VERSION_MINOR, 4);
+  EXPECT_INT_EQ(CUI_VERSION_MINOR, 6);
   EXPECT_INT_EQ(CUI_VERSION_PATCH, 0);
 
-  cui_app_desc desc = { .app_id = "org.example.Notes" };
+  cui_app_desc desc = {
+    .app_id = "org.example.Notes", .fullscreen = true,
+    .load_system_cjk = true, .custom_title_bar = true };
+  EXPECT_TRUE(desc.fullscreen && desc.load_system_cjk &&
+              desc.custom_title_bar);
   EXPECT_STR_EQ(desc.app_id, "org.example.Notes");
 
   cui_sw_renderer *renderer = cui_sw_create();
@@ -48,6 +52,10 @@ static void cui_raw_header(void) {
   // The window layer's declarations are present; no window is opened.
   EXPECT_NOT_NULL((void *) cui_app_create);
   EXPECT_NOT_NULL((void *) cui_app_frame);
+  EXPECT_NOT_NULL((void *) cui_app_wake);
+  EXPECT_NOT_NULL((void *) cui_app_native_display);
+  EXPECT_NOT_NULL((void *) cui_app_set_intercept_close);
+  EXPECT_NOT_NULL((void *) cui_app_fullscreen);
 }
 
 void cui_raw_suite(void) {

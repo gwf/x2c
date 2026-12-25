@@ -69,9 +69,63 @@ static void callback_error_returns_from_cui_before_raising(void) {
   screen.end();
 }
 
+typedef struct Captured {
+  cui_key key;
+  char text[16];
+  int finger;
+} Captured;
+
+static bool capture(Ui ui, const cui_input_event *event, void *user) {
+  Captured *seen = user;
+  if (event.kind == CUI_INPUT_TEXT)
+    snprintf(seen.text, sizeof seen.text, "%s", event.text);
+  if (event.kind == CUI_INPUT_KEY) seen.key = event.key;
+  if (event.kind == CUI_INPUT_TOUCH_MOVE) seen.finger = event.finger;
+  return false;
+}
+
+static void touch_and_text_reach_the_hook_in_their_own_forms(void) {
+  Offscreen screen = auto Offscreen.open(320, 120);
+  Ui ui = screen.ui();
+  Captured seen = {};
+  ui.set_input_hook(capture, &seen);
+  ui.input_text("a\tb\r");
+  ui.input_key(left_bracket, true, 0);
+  ui.input_touch(3, true, 10, 20);
+  ui.input_touch(1, true, 30, 40);
+  ui.input_touch_move(3, 50, 60);
+  EXPECT_STR_EQ(seen.text, "ab");
+  EXPECT_INT_EQ(seen.key, CUI_KEY_LEFT_BRACKET);
+  EXPECT_INT_EQ(seen.finger, 3);
+  EXPECT_INT_EQ(ui.touch_count(), 2);
+  EXPECT_TRUE(ui.touch_pressed(3) && ui.touch_pos(-1).x == 50);
+  ui.input_touch_cancel(3);
+  EXPECT_TRUE(ui.touch_released(3) && ui.touch_down(1));
+  EXPECT_TRUE(ui.touch_pos(-1).x == 30);
+  ui.set_input_hook(NULL, NULL);
+}
+
+static void a_focus_request_can_target_a_builtin_button(void) {
+  Offscreen screen = auto Offscreen.open(320, 120);
+  Ui ui = screen.ui();
+  screen.begin();
+  ui.button("Save");
+  cui_id save = ui.last_id();
+  screen.end();
+  ui.focus_id(save);
+  screen.begin();
+  ui.button("Save");
+  EXPECT_TRUE(save && ui.focused_id() == save);
+  ui.focus_id(0);
+  EXPECT_TRUE(ui.focused_id() == 0);
+  screen.end();
+}
+
 int main(void) {
   TestHarness_begin();
   $test.run(component_handles_keys_without_text);
+  $test.run(touch_and_text_reach_the_hook_in_their_own_forms);
+  $test.run(a_focus_request_can_target_a_builtin_button);
   $test.run(callback_error_returns_from_cui_before_raising);
   return TestHarness_finish();
 }

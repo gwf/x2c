@@ -35,7 +35,10 @@ void page_inputs(Ui ui) {
         placeholder: "At least 8 characters",
         error: short_password ? "Use 8 or more characters." : NULL);
       ui.search("search", search, label: "Search",
-                                    placeholder: "Search projects");
+                placeholder: "Press / to search projects");
+      // Focus on the next frame so the slash stays out of the query.
+      if (!ui.wants_keyboard() && ui.key_pressed(CUI_KEY_SLASH))
+        ui.focus_id(ui.make_id("search"));
     }
     ui.textarea("bio", bio, label: "About", height: 96,
                               hint: "Markdown is supported.");

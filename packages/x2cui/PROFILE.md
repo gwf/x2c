@@ -1,77 +1,62 @@
-# CUI experimental profile
+# CUI 1.6.0 experimental profile
 
-- Upstream revision: `532c9c23fcbc5c8f916680f8ea9549227998eb68` of
-  `yappologistic/CUI`, after v1.4.0. The upstream header still reports 1.4.0.
-- Source archive: `https://github.com/yappologistic/CUI/archive/532c9c23fcbc5c8f916680f8ea9549227998eb68.tar.gz`
-- Source archive SHA-256:
-  `d547f5c75abcb5152144fc34ce3599c26cfdc873a1c889b329c3c71978a0a7fe`
-- Public header SHA-256 values: `headers.sha256` pins `cui/cui.h`,
-  `cui/cui_app.h`, `cui/cui_icons.h`, and `cui/cui_render.h`
-- License: MIT, reproduced verbatim in `LICENSES/cui-1.4.0-MIT.txt`.
-  `licenses.sha256` pins every file under `LICENSES/`.
+All builds use [yappologistic/CUI v1.6.0](https://github.com/yappologistic/CUI/releases/tag/v1.6.0)
+at commit `29d34e4ba6194511325eec8626993536b2118cc8`.
+Each manifest pins the [source archive](https://github.com/yappologistic/CUI/archive/29d34e4ba6194511325eec8626993536b2118cc8.tar.gz)
+by SHA-256 `f75c382b4aab59711530836c40476d387d67f91bf74c262b3d1239131f9f080b`
+and records the hashes and order of its patches. After patching,
+`headers.sha256` pins `cui/cui.h`, `cui/cui_app.h`, `cui/cui_icons.h` and
+`cui/cui_render.h`. All builds publish the same four headers.
+`LICENSES/cui-1.6.0-MIT.txt` reproduces the upstream MIT license verbatim.
+`licenses.sha256` pins every file under `LICENSES/`.
 
-This revision provides `cui_canvas_ex`, ordered input capture and dispatch,
-component focus, and the public `cui_set_cursor`. The x2c methods
-`Ui.item` and `Ui.canvas_input` build `cui_canvas_opts` for their
-respective keyboard behavior. `Ui.set_cursor` calls the public setter.
+Rebuild x2cui and its consumers together. CUI 1.6 adds fields to public
+records. It also assigns renderer value 3 to `CUI_RENDERER_GPU`, so the
+package's `CUI_RENDERER_EXTERNAL` now has value 4. Use the named constants
+and initialize optional fields to zero. The public shim `src/cui-1.6.h`
+checks the header version.
 
-Every profile applies `patches/table-row-state.patch`. It exposes the hover
-and press states that CUI uses to highlight a table row.
+## Local patches
 
-Every profile also applies `patches/slanted-text.patch`. It preserves the
-baseline-sheared drawing operation `cui_draw_text_slanted` for custom text.
+All builds share six patches.
 
-Every profile also applies `patches/hover-help.patch`. The additive
-`cui_set_tooltips_enabled` switch suppresses standard and passive tooltip
-bubbles immediately. `cui_hover_hint` exposes hovered help independently of
-display. The existing lazy tooltip state gains one 256-byte text buffer plus
-anchor, layer, frame, and flag fields; no per-widget allocation is added.
-Defaults, tooltip timing, and appearance remain unchanged.
+| Patch in `patches/` | Purpose |
+| --- | --- |
+| `table-row-state.patch` | Report hover and press for the current data or group row, using CUI's own interaction result. |
+| `slanted-text.patch` | Keep `cui_draw_text_slanted` for custom text sheared around its baseline. |
+| `hover-help.patch` | Suppress bubbles immediately with `cui_set_tooltips_enabled` while `cui_hover_hint` still reports active and passive hover help. Both use CUI's limit of 255 bytes ending on a UTF-8 boundary. |
+| `edit-commands.patch` | Publish enabled Edit commands for the focused control, open a menu by label and keep focus on the target of a command. |
+| `cut-transfer.patch` | Leave selected text in place when there is no clipboard writer or the browser refuses the transfer. |
+| `external-present.patch` | Let an application install its own texture, presentation, capture and shutdown callbacks. CUI still owns the window and event loop. |
 
-Every profile applies `patches/edit-commands.patch`. It publishes the enabled
-Edit commands for the focused built-in field and opens an existing menu by label.
-Every profile applies `patches/cut-transfer.patch` so a Cut command removes
-selected text only after the clipboard accepts it.
-A private Cocoa window subclass in `patches/frameless-cocoa.patch` permits
-a borderless window to take focus and forwards its Close action to the delegate.
-The browser's `patches/web-clipboard.patch` sends text from the SDL clipboard
-hook to x2cui when a host has attached its browser clipboard bridge.
-
-Every profile applies `patches/external-present.patch`. A CUI application can
-opt into an external presenter that supplies its texture and presentation
-callbacks. The window and event loop remain owned by CUI.
-
-The browser profile applies `patches/web-opengl-es.patch`; see
-[Browser](#browser).
-The browser profile also applies `patches/web-zero-size.patch`. A frame
-with a zero-size surface skips presentation, so the patch yields to the
-browser at the frame boundary. Timers and resize events can then restore
-the surface.
+The [optional x2c GPU presenter](../gpu/cui/README.md) uses
+`CUI_RENDERER_EXTERNAL` and CUI 1.6's `cui_app_native_display`. The display
+belongs to CUI. The presenter borrows draw data only during the callback
+and may request another frame by returning false. CUI releases its textures
+before calling the presenter's shutdown function while the window is alive.
 
 ## Build profile
 
-CUI's own release tool, `tools/amalgamate.py`, writes the library as one
-file, `cui.c`. That file is compiled once with `-O2` into `libcui.a`.
-Preparing the package therefore requires Python 3, which
-`packages/tools/deps.py` already requires.
+For the default builds, CUI's release tool, `tools/amalgamate.py`, writes the library as one
+file, `cui.c`. The dependency recipe compiles it once into `libcui.a` with
+`-O2` on native hosts or `-Os` in the browser. Preparation needs Python 3.
 
-No configuration macro is defined, so the archive holds everything the
-amalgamation enables by default:
+The default builds include every component in `cui.h`, the host window layer,
+software and OpenGL 3.3 / ES 3.0 rendering, embedded fonts and icons, PNG
+and JPEG loading from files and memory, and PNG writing. The OpenGL renderer
+loads its entry points at runtime. The software renderer can keep worker
+threads and reuse pixels when scrolling. Other renderers can ignore the
+optional scroll hints in `cui_draw_data`.
 
-- every component in `cui.h`;
-- the software renderer and the OpenGL 3.3 / ES 3.0 renderer. The OpenGL
-  renderer loads its entry points through a loader function and needs no
-  OpenGL headers;
-- the window layer `cui_app` for the host system;
-- the embedded default fonts and icon font;
-- PNG and JPEG loading through stb_image, and PNG writing.
-
-Left out by leaving the macro undefined: Arabic-script shaping and
-bidirectional text (`CUI_TEXT_SHAPING`), which upstream marks experimental.
-
-CUI's option records gain fields between minor versions. The package
-compiles CUI from this pinned source and `src/cui-1.4.h` rejects another
-minor version, so the records a program fills always match the archive.
+System CJK font fallback is opt-in through `load_system_cjk` or
+`cui_font_add_system_fallback` and depends on the fonts installed on the
+host. The default builds leave experimental Arabic-script shaping and
+bidirectional text (`CUI_TEXT_SHAPING`) disabled. They use X11, Cocoa or
+SDL2 and exclude native Wayland, SDL3 and the optional Direct3D 12, Vulkan
+and Metal renderers. The `cui_gpu_*` declarations in `cui_render.h` require
+the matching native renderer sources for linking. Native title-bar buttons
+and window backdrops are Windows features. The default profiles retain the
+system title bar and an opaque window unless x2cui changes the frame itself.
 
 ## macOS
 
@@ -79,8 +64,10 @@ minor version, so the records a program fills always match the archive.
 `cui.c` is compiled with `-x objective-c -fobjc-arc -D_DARWIN_C_SOURCE`.
 A program links `libcui.a` with the Cocoa, QuartzCore, and OpenGL
 frameworks. Apple's frameworks are part of the system and are not
-redistributed. The macOS profile pins revision `532c9c23fcbc`. The gallery provides
-27 pages. Run `gallery --shots DIR` to draw them off screen.
+redistributed. A private window subclass in `patches/frameless-cocoa.patch`
+lets a borderless window take focus and forwards Close to its delegate.
+The patch sequence and header hashes were checked against 1.6.0 on Linux.
+Building and running the Cocoa profile still requires a Mac.
 
 ## Linux
 
@@ -90,10 +77,56 @@ redistributed. The macOS profile pins revision `532c9c23fcbc`. The gallery provi
 `libx11-dev` on Ubuntu. CUI loads OpenGL when a window opens, so linking
 needs no OpenGL package. Emoji draw only when the host has an emoji font.
 
-On Ubuntu 24.04 arm64 the current profile builds, draws the off-screen
-examples, and builds and runs a consumer from the installed native bundle.
-The previous CUI 1.3.1 profile was also checked on x86_64. The Linux
-windowed path remains untested.
+On Debian 13 x86_64, the patched archive passed CUI's core, component
+input and canvas tests. Xvfb checks covered close interception, worker
+wakeups, software thread limits, screenshot capture, keypad input and
+fullscreen transitions. An external presenter probe covered retry, capture,
+borrowed X11 display access and texture release before shutdown.
+
+## Optional native profiles
+
+Pass the same options to each Make invocation for a profile, including
+`bundle`. Run the commands below from the repository root. Use just the
+command for the profile you need.
+
+```sh
+make -C packages/x2cui CUI_PLATFORM=wayland check
+make -C packages/x2cui CUI_PLATFORM=sdl3 check
+make -C packages/x2cui CUI_VULKAN=1 check
+make -C packages/x2cui CUI_PLATFORM=wayland CUI_VULKAN=1 CUI_TEXT_SHAPING=1 bundle
+make -C packages/x2cui CUI_METAL=1 check
+make -C packages/x2cui CUI_TEXT_SHAPING=1 check
+```
+
+| Option | Host | Requirements and behavior |
+| --- | --- | --- |
+| `CUI_PLATFORM=wayland` | Linux | Native Wayland. Install the Wayland client, EGL and cursor development libraries, xkbcommon, wayland-protocols 1.31 or later, pkg-config and wayland-scanner. This backend lacks IME, file drops and window positioning. |
+| `CUI_PLATFORM=sdl3` | Linux | SDL 3.2 or later with its CMake configuration and shared library. SDL chooses the display server. |
+| `CUI_VULKAN=1` | Linux | Add Vulkan to X11 or native Wayland. Install Vulkan headers and the loader. |
+| `CUI_METAL=1` | macOS | Add the system Metal framework to the Cocoa build. |
+| `CUI_TEXT_SHAPING=1` | Linux, macOS | Enable experimental Arabic-script shaping and bidirectional layout for static text and single-line fields. Load a font covering the script. This option combines with any native profile. |
+
+Adding Vulkan or Metal makes the upstream `cui_gpu_*` operations available.
+Request that renderer with `renderer: CUI_RENDERER_GPU` at app creation or
+set `CUI_RENDERER=gpu` when running a program. CUI can fall back to OpenGL
+or software if it cannot open the GPU. The separate external presenter
+continues to use `CUI_RENDERER_EXTERNAL`.
+
+These options require CMake 3.14 or later (3.16 or later for Objective-C).
+`tools/native-profile.py`
+derives a recipe under `builds/` from the host manifest, retaining the
+source and patch pins. The dependency cache builds CUI's static Release
+target in an isolated directory per recipe. The package response file and
+native bundle use the selected archive and system libraries. Install those
+system libraries on the target host as well. Omit the options on the next
+build to return to the default profile. The browser build always uses the
+separate SDL2 recipe.
+
+On Debian 13 x86_64, software rendering produced nonempty captures on
+Wayland under Weston and on SDL3 and X11 under Xvfb. X11 and Wayland also
+rendered and captured frames through Mesa's software Vulkan driver. The
+shaping build passed CUI's bidirectional, layout and single-line editing
+tests. The Metal profile requires testing on macOS.
 
 ## Browser
 
@@ -104,7 +137,7 @@ browser runtime. `CUI_PLATFORM_SDL2` selects CUI's SDL2 window layer, and
 `-sUSE_SDL=2` supplies Emscripten's SDL2 port, which Emscripten downloads
 and builds on first use. SDL2 is under the zlib license, reproduced in
 `LICENSES/sdl2-zlib.txt`. The SDL2 version is the one the installed
-Emscripten ships; this package does not pin it.
+Emscripten ships. The package does not pin it.
 
 The browser-specific `patches/web-opengl-es.patch` is applied to
 `src/platform/cui_app_sdl2.c`. CUI's SDL2 layer asks for a desktop OpenGL
@@ -114,46 +147,43 @@ already writes ES 3.0 shaders when it sees an ES context. Without the
 patch CUI falls back to its software renderer, which on a high-density
 display draws into one quarter of the canvas.
 
+The browser applies `patches/web-clipboard.patch` to forward SDL clipboard
+writes to an attached host bridge and associate a Cut keystroke with the
+control focused at keydown. It also applies `patches/web-zero-size.patch`.
+When a zero-size surface skips presentation, the frame loop yields to the
+browser so timers and resize events can restore it.
+
 A program links with `-sJSPI -sASYNCIFY_IGNORE_INDIRECT=1`, so that waiting
 for input returns control to the browser without marking synchronous
 `invoke_*` exception wrappers as suspending. Nested wrappers otherwise
 raise `SuspendError: trying to suspend JS frames` in Emscripten 6.0.13,
 including the gallery's table sort. Gallery and stress callbacks are
-synchronous; their frame loops call the asynchronous waits outside those
+synchronous. Their frame loops call the asynchronous waits outside those
 callbacks. Explicit async imports retain their JSPI marking.
 The programs also link with `-sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERSION=2
 -sGL_ENABLE_GET_PROC_ADDRESS=1`. They need a browser with 64-bit
 WebAssembly memory, JavaScript Promise Integration, and WebGL 2.
 
-Revision `a5c9ef5efc39` was built on 2026-11-16 with Emscripten 6.0.13
-and Node 26.12.1. `make web web-check` builds gallery and stress and
-renders all 31 gallery pages with zero empty pages using the browser's JSPI
-settings. Headless Chromium checks covered the four new pages, keyboard
-waveform seeking, the selection bar, table sorting by name/role/status, and
-both animated stress modes. The website's demo installer also copied the
-artifacts into its standalone hidden routes. Safari, Firefox, native OS
-clipboard access, and native IME/window-state behavior were not tested.
+`make web web-check` builds the gallery and stress examples and renders the
+gallery pages off screen under Node. Browser clipboard and exit checks need
+a browser with the relevant host integrations.
 
-The new clipboard test uses platform hooks and checks owned String lifetime.
-The wheel test checks both axes and one-time consumption. Voice resampling
-checks peaks and independent result storage. The component input contract is shared by native and browser profiles. Capture
+## Component input
+
+Native and browser profiles share CUI's component input contract. Capture
 preserves input-call order and borrowed text lifetime. Dispatch accepts key,
-committed-text, and focus events before component submission; callbacks are
-synchronous and must not build UI or recursively inject input. It does not add
-IME composition or pair physical keys with separately delivered committed text.
-The host must reconcile draw-time focus/layer changes before its next event.
-
-On 2026-11-17, the shared component patch compiled natively on macOS arm64.
-Its focused raw tests cover eligible and invalid focus targets, revocation,
-physical versus actionable held state, repeat metadata, inactive input,
-reactivation, unhandled Tab navigation, and modal-popover eligibility at both
-completed-frame and next-frame input boundaries. Unrelated root popovers remain
-excluded by the modal. The parent integration records
-application and web validation separately.
+committed-text and focus events before component submission. Callbacks are
+synchronous and must leave UI building and further input injection to the
+host. The host must reconcile draw-time focus and layer changes before the
+next event. CUI 1.6 filters ASCII control characters from text events.
+Use key events for Enter, Tab, Backspace, Escape and Delete. Committed text
+arrives separately from physical keys. Input method composition remains
+outside the widget.
 
 ## Bundled third-party content
 
-All of this is compiled into `libcui.a` from the pinned archive:
+The pinned archive contains the following third-party works. The bidi and
+joining tables are used only with text shaping enabled.
 
 | Component | License | Notice |
 | --- | --- | --- |
@@ -165,7 +195,7 @@ All of this is compiled into `libcui.a` from the pinned archive:
 
 The fonts are embedded as data and are not distributed as separate font
 files. The project admitted the SIL Open Font License 1.1 and the Unicode
-License V3 for this profile on 2026-11-10; `packages/LICENSE-POLICY.md` does
+License V3 for this profile on 2026-11-10. `packages/LICENSE-POLICY.md` does
 not list either by name.
 
 ## Foreign-declaration limits
@@ -180,5 +210,5 @@ not list either by name.
   written next to a string literal for C to join.
 - A variadic function, such as `cui_textf`, has no generated method. The
   four that format text have hand-written methods that take x2c values,
-  such as `ui.textf("%d items", n)`; the C functions remain callable as
+  such as `ui.textf("%d items", n)`. The C functions remain callable as
   C.

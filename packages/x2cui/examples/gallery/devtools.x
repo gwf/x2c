@@ -84,13 +84,21 @@ static int first_after(TraceSpans spans, String name, double time) {
 }
 
 static void trace(Ui ui) {
-  ui.column (width: fill, max_width: 1000)
-    ui.trace_view("trace", threads, spans, viewport, selected_span,
-      height: 320, markers: [
+  ui.column (width: fill, max_width: 1000, gap: 8) {
+    cui_trace_result hit = ui.trace_view(
+      "trace", threads, spans, viewport, selected_span,
+      height: 320, gutter_width: 124, clock_epoch: 1794211200, utc: true,
+      colors: [0x168678, 0x356dbe, 0xac5a20, 0x8656ac], markers: [
         {name: "vsync", time: 0.0, tone: neutral},
         {name: "vsync", time: 0.0166, tone: neutral},
         {name: "GC pause", time: 0.0273, tone: warning},
         {name: "vsync", time: 0.0332, tone: neutral}]);
+    String lane = hit.hovered_track >= 0 ? threads[hit.hovered_track].name
+                                         : "Trace";
+    ui.muted(hit.has_hover_time
+      ? String.format("%s at %.2f ms", lane, hit.hover_time * 1000)
+      : "Point at a lane to read its time.");
+  }
 }
 
 static void waterfall(Ui ui) {
@@ -142,7 +150,8 @@ static void dependencies(Ui ui) {
       {label: "tls", detail: "mbedtls", tone: warning},
       {label: "zlib", tone: neutral},
       {label: "platform", detail: "X11, Win32, Cocoa", tone: info}], [
-      {from: 0, to: 1}, {from: 0, to: 2}, {from: 0, to: 3}, {from: 1, to: 4},
+      {from: 0, to: 1, label: "draw", tone: info, weight: 2},
+      {from: 0, to: 2, style: dashed}, {from: 0, to: 3}, {from: 1, to: 4},
       {from: 1, to: 5}, {from: 1, to: 8}, {from: 2, to: 6}, {from: 2, to: 7},
       {from: 3, to: 7}, {from: 5, to: 7}, {from: 4, to: 8}],
       selected: &selected_node, height: 340);
@@ -225,6 +234,22 @@ static void problems(Ui ui) {
        code: "-Wsign-compare"}], height: 300);
 }
 
+static void json_response(Ui ui) {
+  ui.card (gap: 8) {
+    ui.json_view("response",
+      "{\"items\":[{\"name\":\"Scarf\",\"stock\":12},"
+      "{\"name\":\"Hat\",\"stock\":7}],\"next\":null}",
+      expand_depth: 3, max_nodes: 100, plain: true);
+    String path, value;
+    if (ui.json_view_selection("response", path, value))
+      ui.row (gap: 8, wrap: true) {
+        ui.label(path.len() ? path : "Root");
+        ui.text(value);
+        ui.copy_button("copy-value", value);
+      }
+  }
+}
+
 static void header_table(Ui ui) {
   ui.column (gap: 10, width: fill, max_width: 680) {
     ui.text("Headers", font: medium);
@@ -256,6 +281,8 @@ static void keymap(Ui ui) {
       {combo: {mods: PRIMARY, key: w}, action: "Close tab", category: FILES},
       {combo: {mods: PRIMARY, key: p}, action: "Go to file",
        category: NAVIGATE},
+      {combo: {mods: PRIMARY, key: left_bracket}, action: "Back",
+       category: NAVIGATE},
       {combo: {mods: PRIMARY, key: g}, action: "Go to line",
        category: NAVIGATE},
       {combo: {mods: PRIMARY, key: f}, action: "Find", category: EDIT},
@@ -286,8 +313,8 @@ static void keymap(Ui ui) {
 
 void page_devtools(Ui ui) {
   section(ui, "Trace viewer",
-          "Wheel zooms, drag pans, Shift+drag measures, a lane's name "
-          "folds it.");
+          "Scroll over the ruler to zoom. Drag to pan, Shift+drag to "
+          "measure. Click a lane name to fold it.");
   trace(ui);
   section(ui, "Network waterfall",
           "Hover a bar for its timing; Up and Down move the selection.");
@@ -303,6 +330,8 @@ void page_devtools(Ui ui) {
   section(ui, "Problems",
           "Grouped by file; filter by severity or text, Enter opens.");
   problems(ui);
+  section(ui, "JSON viewer", "Select a value to see its path and copy it.");
+  json_response(ui);
   section(ui, "Key-value editor",
           "Type in the empty row to add a pair; the lock hides a value.");
   header_table(ui);

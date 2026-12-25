@@ -20,7 +20,13 @@ of the canvas SDL uses, usually `#canvas`. The app owns event handling and
 CUI layout through its ordinary frame loop. The presenter calls the scene
 callback first, then draws CUI on the same drawable. A scene callback that
 returns true supplies the background. Returning false clears to CUI's
-background before drawing the controls.
+background before drawing the controls. This clear uses premultiplied alpha,
+as in CUI 1.6's software and OpenGL renderers. The adapter redraws the full
+frame and can ignore the optional scroll hints.
+
+The native presenter supports Cocoa and X11. On Linux, `gpu_cui_install`
+returns false for Wayland and SDL3. Use a renderer built into those profiles
+or reopen the application with the software renderer.
 
 The scene callback borrows its context, renderer, command encoder, and
 drawable. Encode the scene before returning. Application-owned resources can

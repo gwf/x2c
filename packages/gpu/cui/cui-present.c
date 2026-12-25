@@ -1,6 +1,7 @@
 #define _POSIX_C_SOURCE 200809L
 #include "cui-present.h"
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
@@ -79,8 +80,9 @@ bool gpu_cui_install(cui_app *app, const char *selector, GpuCuiScene scene,
     host->gpu = gpu_attach_cocoa(cui_app_native_window(app), setup, draw);
 #else
     (void)selector;
-    host->gpu = gpu_attach_x11(cui_app_native_display(app),
-                               (uintptr_t)cui_app_native_window(app), setup, draw);
+    if (strcmp(cui_app_backend(app), "x11") == 0)
+        host->gpu = gpu_attach_x11(cui_app_native_display(app),
+                                   (uintptr_t)cui_app_native_window(app), setup, draw);
 #endif
     if (host->gpu) {
         double deadline = now() + 5;

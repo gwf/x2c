@@ -29,11 +29,11 @@
 
     This unit is the `x2cui` package entry: `import "x2cui"` reaches every
     nonstatic name as `x2cui__*` and every method form. The vendored
-    `cui-1.4.h` stays public because these methods take CUI's own types,
+    `cui-1.6.h` stays public because these methods take CUI's own types,
     and it is the raw API for everything below.
  */
 
-#include "cui-1.4.h"
+#include "cui-1.6.h"
 #include "ffi.x"
 #include "typed-array.x"
 
@@ -188,6 +188,32 @@ inline void App.follow_system_theme(App app, bool follow) =>
 inline bool App.set_title_visible(App app, bool visible) =>
   x2cui_set_title_visible(cui_app_native_window(app), visible);
 
+/** Enter fullscreen. Use restore() to return to the previous placement. */
+inline void App.fullscreen(App app) => cui_app_fullscreen(app);
+
+/** Wake a waiting window after publishing work. Join the worker before close. */
+inline void App.wake(App app) => cui_app_wake(app);
+
+/** Select the software renderer's worker count, including the window thread. */
+inline void App.set_sw_threads(App app, int threads) => cui_app_set_sw_threads(app, threads);
+
+/** Native decorations can be unavailable on the active platform. */
+inline bool App.custom_title_bar(App app) => cui_app_custom_title_bar(app);
+inline bool App.set_custom_title_bar(App app, bool custom) =>
+  cui_app_set_custom_title_bar(app, custom);
+inline cui_window_backdrop App.backdrop(App app) => cui_app_backdrop(app);
+inline bool App.set_backdrop(App app, cui_window_backdrop role) =>
+  cui_app_set_backdrop(app, role);
+inline uint8_t App.backdrop_opacity(App app) => cui_app_backdrop_opacity(app);
+inline void App.set_backdrop_opacity(App app, uint8_t opacity) =>
+  cui_app_set_backdrop_opacity(app, opacity);
+
+/** Borrow the display connection for the lifetime of the window. */
+inline void *App.native_display(App app) => cui_app_native_display(app);
+
+/** Stops the window loop on the next frame. */
+inline void App.quit(App app) => cui_app_quit(app);
+
 // off-screen frames
 
 static struct Offscreen {
@@ -218,6 +244,18 @@ $region.effect(Offscreen.open, %(summary 0 ()));
 /** Returns the surface's borrowed `Ui`, valid until the surface closes. */
 Ui Offscreen.ui(Offscreen o) => o.ui;
 $region.effect(Offscreen.ui, %(summary 0 ((0 return))));
+
+/** Sets the number of drawing threads, including the calling thread. */
+void Offscreen.set_threads(Offscreen o, int threads) =>
+  cui_sw_set_threads(o.renderer, threads);
+
+/** Reuses the last frame's pixels and redraws only changed regions. */
+void Offscreen.set_incremental(Offscreen o, bool enabled) =>
+  cui_sw_set_incremental(o.renderer, enabled);
+
+/** Reports the rectangle in pixels drawn by the last frame, if any. */
+bool Offscreen.last_damage(Offscreen o, int &x, int &y, int &width, int &height) =>
+  cui_sw_last_damage(o.renderer, &x, &y, &width, &height);
 
 /** Begins a frame one sixtieth of a second after the last. */
 void Offscreen.begin(Offscreen o) {
@@ -442,6 +480,27 @@ void Ui.bar_chart(
   cui_chart_opts opts) {
   opts = _labelled(opts, labels);
   cui_bar_chart_ex(u, id, series, count, &opts);
+}
+
+/** Returns false when the JSON viewer has no selection. A selected root has
+    an empty path and a selected string can be empty too. Copy both before
+    the next viewer call replaces CUI's text.
+*/
+bool Ui.json_view_selection(Ui u, String id, String &path, String &value) {
+  const char *selected = cui_json_view_selected_path(u, id);
+  if (!selected) return false;
+  path = String.new(selected);
+  value = String.new(cui_json_view_selected_value(u, id));
+  return true;
+}
+
+/** Decodes a PNG or JPEG from borrowed bytes. Returns 0 on failure.
+    Release the resulting texture with ui.image_destroy.
+*/
+cui_texture Ui.image_load_memory(Ui u, Bytes data, int &width, int &height) {
+  Block block = data;
+  size_t size = block ? block.length * block.width : 0;
+  return cui_image_load_memory(u, data, size, &width, &height);
 }
 
 // lists and tables
@@ -686,29 +745,30 @@ $x2cui.record(cui_cal_event); $x2cui.record(cui_month_event);
 $x2cui.record(cui_gantt_task); $x2cui.record(cui_toc_item);
 $x2cui.record(cui_check_step); $x2cui.record(cui_date_range);
 $x2cui.record(cui_key_combo); $x2cui.record(cui_node_view);
-$x2cui.record(cui_doc_tab); $x2cui.record(cui_log_line);
-$x2cui.record(cui_log_buffer); $x2cui.record(cui_terminal_line);
-$x2cui.record(cui_terminal_buffer); $x2cui.record(cui_hex_range);
-$x2cui.record(cui_hex_selection); $x2cui.record(cui_flame_span);
-$x2cui.record(cui_flame_view); $x2cui.record(cui_curve_key);
-$x2cui.record(cui_gradient_stop); $x2cui.record(cui_aspect);
-$x2cui.record(cui_timeline_clip); $x2cui.record(cui_timeline_track);
-$x2cui.record(cui_timeline_view); $x2cui.record(cui_kv_pair);
-$x2cui.record(cui_diagnostic); $x2cui.record(cui_pipeline_job);
-$x2cui.record(cui_query_field); $x2cui.record(cui_query_node);
-$x2cui.record(cui_keymap_binding); $x2cui.record(cui_commit);
-$x2cui.record(cui_graph_node); $x2cui.record(cui_graph_edge);
-$x2cui.record(cui_net_request); $x2cui.record(cui_trace_track);
-$x2cui.record(cui_trace_span); $x2cui.record(cui_trace_marker);
-$x2cui.record(cui_trace_link); $x2cui.record(cui_trace_view);
-$x2cui.record(cui_regex_match); $x2cui.record(cui_test_item);
-$x2cui.record(cui_stack_frame); $x2cui.record(cui_uptime_service);
-$x2cui.record(cui_histogram_series); $x2cui.record(cui_coverage_file);
-$x2cui.record(cui_blame_commit); $x2cui.record(cui_feature_flag);
-$x2cui.record(cui_api_param); $x2cui.record(cui_api_endpoint);
-$x2cui.record(cui_dot_series); $x2cui.record(cui_text_format);
-$x2cui.record(cui_text_style); $x2cui.record(cui_live_user);
-$x2cui.record(cui_canvas_toggle); $x2cui.record(cui_selection_action);
+$x2cui.record(cui_board_target); $x2cui.record(cui_doc_tab);
+$x2cui.record(cui_log_line); $x2cui.record(cui_log_buffer);
+$x2cui.record(cui_terminal_line); $x2cui.record(cui_terminal_buffer);
+$x2cui.record(cui_hex_range); $x2cui.record(cui_hex_selection);
+$x2cui.record(cui_flame_span); $x2cui.record(cui_flame_view);
+$x2cui.record(cui_curve_key); $x2cui.record(cui_gradient_stop);
+$x2cui.record(cui_aspect); $x2cui.record(cui_timeline_clip);
+$x2cui.record(cui_timeline_track); $x2cui.record(cui_timeline_view);
+$x2cui.record(cui_kv_pair); $x2cui.record(cui_diagnostic);
+$x2cui.record(cui_pipeline_job); $x2cui.record(cui_query_field);
+$x2cui.record(cui_query_node); $x2cui.record(cui_keymap_binding);
+$x2cui.record(cui_commit); $x2cui.record(cui_graph_node);
+$x2cui.record(cui_graph_edge); $x2cui.record(cui_net_request);
+$x2cui.record(cui_trace_track); $x2cui.record(cui_trace_span);
+$x2cui.record(cui_trace_marker); $x2cui.record(cui_trace_link);
+$x2cui.record(cui_trace_view); $x2cui.record(cui_regex_match);
+$x2cui.record(cui_test_item); $x2cui.record(cui_stack_frame);
+$x2cui.record(cui_uptime_service); $x2cui.record(cui_histogram_series);
+$x2cui.record(cui_coverage_file); $x2cui.record(cui_blame_commit);
+$x2cui.record(cui_feature_flag); $x2cui.record(cui_api_param);
+$x2cui.record(cui_api_endpoint); $x2cui.record(cui_dot_series);
+$x2cui.record(cui_text_format); $x2cui.record(cui_text_style);
+$x2cui.record(cui_live_user); $x2cui.record(cui_canvas_toggle);
+$x2cui.record(cui_selection_action);
 $x2cui.collection(Colors, cui_color);
 $x2cui.records(cui_color, Colors);
 $x2cui.collection(Aspects, cui_aspect);
@@ -787,6 +847,14 @@ $x2cui.records(cui_scatter_series, ScatterSeries);
 
 // helpers over raw calls
 
+/** Applies the tree table's drop to these nodes and returns the new root.
+    The events borrow the dropped indices only through this frame.
+*/
+int TreeNodes.move(TreeNodes nodes, int root, cui_tree_table_events events) =>
+  cui_tree_move(
+    nodes.data(), nodes.len(), root, events.dropped, events.drop_count,
+    events.drop_target, events.drop_where);
+
 /** Returns the query parameters of `url`, up to 32, as key-value pairs,
     all on. */
 KvPairs KvPairs.of_url(String url) {
@@ -847,23 +915,30 @@ expand %(
   cui_next_wakeup cui_request_redraw cui_request_wakeup cui_time
   cui_delta_time cui_frame_count cui_input_mouse_move cui_input_mouse_button
   cui_input_mouse_leave cui_input_scroll cui_input_key cui_input_text
+  cui_input_touch cui_input_touch_move cui_input_touch_cancel cui_touch_count
+  cui_touch_down cui_touch_pressed cui_touch_released cui_touch_pos
   cui_input_focus cui_set_input_hook cui_input_repeated cui_window_focused
-  cui_focused_id cui_request_component_focus cui_component_has_input
-  cui_key_action_down cui_draw_text_slanted
+  cui_focus_id cui_focused_id cui_request_component_focus
+  cui_component_has_input cui_key_action_down cui_draw_text_slanted
   cui_input_file_hover cui_input_file_drop
   cui_dropped_file_count cui_dropped_file cui_file_drag_active
-  cui_set_platform cui_set_cursor cui_get_cursor cui_key_pressed cui_key_down cui_shortcut
+  cui_title_bar_hit_test cui_set_platform cui_set_cursor cui_get_cursor
+  cui_key_pressed cui_key_down cui_shortcut
   cui_key_mods cui_mouse_pos cui_mouse_down cui_mouse_clicked
   cui_wants_keyboard cui_wants_mouse cui_set_theme cui_get_theme_mode
   cui_set_accent cui_get_accent cui_theme_get cui_set_reduced_motion
   cui_color_of cui_set_strings cui_get_strings cui_token_color
   cui_font_load_memory cui_font_load_file cui_font_set_role
-  cui_font_add_fallback cui_measure_text cui_box_begin cui_box_end
+  cui_font_add_system_fallback cui_font_add_fallback cui_measure_text
+  cui_box_begin cui_box_end
   cui_row_begin cui_column_begin cui_spacer cui_gap cui_separator
   cui_card_begin cui_card_end cui_scroll_begin cui_scroll_end cui_scroll_to
-  cui_split_begin cui_split_next cui_split_end cui_make_id cui_push_id
+  cui_scroll_reveal cui_split_begin cui_split_next cui_split_end
+  cui_make_id cui_push_id
   cui_push_id_int cui_pop_id cui_last_id cui_last_rect cui_get_rect
   cui_last_hovered cui_is_disabled cui_push_disabled cui_pop_disabled
+  cui_set_click_on_press cui_is_click_on_press
+  cui_push_click_on_press cui_pop_click_on_press
   cui_text_ex cui_label cui_secondary cui_muted cui_code cui_kbd cui_link
   cui_icon cui_button_ex cui_icon_button_ex cui_segmented_ex cui_checkbox_ex
   cui_switch_ex cui_radio_ex cui_radio_group cui_slider_ex cui_range_slider
@@ -884,10 +959,12 @@ expand %(
   cui_accordion_begin cui_accordion_end cui_tree_end cui_tree_clicked
   cui_list_item_ex cui_virtual_list_begin cui_virtual_list_end
   cui_table_begin_ex cui_table_row cui_table_row_hovered cui_table_row_pressed
-  cui_table_cell cui_table_cell_text
-  cui_table_end cui_gauge cui_image_create cui_image_load cui_image_destroy
+  cui_table_reveal_row cui_table_group_row_ex cui_table_cell
+  cui_table_cell_text cui_table_end cui_gauge
+  cui_image_create cui_image_load cui_image_destroy
   cui_image_ex cui_image_viewer_ex cui_cropper_ex cui_command_palette
-  cui_radio_cards_ex cui_tag_input_ex cui_button_group_begin
+  cui_command_palette_query cui_radio_cards_ex cui_tag_input_ex
+  cui_button_group_begin
   cui_button_group_end cui_copy_button cui_hold_button_ex
   cui_password_strength cui_timeline_item_ex cui_reorder_end
   cui_reorder_item_begin cui_reorder_item_end cui_progress_ring
@@ -896,6 +973,7 @@ expand %(
   cui_swipe_item_end cui_data_grid_begin_ex cui_data_grid_row
   cui_data_grid_cell_text cui_data_grid_end cui_data_grid_cell
   cui_data_grid_cell_edit cui_data_grid_edit cui_tree_table_row
+  cui_tree_table_menu_begin cui_tree_table_menu_end
   cui_tree_table_name cui_tree_table_end cui_tree_table_depth cui_path_bar_ex
   cui_path_bar_menu_begin cui_path_bar_menu_end cui_file_browser_ex
   cui_file_picker_ex cui_terminal_ex cui_code_block_ex cui_json_view_ex
@@ -925,6 +1003,11 @@ expand %(
   cui_node_link_removed cui_node_deleted cui_node_editor_end
   cui_node_editor_begin_ex cui_node_begin_ex cui_node_input_ex
   cui_node_output_ex cui_node_content_begin cui_node_content_end
+  cui_board_begin_ex cui_board_end cui_board_item_begin_ex cui_board_item_end
+  cui_board_selected cui_board_link_ex cui_board_item_deleted
+  cui_board_link_removed cui_board_label_changed cui_board_link_created
+  cui_board_link_dropped cui_board_activated cui_board_menu_begin
+  cui_board_menu_end cui_title_bar_begin cui_title_bar_end
   cui_menu_bar_begin cui_menu_bar_end cui_menu_bar_menu_begin
   cui_menu_bar_menu_end cui_toolbar_begin cui_toolbar_end
   cui_toolbar_button_ex cui_toolbar_separator cui_toolbar_spacer
@@ -1533,11 +1616,11 @@ inline bool Ui.wheel_take(Ui u, cui_id id, cui_vec2 &delta) =>
 expand %(
   dispatch_input canvas_input event_track prop_vec2 prop_vec3 prop_vec4
   tree_begin tree_cell donut_chart sparkline otp_input reorder_begin
-  (line_chart 1) (bar_chart 1) each_begin each_end item_begin
-  table_row_begin cell_text grid_cell_text set_clipboard_text
-  get_clipboard_text (tour 1) skeleton_group_begin skeleton_group_end
-  (pattern_meter 1) toggle_group status_spinner (reactions 1)
-  (speed_dial 1) (swipe_item_begin 1 3) (filter_bar 1)
+  (line_chart 1) (bar_chart 1) json_view_selection image_load_memory
+  each_begin each_end item_begin table_row_begin cell_text grid_cell_text
+  set_clipboard_text get_clipboard_text (tour 1) skeleton_group_begin
+  skeleton_group_end (pattern_meter 1) toggle_group status_spinner
+  (reactions 1) (speed_dial 1) (swipe_item_begin 1 3) (filter_bar 1)
   (tree_table_begin 1 3) diff_view_rows (presence 1) (ticker 1) heatmap
   (calendar_heatmap 2) (treemap 1) (radar_chart 1) (funnel 1) (sankey 2)
   (waffle 1) (split_bar 1) (bar_list 1) (activity_rings 1)

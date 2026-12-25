@@ -1,7 +1,7 @@
 # x2cui: CUI components from x2c
 
 This package provides an x2c interface to [CUI](https://github.com/yappologistic/CUI)
-revision `532c9c23fcbc` (after 1.4.0), an immediate-mode UI library that draws its own components. A program
+1.6.0, an immediate-mode UI library that draws its own components. A program
 describes the screen with calls on every frame. CUI lays it out, handles the
 mouse and keyboard, and draws it in a window or into pixels. `PROFILE.md`
 records the build. The book's
@@ -79,19 +79,17 @@ conversion, typed dialog requests, and unhandled application shortcuts.
 
 ## Status
 
-The package is experimental. The pinned revision builds and draws off screen
-on macOS arm64 and Ubuntu 24.04 arm64, and under Node with WebAssembly.
-Headless Chromium checks cover the new pages, sorting, and stress modes.
-The Linux windowed path remains untested. The browser build needs
-Memory64, JavaScript Promise Integration, and WebGL 2.
-CUI has no accessibility tree, no inline
-input-method composition, and no bidirectional text. A program draws from one thread.
-The pinned dependency profile lists the patches for native and browser builds
-in [PROFILE.md](PROFILE.md).
+The package is experimental. The default native builds use Cocoa on macOS
+and X11 on Linux. `make check-menu check-exit` exercises hidden windows
+on Cocoa or X11, including Xvfb. The browser uses SDL2 and needs Memory64,
+JavaScript Promise Integration, and WebGL 2. Native Wayland, SDL3, Vulkan,
+Metal and text shaping are opt-in builds described in [PROFILE.md](PROFILE.md).
+Keep all UI calls on the window thread except for the documented worker wake.
+CUI has no accessibility tree or inline input-method composition.
 
 CUI's records, enums, constants, and icons, such as `cui_box`,
 `CUI_BUTTON_PRIMARY`, `CUI_FILL`, and `CUI_ICON_PLUS`, arrive under their
-own names through the published `src/cui-1.4.h`, the raw API. The
+own names through the published `src/cui-1.6.h`, the raw API. The
 package's own types, such as `Ui`, `App`, `Offscreen`, `TextField`, and
 the collections below, are `x2cui__*` names and need `with` or the alias.
 
@@ -107,7 +105,7 @@ make -C packages/x2cui build
 ```
 
 Platforms: source only; see [Status](#status). The gallery also runs in a
-browser; see [In a browser](#in-a-browser). Linux needs the X11
+browser; see [In a browser](#in-a-browser). The default Linux build needs the X11
 development headers; see `PROFILE.md`.
 
 The driver adds the package's `builds` and `src` directories and links
@@ -235,6 +233,18 @@ ui.table_row (row, selected: s.selected == o) {
 }
 ```
 
+Use `descending_first(right(110))` to sort a numeric column high to low
+on the first click. Inside a table, call `ui.table_group_row(open)`, add
+its label and totals with `ui.cell_text`, then draw the data rows only
+while `open` is true. `ui.table_reveal_row(index)` counts data rows only.
+
+A tree table can write its complete result to a `cui_tree_table_events`
+variable using `events: events`. With `draggable: true`, check
+`events.drop_count` after the block and use `root = nodes.move(root, events)`
+to apply the move. Consume the borrowed drop data before building another
+tree. Draw `ui.tree_table_menu ("files", node) { ... }` after the matching
+tree. See [grid.x](examples/gallery/grid.x) for a working example.
+
 A table row's `hovered` and `pressed` come from `cui_table_row_hovered` and
 `cui_table_row_pressed`, two functions this package's build adds to CUI;
 see `PROFILE.md`.
@@ -252,6 +262,28 @@ log.append(CUI_LOG_WARN, "step took %.1f ms", elapsed);
 `terminal` is a `cui_terminal_buffer` and `log` is a `cui_log_buffer`.
 Each formatted text is a String, as an interpolated label is.
 
+## Boards
+
+The [Board page](examples/gallery/board.x) stores a `cui_node_view`, one
+`cui_rect` per item and an application-owned list of links across frames.
+Use stable integer IDs. An item block runs only when CUI needs its contents.
+
+```x2c
+ui.board ("plan", view, height: 420, snap: 8, minimap: true) {
+  ui.board_item (1, draft, tone: info) { ui.text("Draft"); }
+  ui.board_item (2, review, tone: success) { ui.text("Review"); }
+  ui.board_link(1, 1, 2, label_edit: label, path: elbow,
+                dash: dashed, end_cap: arrow);
+}
+```
+
+Use a `TextField` for `label_edit` or a String for `label`. At the start of
+the board, drain `board_item_deleted`, `board_link_removed`,
+`board_link_created`, `board_link_dropped`, `board_activated` and
+`board_label_changed` before drawing the current model. Remove incident
+links along with an item. A following `ui.board_menu ("plan", target)`
+block receives a `cui_board_target` for the item, link or empty position.
+
 ## Windows and frames
 
 `App.open` opens a window and raises `<init-fail>` when it cannot. Its
@@ -265,7 +297,7 @@ is the window's borrowed `Ui`. `App` adopts `Cleanup`, so
 `App app = auto App.open(...)` closes the window when the scope ends.
 
 `App.open(app_id: "org.example.Notes", ...)` sets the Linux desktop
-identity in CUI 1.4. Name the app's `.desktop` file after that ID. CUI's
+identity. Name the app's `.desktop` file after that ID. CUI's
 raw window operations remain available; inside a `cui_app_run` callback,
 `cui_app_quit(NULL)` and `cui_app_set_title(NULL, "Notes")` address the
 running app.
@@ -288,6 +320,25 @@ Lists of Strings, shared by every `Ui` in the process, so it supports
 drawing on one thread only.
 
 
+Open fullscreen with `fullscreen: true` or call `app.fullscreen()` and
+`app.restore()`. Window managers can report `CUI_WINDOW_FULLSCREEN`
+asynchronously. `app.native_display()` borrows the X11 or Wayland connection.
+Use `app.set_sw_threads(n)` to tune software drawing. A worker can call
+`app.wake()` after publishing data. Join it before closing the window.
+
+`app.frame_live(draw, user)` runs the normal frame step and registers
+`void draw(Ui ui, void *user)` for native live resizing during that call.
+Draw the ordinary frame yourself. A callback error is raised after CUI
+returns. Keep the app and the borrowed data alive throughout the call.
+
+`App.open_with_backdrop(desc, role, opacity)` takes a `cui_app_desc` and
+a `CUI_BACKDROP_*` role. Query `app.backdrop()` after a request or a
+runtime `app.set_backdrop(role)`. `app.set_backdrop_opacity(byte)` sets
+the translucent role's opacity. On the default builds expect
+`CUI_BACKDROP_NONE`. Use `app.custom_title_bar()` to check whether
+`custom_title_bar: true` or `app.set_custom_title_bar(true)` took effect.
+The `ui.title_bar` block works as an in-window bar on other platforms.
+
 ## Standard application menus
 
 An application can install About, Settings and standard Edit commands independently
@@ -298,7 +349,7 @@ and release version for About. Pass false when the app has no settings screen.
 Use `menu.set_about(build, author, homepage, built_with)` to supply the release
 build, authorship, homepage link and build-time tool versions. The fourth string
 lists the components and versions. The dialog adds the words "Built with".
-macOS presents its standard About panel. Linux presents a GTK About dialog when
+macOS presents its standard About panel. X11 presents a GTK About dialog when
 GTK 3 and its display are available. Other hosts display About in the app window.
 
 ```x2c
@@ -387,6 +438,12 @@ so draw a few before writing. `screen.commands()` is the number of draw
 commands in the last frame. `write_png` raises `<io-fail>` when it cannot
 write. The package's tests drive components this way, with CUI's own
 `ui.input_mouse_move`, `ui.input_mouse_button`, and `ui.input_text`.
+
+`screen.set_threads(n)` counts the calling thread. With
+`screen.set_incremental(true)` the surface keeps its pixels between frames.
+After `screen.end()`, `screen.last_damage(x, y, width, height)` reports
+the changed area in pixels and returns false for an unchanged frame.
+Custom renderers should premultiply the clear color by its alpha.
 
 ## Arrays of records
 
@@ -582,7 +639,7 @@ function. Where its type names `cui_ctx *`, declare that parameter as
 
 ## Instruments
 
-CUI 1.4 adds `ui.dot_chart`, `ui.event_track`, `ui.readout`, and
+CUI includes `ui.dot_chart`, `ui.event_track`, `ui.readout`, and
 `ui.dot_display`. `examples/gallery/instruments.x` shows them together.
 
 ```x2c
@@ -828,7 +885,7 @@ defines it. Run `make check-native` to click that button off screen.
 </details>
 
 `examples/gallery.x` is the broader application (`make example`). It is
-a port of CUI's own gallery, `examples/gallery_ui.c` and
+a 28-page adaptation of CUI's gallery, `examples/gallery_ui.c` and
 `examples/gallery_more.c` in CUI's source, with each page in a file under
 `examples/gallery/`. Each page keeps its own state in its file. The
 Instruments page adds dot charts, event tracks, readouts, and dot
@@ -851,7 +908,7 @@ window waits for the display, so the rate stops at the display's rate;
 with the software renderer and prints the means.
 
 `examples/scenes.x` is a check, not an application. It has one small
-scene for each of CUI's 233 component entries, named for the component and
+scene for each of CUI's 241 component entries, named for the component and
 grouped into families under `examples/scenes/`. `scenes --shots DIR`
 draws every scene off screen to `DIR/NAME.png`, and `scenes --list` prints
 the names. `scenes --check HEADER` compares the names with the
@@ -892,7 +949,7 @@ browser runtime, and CUI's browser archive.
 
 ## Native API
 
-`src/cui-1.4.h` includes the real upstream headers and rejects a different
+`src/cui-1.6.h` includes the real upstream headers and rejects a different
 minor version. Importing the package is enough to reach them:
 `tests/test-raw-api.x` uses only `import "x2cui"` and then calls
 `cui_create`, `cui_textf`, `cui_button_ex`, and `cui_get_draw_data`
@@ -930,8 +987,34 @@ policy.
 
 ## Experimental APIs
 
-This branch pins upstream revision `532c9c23fcbc5c8f916680f8ea9549227998eb68`.
-It includes configurable spinners, creative controls, canvas toolbars and
+The package pins CUI 1.6.0 at `29d34e4ba6194511325eec8626993536b2118cc8`.
+Rebuild clients, libraries and generated bindings together. CUI added
+fields to option, result and platform records. Zero-initialize raw records.
+Use key events for Enter, Tab, Backspace, Escape and Delete. Text events
+exclude ASCII control characters.
+
+Use `ui.click_on_press (true) { ... }` to change activation within a block,
+or `ui.set_click_on_press(true)` to change the default. Drag controls retain
+release behavior. `ui.focus_id(id)` requests keyboard focus and zero clears it.
+`ui.command_palette_query()` reads the current search. With
+`ui.json_view_selection(id, path, value)`, a true result copies both Strings,
+including an empty path for the root. Use `max_nodes` for large documents.
+`ui.image_load_memory(bytes, width, height)` decodes PNG or JPEG bytes.
+Free a nonzero texture with `ui.image_destroy(texture)`.
+
+Tabs accept size, badges and icons, including in Lisp `View`. Pass one
+string per label. `View` also supports `title-bar` and `metric`. Set the
+metric value's `color`, use `plain` to omit supported component backgrounds
+and style dependency edges with labels, weights, tones and line styles.
+Time charts accept `clock_epoch`, `utc` and a palette. Read `hover_time`
+only when `has_hover_time` is true. Over tall charts the wheel scrolls
+rows. Use the ruler or Ctrl/Cmd with the wheel to zoom.
+
+Set `load_system_cjk: true` at startup or call `ui.font_add_system_fallback()`
+to try a system CJK font. `cui_strings.day_first` controls date order.
+The optional shaping build adds mixed-direction single-line editing.
+
+CUI includes configurable spinners, creative controls, canvas toolbars and
 selection tools, presence indicators, voice displays, and loading patterns.
 The complete raw API remains available through the package import.
 
@@ -994,6 +1077,13 @@ when explicitly closing and clearing a mutable handle within its scope.
 `AppExit.free` also releases the attachment. `app.set_title(text)` updates the
 title through the existing CUI operation.
 
+On Linux, AppExit uses CUI's native close interception. Reading `pending`
+keeps a close request until the application answers the token. A loop
+without AppExit can instead call `app.set_intercept_close(true)`, poll
+`app.close_requested()` once per frame and call `app.quit()` to accept.
+These two manual interception methods raise `<bad-state>` with AppExit
+attached. Keep one owner for the close decision.
+
 On macOS, a forwarding delegate intercepts the window's close action and AppKit
 quit before CUI stops the frame loop. It retains the previous delegate and
 restores a delegate slot only while it still owns that slot. Lost ownership
@@ -1008,7 +1098,7 @@ In a browser, application requests use the same tokens and responses.
 removes it. Detaching removes the notification. The browser controls the
 confirmation and may require prior user interaction. Accepting an application
 request ends its frame loop. It does not promise to close the browser tab.
-Node and other native platforms report unsupported attachment for this version.
+Node has no window to attach.
 
 `app.exit_support()` reports native-close, native-quit, and browser-unload
 support for this App, including while its attachment is active. Unsupported construction raises `<init-fail>`.

@@ -46,11 +46,12 @@ bool x2cui_exit_supported(void *native_window) {
     }
 }
 
-bool x2cui_exit_has_native_close(void) { return true; }
+bool x2cui_exit_has_application_quit(void) { return true; }
 bool x2cui_exit_has_unload_notification(void) { return false; }
 
-void *x2cui_exit_attach(void *native_window, void *user, x2cui_exit_request_fn request) {
+void *x2cui_exit_attach(cui_app *app, void *user, x2cui_exit_request_fn request) {
     @autoreleasepool {
+        void *native_window = cui_app_native_window(app);
         if (!x2cui_exit_supported(native_window)) return NULL;
         X2CUIAppExit *helper = [X2CUIAppExit new];
         helper.window = (__bridge NSWindow *)native_window;
@@ -69,16 +70,6 @@ bool x2cui_exit_attached(void *attachment) {
         X2CUIAppExit *helper = (__bridge X2CUIAppExit *)attachment;
         return [NSThread isMainThread] && helper && helper.window.delegate == helper &&
             NSApp.delegate == helper && single_window(helper.window);
-    }
-}
-
-void x2cui_exit_wake(void *attachment) {
-    @autoreleasepool {
-        (void)attachment;
-        NSEvent *event = [NSEvent otherEventWithType:NSEventTypeApplicationDefined
-            location:NSZeroPoint modifierFlags:0 timestamp:0 windowNumber:0
-            context:nil subtype:0 data1:0 data2:0];
-        [NSApp postEvent:event atStart:NO];
     }
 }
 

@@ -1,4 +1,4 @@
-/*  test-instruments.x -- CUI 1.4 instruments through the x2c surface. */
+/*  test-instruments.x -- instruments and chart annotations */
 
 import "x2cui" with ChartAnnotations, DotSeries, Offscreen, Ui;
 
@@ -70,9 +70,25 @@ static void instruments_draw_with_annotations(void) {
   EXPECT_TRUE(samples[2] == 40);
 }
 
+static void a_chart_annotation_keeps_fractional_seconds(void) {
+  Offscreen screen = auto Offscreen.open(480, 240);
+  ChartAnnotations marks = ChartAnnotations.of([
+    {kind: point, x: 1700000000.5, y: 30, label: "Peak", color: danger}]);
+  EXPECT_TRUE(marks[0].x == 1700000000.5);
+  cui_color expected = CUI_COLOR_DANGER;
+  EXPECT_INT_EQ(memcmp(&marks[0].color, &expected, sizeof expected), 0);
+  screen.begin();
+  screen.ui().line_chart("load", [{name: "Rate", values: [10, 30, 15]}],
+                         NULL, x_min: 1700000000, x_max: 1700000001,
+                         annotations: marks);
+  screen.end();
+  EXPECT_TRUE(screen.commands() > 0);
+}
+
 int main(void) {
   TestHarness_begin();
   $test.run(event_track_edits_the_owned_times);
   $test.run(instruments_draw_with_annotations);
+  $test.run(a_chart_annotation_keeps_fractional_seconds);
   return TestHarness_finish();
 }

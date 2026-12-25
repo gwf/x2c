@@ -1,19 +1,20 @@
 --- a/include/cui/cui_app.h
 +++ b/include/cui/cui_app.h
-@@ -37,7 +37,8 @@
- typedef enum cui_renderer_kind {
+@@ -38,7 +38,8 @@
      CUI_RENDERER_AUTO = 0,     /* OpenGL, or software when there is no GPU (CPU-drawn OpenGL, X11 and Win32) */
      CUI_RENDERER_OPENGL,
--    CUI_RENDERER_SOFTWARE
-+    CUI_RENDERER_SOFTWARE,
+     CUI_RENDERER_SOFTWARE,
+-    CUI_RENDERER_GPU           /* the platform's GPU renderer, in builds that have it: Direct3D 12 on Windows (CUI_D3D12), Vulkan on Linux (CUI_VULKAN), Metal on macOS (CUI_METAL). Also CUI_RENDERER=gpu, or its name */
++    CUI_RENDERER_GPU,          /* the platform's GPU renderer, in builds that have it: Direct3D 12 on Windows (CUI_D3D12), Vulkan on Linux (CUI_VULKAN), Metal on macOS (CUI_METAL). Also CUI_RENDERER=gpu, or its name */
 +    CUI_RENDERER_EXTERNAL      /* window and event loop with a caller-supplied renderer */
  } cui_renderer_kind;
  
  /* How the window is shown. */
-@@ -98,6 +99,20 @@
- CUI_API bool cui_app_frame(cui_app *app);
- CUI_API cui_ctx *cui_app_ui(cui_app *app);
- 
+@@ -144,6 +145,20 @@
+  * that come before the next frame begins share that frame. The app must outlive the call:
+  * join the worker before cui_app_destroy. NULL is ignored. */
+ CUI_API void cui_app_wake(cui_app *app);
++
 +/* The draw data is borrowed for the duration of present. Return false if
 + * the surface could not present yet. Destruction releases CUI's textures
 + * before calling shutdown, while the native window is still alive. */
@@ -27,38 +28,27 @@
 +
 +/* Set once on a CUI_RENDERER_EXTERNAL app before beginning the first frame. */
 +CUI_API bool cui_app_set_presenter(cui_app *app, const cui_app_presenter *presenter);
-+
+ 
  /* Creates the app, calls frame() until the window closes, destroys it. */
  CUI_API int cui_app_run(const cui_app_desc *desc, void (*frame)(cui_ctx *ui, void *user), void *user);
- 
-@@ -142,6 +157,8 @@
- CUI_API bool cui_app_is_software(cui_app *app);
- /* HWND, NSWindow*, X11 Window (cast to uintptr_t), SDL_Window* or GLFWwindow*. */
- CUI_API void *cui_app_native_window(cui_app *app);
-+/* Borrowed X11 Display*. Returns NULL on other backends. */
-+CUI_API void *cui_app_native_display(cui_app *app);
- /* Name of the active backend: "win32", "cocoa", "x11", "sdl2", "glfw". */
- CUI_API const char *cui_app_backend(cui_app *app);
- 
 --- a/src/platform/cui_platform.h
 +++ b/src/platform/cui_platform.h
-@@ -29,6 +29,8 @@
-     void *frame_user;
-     bool in_live_resize;
-     void *plat;                /* backend state */
-+    void *native_display;
+@@ -21,6 +21,7 @@
+         cui_window_backdrop (*apply)(cui_app *app, cui_window_backdrop role);
+     } backdrop;
+     char title[256];
 +    cui_app_presenter presenter;
-     char *clipboard;           /* last clipboard string handed to CUI */
-     const char *screenshot_path;  /* CUI_SCREENSHOT: save a PNG and quit */
-     int screenshot_frames;
-@@ -61,6 +63,7 @@
+     cui_gl_renderer *gl;
+     cui_sw_renderer *sw;
+     struct cui_gpu_renderer *gpu;       /* the platform's GPU renderer (CUI_D3D12, CUI_VULKAN or CUI_METAL builds) */
+@@ -97,6 +98,7 @@
  bool cui__plat_open_url(const char *url);
  
  /* Shared helpers for backends. */
 +bool cui__app_wants_gl(const cui_app *app);
+ void cui__app_set_applied_backdrop(cui_app *app, cui_window_backdrop role);
  void cui__app_render(cui_app *app);                   /* end frame (if open), render, present */
  void cui__app_live_frame(cui_app *app);               /* run one frame from inside a resize loop */
- void cui__app_set_clipboard_cache(cui_app *app, const char *utf8);
 --- a/src/platform/cui_app.c
 +++ b/src/platform/cui_app.c
 @@ -9,6 +9,12 @@
@@ -73,18 +63,28 @@
 +           !cui__env_is("CUI_RENDERER", "software");
  }
  
- static void cui__app_make_software(cui_app *app) {
-@@ -70,8 +76,7 @@
-         free(app);
-         return NULL;
+ /* The platform's GPU renderer (cui_gpu_*), in builds that have it */
+@@ -104,7 +110,8 @@
+ #if CUI__APP_GPU
+     /* the platform's GPU renderer (Direct3D 12, Vulkan or Metal), when asked for:
+      * CUI_RENDERER_GPU, or CUI_RENDERER=gpu or its name (d3d12, vulkan, metal) */
+-    if (d->renderer == CUI_RENDERER_GPU || cui__env_is("CUI_RENDERER", "gpu") || cui__env_is("CUI_RENDERER", CUI__APP_GPU_NAME)) {
++    if (d->renderer != CUI_RENDERER_EXTERNAL &&
++        (d->renderer == CUI_RENDERER_GPU || cui__env_is("CUI_RENDERER", "gpu") || cui__env_is("CUI_RENDERER", CUI__APP_GPU_NAME))) {
+ #if defined(__linux__)
+         void *gpu_window = cui__plat_x11_window ? cui__plat_x11_window(app) : NULL;   /* only the X11 and Wayland backends lend their window */
+ #else
+@@ -116,8 +123,7 @@
+         if (!app->gpu) fprintf(stderr, "cui: the %s renderer is unavailable\n", CUI__APP_GPU_NAME);
      }
--    bool want_gl = d->renderer != CUI_RENDERER_SOFTWARE && !cui__env_is("CUI_RENDERER", "software");
--    if (want_gl && cui__plat_gl_create(app, !d->no_vsync)) {
-+    if (cui__app_wants_gl(app) && cui__plat_gl_create(app, !d->no_vsync)) {
+ #endif
+-    bool want_gl = !app->gpu && !app->backdrop.software_presenter && d->renderer != CUI_RENDERER_SOFTWARE &&
+-                   !cui__env_is("CUI_RENDERER", "software");
++    bool want_gl = !app->gpu && !app->backdrop.software_presenter && cui__app_wants_gl(app);
+     if (want_gl && cui__plat_gl_create(app, !d->no_vsync)) {
          app->gl = cui_gl_create(cui__plat_gl_proc);
          /* OpenGL drawn on the CPU (a virtual machine, a remote session) costs several times
-          * what the software renderer does, as that one redraws only what changed. Where the
-@@ -86,7 +91,7 @@
+@@ -139,7 +145,7 @@
      if (app->gl) {
          cui_renderer_iface iface = cui_gl_iface(app->gl);
          cui_set_renderer(app->ui, &iface);
@@ -93,20 +93,10 @@
          if (d->renderer == CUI_RENDERER_OPENGL) fprintf(stderr, "cui: OpenGL unavailable, using the software renderer\n");
          cui__app_make_software(app);
      }
-@@ -117,6 +122,7 @@
-     if (app->in_frame) { cui_end_frame(app->ui); app->in_frame = false; }
-     /* release textures while the GL context still exists */
-     cui_set_renderer(app->ui, NULL);
-+    if (app->presenter.shutdown) app->presenter.shutdown(app->presenter.user);
-     if (app->gl) cui_gl_destroy(app->gl);
-     app->gl = NULL;
-     /* close the window before the UI context goes away: the OS may still
-@@ -136,6 +142,15 @@
- void cui_app_quit(cui_app *app) { app = cui__app_or_current(app); if (app) app->running = false; }
- bool cui_app_is_software(cui_app *app) { app = cui__app_or_current(app); return app && app->software; }
- void *cui_app_native_window(cui_app *app) { app = cui__app_or_current(app); return app ? cui__plat_native(app) : NULL; }
-+void *cui_app_native_display(cui_app *app) { app = cui__app_or_current(app); return app ? app->native_display : NULL; }
-+
+@@ -172,6 +178,14 @@
+     return app;
+ }
+ 
 +bool cui_app_set_presenter(cui_app *app, const cui_app_presenter *presenter) {
 +    if (!app || app->desc.renderer != CUI_RENDERER_EXTERNAL || app->in_frame ||
 +        app->presenter.present || !presenter || !presenter->present) return false;
@@ -114,27 +104,36 @@
 +    cui_set_renderer(app->ui, &presenter->renderer);
 +    return true;
 +}
- const char *cui_app_backend(cui_app *app) { (void)app; return cui__plat_name(); }
- 
- void cui_app_set_title(cui_app *app, const char *title) {
-@@ -186,7 +201,13 @@
-     const cui_draw_data *dd = cui_get_draw_data(app->ui);
++
+ cui_app *cui_app_create(const cui_app_desc *desc) {
+     return cui__app_create(desc, CUI_BACKDROP_NONE, 0, false);
+ }
+@@ -186,6 +200,7 @@
+     if (app->in_frame) { cui_end_frame(app->ui); app->in_frame = false; }
+     /* release textures while the GL context still exists */
+     cui_set_renderer(app->ui, NULL);
++    if (app->presenter.shutdown) app->presenter.shutdown(app->presenter.user);
+     if (app->gl) cui_gl_destroy(app->gl);
+     app->gl = NULL;
+ #if CUI__APP_GPU
+@@ -357,6 +372,14 @@
+     const cui_draw_data *dd = &frame;
      int w = dd->width_px, h = dd->height_px;
      if (w <= 0 || h <= 0) return;
--    if (app->gl) {
 +    if (app->desc.renderer == CUI_RENDERER_EXTERNAL) {
 +        if (!app->presenter.present) return;
 +        if (!app->presenter.present(app->presenter.user, dd)) {
 +            cui_request_redraw(app->ui);
 +            return;
 +        }
-+    } else if (app->gl) {
-         cui_gl_render(app->gl, dd, true);
-         cui__plat_gl_swap(app);
-     } else {
-@@ -315,6 +336,10 @@
-     if (app->in_frame) cui__app_render(app);
-     dd = cui_get_draw_data(app->ui);
++        app->force_present = false;
++    } else
+ #if CUI__APP_GPU
+     if (app->gpu) {
+ #if defined(__linux__)
+@@ -549,6 +572,10 @@
+     cui_draw_data frame = cui__app_draw_data(app);
+     dd = &frame;
      int w = dd->width_px, h = dd->height_px;
 +    if (app->desc.renderer == CUI_RENDERER_EXTERNAL) {
 +        return app->presenter.screenshot &&
@@ -145,25 +144,19 @@
          cui_gl_render(app->gl, dd, true);
 --- a/src/platform/cui_app_x11.c
 +++ b/src/platform/cui_app_x11.c
-@@ -217,13 +217,14 @@
-     setlocale(LC_CTYPE, "");
-     XInitThreads();
-     x->dpy = XOpenDisplay(NULL);
-+    app->native_display = x->dpy;
-     if (!x->dpy) { free(x); app->plat = NULL; return false; }
-     x->screen = DefaultScreen(x->dpy);
-     x->scale = cui__x11_dpi_scale(x->dpy);
+@@ -261,8 +261,7 @@
      Window root = RootWindow(x->dpy, x->screen);
      x->visual = DefaultVisual(x->dpy, x->screen);
      x->depth = DefaultDepth(x->dpy, x->screen);
 -    bool want_gl = app->desc.renderer != CUI_RENDERER_SOFTWARE && !(getenv("CUI_RENDERER") && strcmp(getenv("CUI_RENDERER"), "software") == 0);
-+    bool want_gl = cui__app_wants_gl(app);
-     if (want_gl && cui__x11_load_glx(x)) {
+-    if (want_gl && cui__x11_load_glx(x)) {
++    if (cui__app_wants_gl(app) && cui__x11_load_glx(x)) {
          PFN_glXChooseFBConfig choose = (PFN_glXChooseFBConfig)dlsym(x->libgl, "glXChooseFBConfig");
          PFN_glXGetVisualFromFBConfig getvis = (PFN_glXGetVisualFromFBConfig)dlsym(x->libgl, "glXGetVisualFromFBConfig");
+         if (choose && getvis) {
 --- a/src/platform/cui_app_sdl2.c
 +++ b/src/platform/cui_app_sdl2.c
-@@ -104,6 +104,5 @@
+@@ -109,8 +109,7 @@
      app->plat = s;
      Uint32 flags = SDL_WINDOW_ALLOW_HIGHDPI | SDL_WINDOW_HIDDEN;
      if (!app->desc.fixed_size) flags |= SDL_WINDOW_RESIZABLE;
@@ -171,7 +164,9 @@
 -    if (app->desc.renderer != CUI_RENDERER_SOFTWARE && !(env && strcmp(env, "software") == 0)) {
 +    if (cui__app_wants_gl(app)) {
          flags |= SDL_WINDOW_OPENGL;
-@@ -207,6 +206,16 @@
+         SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
+         SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
+@@ -212,6 +211,16 @@
      cui__sdl *s = cui__s(app);
      int ww, wh, dw, dh;
      SDL_GetWindowSize(s->win, &ww, &wh);

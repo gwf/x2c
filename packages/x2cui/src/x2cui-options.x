@@ -98,10 +98,20 @@ meta List x2cui_arguments(
     passed.push(x2cui_value(type, value));
   }
   while (at < args.len()) passed.push(args[at++]);
+  if (method == "tree_table_begin")
+    options = options.filter(%!(List row) => _key(row) != "events");
   if (record) passed.push(x2cui_record(types[ordinary], options));
   // A row a method has no record for stays, and the call reports it.
   else foreach (List row in options) passed.push(row);
   return passed.list_free();
+}
+
+/** Keeps tree table events in the caller's variable when requested. */
+meta List x2cui_end(List ui, String method, List options) {
+  List end = x2c_ident(method);
+  List call = $!( $ui.$end() );
+  List events = method == "tree_table_end" ? _option(options, "events") : NULL;
+  return events ? $!( $events = $call ) : call;
 }
 
 /** Returns the call of the `Ui` method `method` on `ui` with the
@@ -149,14 +159,29 @@ meta List x2cui_value(Type type, List value) {
   return type ~= %("cui_color") ? _cui_call("CUI_RGB", value) : value;
 }
 
+// Keep the field and its capacity together and evaluate the caller once.
+macro Expression $x2cui.edit_label(Expr $opts, Expr $edit)
+    using $field, $link => ({
+  typeof($edit) $field = $edit;
+  typeof($opts) $link = $opts;
+  $link.label_edit = $field.buffer;
+  $link.label_cap = $field.capacity;
+  $link;
+});
+
 /** Returns the designated initializer of the record `record` that sets
     each `name: value` row of `options`. A field that points to an array
     and is followed by its count, as `parts` and `part_count` are, gets
     the count of the array when `options` leave the count out.
 */
 meta List x2cui_record(Type record, List options) {
+  List edit = record ~= %("cui_board_link_opts")
+    ? _option(options, "label_edit") : NULL;
+  if (edit)
+    options = options.filter(%!(List row) => _key(row) != "label_edit");
   List initializers = _initializers(record, options, NULL);
-  return $!( ($record){ @initializers } );
+  List opts = $!( ($record){ @initializers } );
+  return edit ? Macro_apply($x2cui.edit_label, %($opts $edit)) : opts;
 }
 
 /** Returns the CUI record `record`, a type name such as `cui_reaction`,
@@ -197,13 +222,13 @@ meta List x2cui_push_key(List ui, List position, List options) {
     record's `width` field, as `x2cui_value` lowers it: pixels, `fill`,
     `fit`, or `grow(w)` for a `cui_size`, and a number of points for a
     `float`. `right(w)` and `center(w)` align the column, and
-    `unsorted(w)` keeps it from being sorted; every other column is
-    sortable.
+    `unsorted(w)` keeps it from being sorted. `descending_first(w)`
+    starts a sortable column high to low.
 */
 meta List x2cui_columns(String record, List options) {
   List width = Type.fields(%($record)).find(%!(List f) => f.car() == "width");
   return _columns(options).map(
-    %!(List entry) => _column_of(entry[1], entry[2], width[1], "LEFT", 1));
+    %!(List entry) => _column_of(entry[1], entry[2], width[1], "LEFT", 1, 0));
 }
 
 /** Returns the option record of the `Ui` method `method` on `ui`, the
@@ -353,21 +378,24 @@ meta static List _columns(List options) {
 }
 
 /* One column: its title, its width of type `size`, and its alignment and
-   sorting. `right(w)`, `center(w)`, and `unsorted(w)` wrap a width; they
-   nest. */
+   sorting. Width modifiers may nest. */
 meta static List _column_of(
-  List title, List width, Type size, String align, int sortable) {
+  List title, List width, Type size, String align, int sortable, int desc) {
   match (width) {
     case %(expr ? (call (expr ? (ident (binding ? "right"))) (args ?w))):
-      return _column_of(title, w, size, "RIGHT", sortable);
+      return _column_of(title, w, size, "RIGHT", sortable, desc);
     case %(expr ? (call (expr ? (ident (binding ? "center"))) (args ?w))):
-      return _column_of(title, w, size, "CENTER", sortable);
+      return _column_of(title, w, size, "CENTER", sortable, desc);
     case %(expr ? (call (expr ? (ident (binding ? "unsorted"))) (args ?w))):
-      return _column_of(title, w, size, align, 0);
+      return _column_of(title, w, size, align, 0, desc);
+    case %(expr ? (call (expr ? (ident (binding ? "descending_first")))
+                        (args ?w))):
+      return _column_of(title, w, size, align, sortable, 1);
   }
   List lowered = x2cui_value(size, width);
   List aligned = _free_name(%"CUI_TEXT_$align");
-  return $!( { $title, $lowered, $aligned, $sortable } );
+  return $!( {
+    $title, $lowered, $aligned, $sortable, .descending_first = $desc } );
 }
 
 // values

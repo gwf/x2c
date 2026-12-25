@@ -53,6 +53,15 @@ void page_buttons(Ui ui) {
     ui.button("Selected", variant: ghost, selected: true,
                           icon: check);
   }
+  section(ui, "Click timing", "Hold each button to compare when it fires.");
+  ui.card ()
+  ui.row (gap: 12, wrap: true) {
+    static int clicks;
+    ui.click_on_press (true)
+      if (ui.button("On press", icon: plus)) clicks++;
+    if (ui.button("On release", icon: plus)) clicks++;
+    ui.text(%"$clicks clicks");
+  }
   section(ui, "Groups, copy and hold to confirm",
           "Hold the button until it fills to confirm a destructive action.");
   ui.card ()

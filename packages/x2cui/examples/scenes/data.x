@@ -76,6 +76,23 @@ static void scene_table(Ui ui) {
   }
 }
 
+static void scene_table_group_row(Ui ui) {
+  static bool open = true;
+  ui.table ("contributors", columns: {"Name": unsorted(fill),
+                                      "Commits": right(unsorted(120))}) {
+    ui.table_group_row(open);
+    ui.cell_text("Contributors");
+    ui.cell_text("6 people");
+    if (open) foreach (List person in people) {
+      (String name, String team, int commits, double score) = person;
+      ui.table_row (row) {
+        ui.cell_text(name);
+        ui.cell_text(%"$commits");
+      }
+    }
+  }
+}
+
 static void scene_data_grid(Ui ui) {
   static bool selected[6] = { false, true, true };
   static cui_table_sort sort = { 2, true };
@@ -102,6 +119,7 @@ static Scene data_scenes[] = {
   { "line_chart", scene_line_chart },
   { "bar_chart", scene_bar_chart },
   { "table", scene_table },
+  { "table_group_row", scene_table_group_row },
   { "data_grid_begin", scene_data_grid },
 };
 

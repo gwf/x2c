@@ -417,6 +417,10 @@ static void scene_tree_table(Ui ui) {
       ui.grid_cell_text(size);
       ui.grid_cell_text(kind);
     }
+  ui.tree_table_menu ("files", node) {
+    (String name, String size, String kind) = tree_files[node];
+    if (ui.menu_item("Show details")) ui.toast(name, description: kind);
+  }
 }
 
 static Scene devtools_scenes[] = {
@@ -438,6 +442,7 @@ static Scene devtools_scenes[] = {
   { "trace_view", scene_trace_view },
   { "waterfall", scene_waterfall },
   { "tree_table_begin", scene_tree_table },
+  { "tree_table_menu", scene_tree_table },
 };
 
 Family devtools_family(void) {

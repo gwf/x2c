@@ -2,8 +2,6 @@
    where GTK 3 or its display is unavailable. */
 #if defined(__linux__) && !defined(__EMSCRIPTEN__)
 #include "x2cui-menu-platform.h"
-#include <X11/Xlib.h>
-#include <X11/Xutil.h>
 #include <dlfcn.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -12,6 +10,7 @@
 /* GObject registers GTK types for the process lifetime. Keep the library
    loaded after the first About dialog and resolve only these stable GTK 3 APIs. */
 bool x2cui_native_about(x2cui_app_menu *menu) {
+    if (strcmp(cui_app_backend(menu->app), "x11") != 0) return false;
     static void *gtk;
     if (!gtk) gtk = dlopen("libgtk-3.so.0", RTLD_LAZY | RTLD_LOCAL);
     if (!gtk) return false;
@@ -25,10 +24,12 @@ bool x2cui_native_about(x2cui_app_menu *menu) {
     GTK(void *, gtk_widget_get_window, (void *));
     GTK(unsigned long, gdk_x11_window_get_type, (void));
     GTK(int, g_type_check_instance_is_a, (void *, unsigned long));
-    GTK(Window, gdk_x11_window_get_xid, (void *));
+    GTK(unsigned long, gdk_x11_window_get_xid, (void *));
     GTK(void *, gdk_window_get_display, (void *));
     GTK(void, gdk_display_flush, (void *));
-    GTK(Display *, gdk_x11_display_get_xdisplay, (void *));
+    GTK(void *, gdk_x11_display_get_xdisplay, (void *));
+    GTK(int, XSetTransientForHint, (void *, unsigned long, unsigned long));
+    GTK(int, XFlush, (void *));
     GTK(int, gtk_dialog_run, (void *));
     GTK(void, gtk_widget_destroy, (void *));
 #undef GTK
@@ -48,12 +49,13 @@ bool x2cui_native_about(x2cui_app_menu *menu) {
     gtk_widget_realize(dialog);
     void *window = gtk_widget_get_window(dialog);
     void *gtk_display = gdk_window_get_display(window);
-    if (cui_app_native_display(menu->app) && gdk_x11_window_get_type &&
+    if (XSetTransientForHint && XFlush && cui_app_native_display(menu->app) &&
+        gdk_x11_window_get_type &&
         gdk_x11_display_get_xdisplay && gdk_x11_window_get_xid &&
         g_type_check_instance_is_a(window, gdk_x11_window_get_type())) {
-        Display *display = gdk_x11_display_get_xdisplay(gtk_display);
+        void *display = gdk_x11_display_get_xdisplay(gtk_display);
         XSetTransientForHint(display, gdk_x11_window_get_xid(window),
-            (Window)(uintptr_t)cui_app_native_window(menu->app));
+            (unsigned long)(uintptr_t)cui_app_native_window(menu->app));
         XFlush(display);
     }
     gtk_dialog_run(dialog);

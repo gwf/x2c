@@ -124,6 +124,22 @@ int main(void) {
     for (int i = 0; i < 8; i++) frame(ui, 0.1f);
     assert(cui_get_draw_data(ui)->vertex_count > cold_vertices);
     cui_set_tooltips_enabled(ui, false);
+    /* Keep a complete character on the boundary, or omit all of it. A
+     * stable truncated hint read before submission must let the app sleep. */
+    char label[257], shown[256];
+    memset(label, 'A', 254);
+    strcpy(label + 254, "\xc3\xa9");
+    button_help = label;
+    for (int i = 0; i < 10; i++) footer_frame(ui, true, shown);
+    assert(strlen(shown) == 254 && !memcmp(shown, label, 254));
+    assert(!cui_needs_redraw(ui));
+    strcpy(label + 253, "\xc3\xa9");
+    footer_frame(ui, true, shown);
+    assert(cui_needs_redraw(ui));
+    footer_frame(ui, true, shown);
+    assert(!strcmp(shown, label));
+    assert(!cui_needs_redraw(ui));
+
     removed_help(ui, true, NULL);
     removed_help(ui, false, NULL);
     removed_help(ui, true, "");

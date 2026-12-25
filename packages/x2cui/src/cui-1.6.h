@@ -1,13 +1,13 @@
-#ifndef X2C_CUI_1_4_H
-#define X2C_CUI_1_4_H
+#ifndef X2C_CUI_1_6_H
+#define X2C_CUI_1_6_H
 
 #include <cui/cui.h>
 #include <cui/cui_app.h>
 #include <cui/cui_render.h>
 #include <cui/cui_icons.h>
 
-#if CUI_VERSION_MAJOR != 1 || CUI_VERSION_MINOR != 4
-#error "the x2c CUI client requires CUI 1.4"
+#if CUI_VERSION_MAJOR != 1 || CUI_VERSION_MINOR != 6
+#error "the x2c CUI client requires CUI 1.6"
 #endif
 
 /* A build with X2C_IDE_PARAMETERS, such as wasm/ui/toolchain.mjs with

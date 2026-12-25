@@ -262,7 +262,7 @@ static void cards_draw_the_child_their_option_names(void) {
   EXPECT_STR_EQ((String) second[2], "Here");
 }
 
-typedef struct Seen { Ui ui; int nodes; cui_id button, row, text; } Seen;
+typedef struct Seen { int nodes; cui_id button, row, text, bar; } Seen;
 
 static void see(void *user, List node, List parent, cui_id id) {
   Seen *seen = user;
@@ -271,6 +271,14 @@ static void see(void *user, List node, List parent, cui_id id) {
   if (node[0] == <button>) seen.button = id;
   if (node[0] == <row>) seen.row = id;
   if (node[0] == <text>) seen.text = id;
+  if (node[0] == <title-bar>) seen.bar = id;
+}
+
+static Seen *watch(Lisp lisp, View view) {
+  Seen *seen = NULL;
+  auto (lisp.storage()) seen = xcalloc(1, sizeof *seen);
+  view.on_draw(see, seen);
+  return seen;
 }
 
 static void a_watcher_learns_each_node_and_its_id(void) {
@@ -279,8 +287,7 @@ static void a_watcher_learns_each_node_and_its_id(void) {
   View view = start(lisp, %"
     (def ui '(column ((pad 20)) (row () (text () \"a\")
                                         (button ((width 120)) \"Add\"))))");
-  Seen seen = { .ui = screen.ui() };
-  view.on_draw(see, &seen);
+  Seen *seen = watch(lisp, view);
   frame(screen, view);
   EXPECT_INT_EQ(seen.nodes, 4);
   frame(screen, view);
@@ -302,13 +309,37 @@ static void a_watched_block_with_no_children_has_a_size(void) {
   Lisp lisp = auto Lisp.new();
   Offscreen screen = auto Offscreen.open(320, 200);
   View view = start(lisp, "(def ui '(column ((pad 20)) (row ())))");
-  Seen seen = { .ui = screen.ui() };
-  view.on_draw(see, &seen);
+  Seen *seen = watch(lisp, view);
   frame(screen, view);
   frame(screen, view);
   cui_rect row = screen.ui().get_rect(seen.row);
   EXPECT_TRUE(row.w >= 72);
   EXPECT_INT_EQ((int) row.h, 32);
+}
+
+static void tabs_accept_badges_and_keep_each_label_in_bounds(void) {
+  Lisp lisp = auto Lisp.new();
+  Offscreen screen = auto Offscreen.open(440, 240);
+  View view = start(lisp, %"
+    (def pages '(\"One\" \"Two\"))
+    (def badges '(\"3\" \"\"))
+    (def ui '(column ()
+               (title-bar ((title \"Tasks\")) \"bar\" (label () \"Saved\"))
+               (tabs ((bind tab) (size lg) (badges (eval badges)))
+                     \"pages\" (eval pages))
+               (metric ((color 255)) \"Remaining\" \"3\")))");
+  Seen *seen = watch(lisp, view);
+  frame(screen, view);
+  EXPECT_TRUE(screen.commands() > 0);
+  EXPECT_TRUE(seen.bar && screen.ui().get_rect(seen.bar).w > 0);
+
+  lisp.eval_string("(def badges '(\"3\"))");
+  bool caught = false;
+  screen.begin();
+  try view.draw(screen.ui());
+  catch %(bad-arg *detail): caught = true;
+  screen.end();
+  EXPECT_TRUE(caught);
 }
 
 static void the_component_table_describes_each_component(void) {
@@ -380,6 +411,7 @@ int main(void) {
   $test.run(a_watcher_learns_each_node_and_its_id);
   $test.run(a_watched_block_with_no_children_has_a_size);
   $test.run(the_component_table_describes_each_component);
+  $test.run(tabs_accept_badges_and_keep_each_label_in_bounds);
   $test.run(grid_and_stack_draw_and_go_changes_cards);
   $test.run(view_handles_messages_after_its_root_passes);
   return TestHarness_finish();

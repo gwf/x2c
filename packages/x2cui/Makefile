@@ -1,5 +1,6 @@
 PACKAGE := x2cui
 DEPENDENCY_PREFIX_VAR := CUI_PREFIX
+include profiles.mk
 include ../package.mk
 
 CUI_INCLUDE := $(CUI_PREFIX)/include
@@ -10,25 +11,16 @@ $(PACKAGE_ARCHIVE) $(PACKAGE_MODULE): builds/x2cui-exit-cocoa.o builds/x2cui-men
 builds/x2cui-menu-cocoa.o: src/x2cui-menu-cocoa.m src/x2cui-menu-platform.h | builds $(DEPENDENCY_PREREQUISITE)
 	$(CC) $(CFLAGS) -I$(CUI_INCLUDE) -O2 -fobjc-arc -c $< -o $@
 
-builds/x2cui-exit-cocoa.o: src/x2cui-exit-cocoa.m src/x2cui-exit-platform.h | builds
-	$(CC) $(CFLAGS) -O2 -fobjc-arc -c $< -o $@
+builds/x2cui-exit-cocoa.o: src/x2cui-exit-cocoa.m src/x2cui-exit-platform.h | builds $(DEPENDENCY_PREREQUISITE)
+	$(CC) $(CFLAGS) -I$(CUI_INCLUDE) -O2 -fobjc-arc -c $< -o $@
 endif
 
 # --c-include-dir is a C-compiler flag. x2c's own collection needs -I to read
 # CUI's headers, which declare every type the package's methods take.
 PACKAGE_X_FLAGS += -I $(CUI_INCLUDE)
 PACKAGE_C_FLAGS := --c-include-dir src --c-include-dir examples --c-include-dir $(CUI_INCLUDE)
-# CUI's window layer is X11 on Linux, as dependency.json builds it, and
-# Cocoa over OpenGL on macOS.
-PACKAGE_LINK := --x-include-dir $(CUI_INCLUDE) $(CUI_PREFIX)/lib/libcui.a
-ifeq ($(shell uname -s),Linux)
-PACKAGE_LINK += -lX11 -ldl -lm -lpthread
-HOVER_LINK := -lX11 -ldl -lm -lpthread
-else
-PACKAGE_LINK += -Wl,-framework,Cocoa -Wl,-framework,QuartzCore \
-	-Wl,-framework,OpenGL
-HOVER_LINK := -framework Cocoa -framework QuartzCore -framework OpenGL
-endif
+PACKAGE_LINK := --x-include-dir $(CUI_INCLUDE) $(CUI_PREFIX)/lib/libcui.a $(CUI_SYSTEM_LIBS)
+HOVER_LINK := $(CUI_SYSTEM_LIBS)
 
 # Each example with files of its own keeps them in a directory beside it.
 PACKAGE_X_FLAGS += --x-include-dir examples
@@ -209,18 +201,26 @@ builds/check-menu: tests/menu.x $(MENU_TEST_NATIVE) $(PACKAGE_CONSUMER_DEPS) | b
 	$(X2C) build --output $@ --build-dir builds/check-menu-build \
 	  $(PACKAGE_X_FLAGS) $(PACKAGE_C_FLAGS) $< $(MENU_TEST_NATIVE)
 
-# Native hidden-window checks are optional and need a WindowServer connection.
-ifeq ($(shell uname -s),Darwin)
+# Native hidden-window checks require a WindowServer or an X server.
 .PHONY: check-exit
 check-exit: builds/check-exit
 	./builds/check-exit
 
+ifeq ($(shell uname -s),Darwin)
 builds/exit-cocoa.o: tests/exit-cocoa.m | builds $(DEPENDENCY_PREREQUISITE)
 	$(CC) $(CFLAGS) -O2 -fobjc-arc -I $(CUI_INCLUDE) -c $< -o $@
 
 builds/check-exit: tests/exit.x builds/exit-cocoa.o $(PACKAGE_CONSUMER_DEPS) | builds
 	$(X2C) build --output $@ --build-dir builds/check-exit-build \
 	  $(PACKAGE_X_FLAGS) $(PACKAGE_C_FLAGS) $< builds/exit-cocoa.o
+else ifeq ($(filter -lX11,$(CUI_SYSTEM_LIBS)),-lX11)
+builds/check-exit: tests/exit-x11.x tests/exit-x11.c $(PACKAGE_CONSUMER_DEPS) | builds
+	$(X2C) build --output $@ --build-dir builds/check-exit-build \
+	  $(PACKAGE_X_FLAGS) $(PACKAGE_C_FLAGS) $< tests/exit-x11.c
+else
+builds/check-exit: package-build-force
+	@echo "check-exit needs the X11 or Cocoa profile" >&2
+	@exit 1
 endif
 
 .PHONY: web-exit

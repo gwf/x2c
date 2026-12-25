@@ -39,6 +39,18 @@ macro Decorator $Ui.disabled(Stmt $body, Expr $ui, Expr $disabled) {
   }
 }
 
+/** Overrides click timing for this block. Passing false restores the
+    usual click on release even inside a click-on-press scope.
+*/
+macro Decorator $Ui.click_on_press(Stmt $body, Expr $ui, Expr $enabled) {
+  {
+    typeof($ui) ui = $ui;
+    cui_push_click_on_press(ui, $enabled);
+    defer cui_pop_click_on_press(ui);
+    $body
+  }
+}
+
 /* The template of a block whose end call reports a result, as a card
    stack and a swipe item do. The form declares `$result`, of type
    `$kind`, before the block, and stores the end call's result in it, so

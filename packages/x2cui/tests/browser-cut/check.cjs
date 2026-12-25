@@ -95,7 +95,9 @@ async function main() {
   const server = http.createServer(serve);
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   try {
-    const browser = await chromium.launch({ channel: 'chrome' });
+    const browser = await chromium.launch(process.env.LAB_CHROMIUM
+      ? { executablePath: process.env.LAB_CHROMIUM, args: ['--enable-unsafe-swiftshader'] }
+      : { channel: 'chrome' });
     try {
       for (const method of ['keyboard', 'menu']) {
         for (const denied of [false, true]) {

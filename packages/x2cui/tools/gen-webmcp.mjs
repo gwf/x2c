@@ -1,11 +1,29 @@
 // CUI's grid rows and cells have implicit ends. Keep the borrowed model
 // pointers in the guest, only between matching begin/end calls.
 const hierarchy = {
+  board_begin: ['board','graph',`
+    if (r) {
+      float low=a3 && a3->min_zoom>0?a3->min_zoom:0.1f;
+      float high=a3 && a3->max_zoom>=low?a3->max_zoom:(low>4?low:4);
+      ide_view(u,"board:graph",a1?a1:"board",a2,low,high,a3 && a3->read_only);
+    }`],
+  board_item_begin: ['board_item','graph',`
+    if (r) {
+      float xy[]={a2->x,a2->y};
+      if (ide_action(u,"board_item:graph","item",0,0,xy,a1,cui_board_selected(u,a1),
+                     a3 && a3->locked,0,0,0)) { a2->x=xy[0]; a2->y=xy[1]; }
+    }`],
+  board_link: ['board_link','link',`
+    const char *label=a4?(a4->label_edit?a4->label_edit:a4->label):0;
+    ide_action(u,"board_link:graph","link",label,0,0,a1,a2,a3,0,r,0);`],
+  table_group_row: ['table_group_row','bool',`
+    if (ide_action(u,"table_group_row:bool","group",0,!a1 || (a2 && a2->disabled),
+                   a1,0,0,0,0,0,0)) r=1;`],
   node_editor_begin: ['node_editor','graph',`
     if (r) {
       float low=a3 && a3->min_zoom>0?a3->min_zoom:0.25f;
       float high=a3 && a3->max_zoom>low?a3->max_zoom:(low>2?low:2);
-      ide_view(u,"node_editor:graph",a1?a1:"node-editor",a2,low,high);
+      ide_view(u,"node_editor:graph",a1?a1:"node-editor",a2,low,high,0);
     }`],
   node_begin: ['node','graph',`
     if (a2 && a3) {
@@ -31,7 +49,7 @@ const hierarchy = {
     if (a2) {
       const float *steps=a3 && a3->step_count>0?a3->steps:0;
       float zoom=a2->zoom;
-      if (ide_view(u,"canvas_controls:graph",a1,a2,steps?steps[0]:0.25f,steps?steps[a3->step_count-1]:4)
+      if (ide_view(u,"canvas_controls:graph",a1,a2,steps?steps[0]:0.25f,steps?steps[a3->step_count-1]:4,0)
           && zoom!=a2->zoom) r|=CUI_CANVAS_ZOOMED;
     }`],
 
@@ -208,6 +226,8 @@ function sequence(role) {
 const overlays = {
   menu: ['0x3E40u','0'],
   context_menu: ['0xC7Cu','0'],
+  board_menu: ['0xB3E9Au','0'],
+  tree_table_menu: ['0x3E7Eu','0'],
   user_menu: ['0x05E4u ^ 0x3E40u','0'],
   menu_bar_menu: ['0x3E40B4u','a2 && a2->disabled'],
   popover: ['0','0'],
@@ -216,11 +236,13 @@ const overlays = {
 };
 function overlay(role) {
   const modal=role==='dialog' || role==='sheet';
+  // Target-dependent menus only have a valid item after CUI opens them.
+  const targeted=role==='board_menu' || role==='tree_table_menu';
   const [salt,disabled]=overlays[role];
   const opts=role==='dialog'?'a3 && a3->persistent, a3 && a3->no_close_button':'0,0';
   const description=modal?'a3?a3->description:0':'0';
   return `
-    if (${modal || role==='popover'?'r':'1'}) {
+    if (${modal || targeted || role==='popover'?'r':'1'}) {
       cui_rect rect=cui_last_rect(u);
       int op=__ide_widget("${role}:overlay",trigger,a1,r,trigger_disabled || (${disabled}),
         &rect,${modal?'a2 && *a2':'r && !cui_is_disabled(u)'},${opts},${description},${role==='menu_bar_menu'?'cui_last_hovered(u)':'0'},0);

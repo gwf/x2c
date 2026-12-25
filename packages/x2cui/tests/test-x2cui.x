@@ -63,20 +63,40 @@ static void click(Offscreen screen, Form &form, cui_rect target) {
 static void offscreen_draws_and_writes_a_png(void) {
   Form form = { .name = TextField.new(32) };
   Offscreen screen = auto Offscreen.open(320, 240);
+  screen.set_threads(2);
+  screen.set_incremental(true);
   frame(screen, form);
   EXPECT_TRUE(screen.commands() > 0);
+  int x, y, width, height;
+  EXPECT_TRUE(screen.last_damage(x, y, width, height));
+  EXPECT_TRUE(x == 0 && y == 0 && width == 320 && height == 240);
+  // Let layout settle before checking a pair of unchanged frames.
+  for (int i = 0; i < 4; ++i) frame(screen, form);
+  EXPECT_TRUE(!screen.last_damage(x, y, width, height));
+  screen.set_incremental(false);
+  frame(screen, form);
+  EXPECT_TRUE(screen.last_damage(x, y, width, height));
 
   Path directory = Path.temp_dir();
   Path image = directory.join("form.png");
   screen.write_png(image);
-  unsigned char head[8] = { 0 };
-  FILE *file = fopen(image, "rb");
+  File file = fopen(image, "rb");
   EXPECT_NOT_NULL(file);
   if (file) {
-    EXPECT_INT_EQ(fread(head, 1, sizeof head, file), 8);
-    fclose(file);
+    defer file.close();
+    Block png = auto Block.new(1);
+    EXPECT_TRUE(file.read_into(png) == <data>);
+    EXPECT_TRUE(png.len() >= 8 && !memcmp(png.bytes, "\x89PNG\r\n\x1a\n", 8));
+    int w = 0, h = 0;
+    Ui ui = screen.ui();
+    cui_texture texture = ui.image_load_memory(png.bytes, w, h);
+    EXPECT_TRUE(texture != 0);
+    if (texture) ui.image_destroy(texture);
+    EXPECT_INT_EQ(w, 320);
+    EXPECT_INT_EQ(h, 240);
+    png.clear();
+    EXPECT_TRUE(ui.image_load_memory(png.bytes, w, h) == 0);
   }
-  EXPECT_INT_EQ(memcmp(head, "\x89PNG\r\n\x1a\n", 8), 0);
   directory.remove_tree();
 }
 

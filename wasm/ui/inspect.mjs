@@ -271,7 +271,9 @@ export function inspectUI(env, memory, wake) {
     graphStart=undefined;
   }
   function graph(node,key,address,a,b,c,count) {
-    const {role}=node, editor=parents.findLast(n=>n.role==='node_editor');
+    const {role}=node;
+    const board=role==='board_item' || role==='board_link';
+    const editor=parents.findLast(n=>n.role===(board?'board':'node_editor'));
     const event=graphEvents.includes(role);
     if (event) {
       if (!editor || node.disabled || nodes.length<=graphStart) return 0;
@@ -282,23 +284,25 @@ export function inspectUI(env, memory, wake) {
       if (role==='canvas') {
         node.width=a; node.height=b;
         if (a>0 && b>0) node.actions=['click_at'];
-      } else if (role==='node_editor' || role==='canvas_controls') {
+      } else if (role==='node_editor' || role==='board' || role==='canvas_controls') {
         node.minZoom=a; node.maxZoom=b;
+        if (role==='board') node.readOnly=!!c;
         if (role==='node_editor') graphStart=nodes.length+1;
       } else {
         if (!editor) return 0;
         node.editor=editor.id;
         node.id=editor.id+'/'+role+':'+a;
-        if (role==='node') Object.assign(node,{nodeId:a,selected:!!b});
-        else if (role==='node_link') Object.assign(node,{linkId:a,from:b,to:c,selected:!!count});
+        if (role==='board_item') Object.assign(node,{itemId:a,selected:!!b,locked:!!c || editor.readOnly});
+        else if (role==='node') Object.assign(node,{nodeId:a,selected:!!b});
+        else if (role==='node_link' || role==='board_link') Object.assign(node,{linkId:a,from:b,to:c,selected:!!count});
         else Object.assign(node,{pinId:a,pinType:b});
       }
       if (address && role!=='canvas') {
         node.type='vector';
-        node.value=Array.from(new Float32Array(memory(),Number(address),role==='node'?2:3));
-        node.actions=['set_value'];
+        node.value=Array.from(new Float32Array(memory(),Number(address),role==='node' || role==='board_item'?2:3));
+        node.actions=node.locked?[]:['set_value'];
       }
-      add(node,role==='node_editor' || role==='node');
+      add(node,['node_editor','node','board','board_item'].includes(role));
     }
     if (!command || command.done || command.frame || !command.active() || command.id!==node.id ||
         command.action!==(event?role:role==='canvas'?'click_at':'set_value') ||
@@ -537,7 +541,7 @@ export function inspectUI(env, memory, wake) {
         node.closeButton=!c;
         if (node.open && !(b && c)) node.actions=['dismiss'];
       } else if (node.open) node.actions=['dismiss'];
-      else if (!['popover','dialog','sheet'].includes(role)) {
+      else if (!['popover','dialog','sheet','board_menu','tree_table_menu'].includes(role)) {
         node.actions=['open'];
         if (role==='menu_bar_menu') clickTarget(node,address,count);
       }
@@ -606,9 +610,13 @@ export function inspectUI(env, memory, wake) {
     }
     return {error:'Click unconfirmed. Inspect again.'};
   }
+  // Table rows end implicitly at the next row or table end. Group indexes
+  // stay stable when expanding a group changes the number of data rows.
+  const tableGroups = new WeakMap();
+  const tableRow = role => role==='table_row' || role==='table_group_row';
   env.__ide_widget = (rolePtr,key,labelPtr,scope,disabled,address,min,max,step,items,count,cap) => {
     const [role,kind] = string(rolePtr).split(':');
-    if (parent()?.role === 'table_row' && (role === 'table_row' || role === 'table')) parents.pop();
+    if (tableRow(parent()?.role) && (tableRow(role) || role === 'table')) parents.pop();
     if (scope<0 && (role==='data_grid' || role==='tree_table')) {
       const grid=grids.pop();
       if (grid) closeRow(grid);
@@ -634,6 +642,11 @@ export function inspectUI(env, memory, wake) {
       return hierarchy(node,kind,key,scope,address,min,max,step,count,cap);
     if (!key) { add(node,scope === 1); return 0; }
     node.id = node.role+':'+(key>>>0).toString(16);
+    if (role==='table_group_row' && parent()) {
+      const index=tableGroups.get(parent()) ?? 0;
+      tableGroups.set(parent(),index+1);
+      node.id=parent().id+'/group/'+index;
+    }
     const list = role === 'item' || role === 'table_row';
     const data = new DataView(memory()), p = Number(address);
     if (list) node.selected = !!data.getUint8(p);
@@ -686,7 +699,7 @@ export function inspectUI(env, memory, wake) {
       else Object.assign(node,{type:'bool',value:!!data.getUint8(p)});
     }
     if (role==='histogram_slider') { node.data=plot; plot=undefined; }
-    add(node,list || kind==='offset');
+    add(node,list || role==='table_group_row' || kind==='offset');
     if (!command || command.frame || command.done || node.id !== command.id ||
         !command.active() || !allowed(node,command.action,command.value)) return 0;
     let value = command.value;

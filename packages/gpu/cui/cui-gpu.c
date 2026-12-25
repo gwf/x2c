@@ -217,7 +217,10 @@ void gpu_cui_draw(GpuCui *cui, const cui_draw_data *data, bool over_scene) {
     color.loadOp = over_scene ? WGPULoadOp_Load : WGPULoadOp_Clear;
     color.storeOp = WGPUStoreOp_Store;
     cui_color clear = data->clear_color;
-    color.clearValue = (WGPUColor){ clear.r / 255.0, clear.g / 255.0, clear.b / 255.0, 1 };
+    /* CUI surfaces store premultiplied color, including the clear. */
+    double alpha = clear.a / 255.0;
+    color.clearValue = (WGPUColor){ clear.r * alpha / 255.0, clear.g * alpha / 255.0,
+                                   clear.b * alpha / 255.0, alpha };
     WGPURenderPassDescriptor desc = WGPU_RENDER_PASS_DESCRIPTOR_INIT;
     desc.colorAttachmentCount = 1;
     desc.colorAttachments = &color;

@@ -167,11 +167,12 @@ macro Unit $x2cui.method(Name $target) { @x2cui_method($target) }
 meta static List _scopes = %("node_content" "dockspace" "box" "row" "column"
   "card" "scroll" "split" "dialog_footer" "button_group" "reorder_item"
   "spotlight" "dock" "carousel" "carousel_slide" "card_stack_item"
-  "skeleton_group" "veil" "toolbar_group"
+  "skeleton_group" "veil" "toolbar_group" "title_bar"
   "menu_bar" "toolbar" "status_bar" "virtual_list" "node" "tree_table");
 meta static List _openings = %("dock_panel" "popover" "menu" "context_menu"
   "dialog" "sheet" "accordion" "reasoning" "hover_card" "expandable_card"
-  "user_menu" "menu_bar_menu" "inspector" "tree" "node_editor");
+  "user_menu" "menu_bar_menu" "inspector" "tree" "node_editor"
+  "board" "board_item" "board_menu" "tree_table_menu");
 
 /** Returns the begin call of a block, `ui.NAME_begin(...)` with the
     arguments `x2cui_arguments` returns, as a test that is true while the
@@ -202,7 +203,7 @@ macro Unit $x2cui.block(Name $block, Name $end, Literal @pairs) {
     {
       typeof($ui) ui = $ui;
       if ($x2cui_begin(ui, $block, $pairs, $options, @args)) {
-        defer ui.$end();
+        defer $x2cui_end(ui, $end, $options);
         $body
       }
     }

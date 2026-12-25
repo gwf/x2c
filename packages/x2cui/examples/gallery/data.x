@@ -143,6 +143,37 @@ static void draw_invoice(Ui ui, int i) {
   }
 }
 
+static void draw_groups(Ui ui) {
+  static bool open[] = { true, true };
+  section(ui, "Grouped invoices", "Click a month to fold its rows.");
+  bool jump = ui.button("Go to last invoice", size: sm,
+                        disabled: !open[0] && !open[1]);
+  ui.table ("months", columns: {"Invoice": unsorted(fill),
+                                "Amount": right(unsorted(100)),
+                                "Status": unsorted(80)},
+            height: 240, striped: true, compact: true) {
+    int row_index = 0;
+    for (int month = 0; month < 2; month++) {
+      ui.table_group_row(open[month]);
+      ui.cell_text(month ? "November" : "December");
+      ui.cell_text(%"$(invoices.len()) invoices");
+      ui.cell_text("");
+      if (!open[month]) continue;
+      int number = 10000 - month * invoices.len();
+      foreach (List bill in invoices) {
+        (String amount, String status) = bill;
+        ui.table_row (row) {
+          ui.cell_text(String.format("2026-%05d", number--));
+          ui.cell_text(amount);
+          ui.cell_text(status);
+        }
+        row_index++;
+      }
+    }
+    if (jump) ui.table_reveal_row(row_index - 1);
+  }
+}
+
 static void draw_invoices(Ui ui) {
   section(ui, "Virtual list", "Ten thousand rows. Only the visible ones are "
                               "built.");
@@ -159,6 +190,7 @@ void page_data(Ui ui) {
     ui.column (gap: 12) draw_files(ui);
     ui.column (gap: 12) draw_meetings(ui);
   }
+  draw_groups(ui);
   draw_tasks(ui);
   draw_questions(ui);
   draw_invoices(ui);

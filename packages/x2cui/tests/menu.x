@@ -54,6 +54,8 @@ int main(void) {
   assert(menu_test_items("Menu Test", true));
   assert(!menu_test_check_updates(false));
 #endif
+  // Finish the menu dismissal before testing a separate context menu.
+  cui_set_reduced_motion(ui, true);
   check_in_window_updates(app, ui);
   field_frame(menu, ui, text, false);
   field_frame(menu, ui, text, false);

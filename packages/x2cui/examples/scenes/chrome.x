@@ -206,6 +206,20 @@ static void scene_menu_bar(Ui ui) {
   }
 }
 
+static void scene_title_bar(Ui ui) {
+  ui.title_bar ("title", icon: notebook_pen, title: "Notes") {
+    ui.spacer();
+    ui.icon_button(settings, size: sm, tooltip: "Settings");
+  }
+}
+
+static void scene_click_on_press(Ui ui) {
+  static int count;
+  ui.click_on_press (true)
+    if (ui.button("Count on press", icon: plus)) count++;
+  ui.text(%"$count presses");
+}
+
 static void scene_toolbar(Ui ui) {
   static bool bold = true, italic = false, underline = false, list = true;
   ui.card (width: fill, pad: 0, gap: 0) {
@@ -346,6 +360,8 @@ static Scene chrome_scenes[] = {
   { "shortcut_recorder", scene_shortcut_recorder },
   { "menu_bar", scene_menu_bar },
   { "menu_bar_menu", scene_menu_bar },
+  { "title_bar", scene_title_bar },
+  { "click_on_press_scope", scene_click_on_press },
   { "toolbar", scene_toolbar },
   { "toolbar_button", scene_toolbar },
   { "status_bar", scene_status_bar },

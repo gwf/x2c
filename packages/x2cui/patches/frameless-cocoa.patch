@@ -1,9 +1,9 @@
 --- a/src/platform/cui_app_cocoa.m
 +++ b/src/platform/cui_app_cocoa.m
-@@ -87,6 +87,19 @@
+@@ -99,6 +99,19 @@
      }
  }
-
+ 
 +/* An untitled NSWindow otherwise refuses keyboard focus and performClose:. */
 +@interface CUIWindow : NSWindow
 +@end
@@ -20,7 +20,7 @@
  @interface CUIView : NSView <NSTextInputClient>
  @property (nonatomic, assign) cui_app *app;
  @property (nonatomic, strong) NSTrackingArea *tracking;
-@@ -334,7 +347,7 @@
+@@ -404,7 +417,7 @@
          NSWindowStyleMask style = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable;
          if (!app->desc.fixed_size) style |= NSWindowStyleMaskResizable;
          NSRect frame = NSMakeRect(0, 0, app->desc.width, app->desc.height);

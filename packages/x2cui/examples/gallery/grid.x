@@ -27,7 +27,6 @@ static cui_table_sort order_sort = cui_table_sort.of(column: -1);
 // A mask of the chosen options for each filter: Engine and Platform.
 static ArrayInt filters = [0b101, 0, 0];
 static TextField search = TextField.new(64);
-static bool src_open = true, ui_open;
 
 void page_grid(Ui ui) {
   section(ui, "Filter bar", "Chips for active filters, values in a list, "
@@ -42,8 +41,9 @@ void page_grid(Ui ui) {
                            "select with Shift and Ctrl, edit names with a "
                            "double click.");
   contributor_grid(ui);
-  section(ui, "Tree table", "Tree cells inside a table: disclosure, "
-                            "indentation, totals.");
+  section(ui, "Tree table",
+          "Drag rows to reorder files or move them into a folder. "
+          "Right-click or press Shift+F10 for the file menu.");
   tree_table(ui);
 }
 
@@ -57,7 +57,8 @@ static void contributor_grid(Ui ui) {
   }
   ui.data_grid ("people", ROWS, first, last,
                 columns: {"Name": 200, "Email": unsorted(196), "Team": 110,
-                          "Commits": right(96), "Score": right(130)},
+                          "Commits": descending_first(right(96)),
+                          "Score": descending_first(right(130))},
                 height: 420, selected: selected, sort: &sort)
   for (int row = first; row < last; row++) {
     Contributor *c = contributors[(int) order[row]];
@@ -107,37 +108,43 @@ static bool any_selected(void) {
   return false;
 }
 
-// A table whose first column is a tree: a leaf passes NULL for its flag.
+// A move relinks the nodes. Each index still names the same file.
 static void tree_table(Ui ui) {
-  ui.table ("tree", columns: {"Name": unsorted(fill),
-                              "Files": right(unsorted(80)),
-                              "Size": right(unsorted(100))}) {
-    ui.table_row (row) {
-      ui.cell () ui.tree_cell("src", 0, true, src_open, folder);
-      ui.cell_text("42");
-      ui.cell_text("1.2 MB");
+  static List files = %(("src" "") ("ui" "") ("button.c" "24 KB")
+                        ("slider.c" "18 KB") ("main.c" "8 KB")
+                        ("README.md" "12 KB"));
+  static TreeNodes nodes = TreeNodes.of([
+    {parent: -1, first_child: 1, next_sibling: 5, flags: CUI_TREE_OPEN},
+    {parent: 0, first_child: 2, next_sibling: 4, flags: CUI_TREE_OPEN},
+    {parent: 1, first_child: -1, next_sibling: 3},
+    {parent: 1, first_child: -1, next_sibling: -1},
+    {parent: 0, first_child: -1, next_sibling: -1},
+    {parent: -1, first_child: -1, next_sibling: -1}]);
+  static int root, cursor;
+  int node;
+  cui_tree_table_events events;
+  ui.tree_table ("files", [
+      {title: "Name", width: 320}, {title: "Size", width: 100, align: right}],
+    nodes, root: root, cursor: &cursor, guides: true, height: 270,
+    draggable: true, events: events)
+    while ((node = ui.tree_table_row()) >= 0) {
+      (String name, String size) = files[node];
+      ui.tree_table_name(name, size == "" ? folder : file);
+      ui.grid_cell_text(size);
     }
-    if (src_open) {
-      ui.table_row (row) {
-        ui.cell () ui.tree_cell("ui", 1, true, ui_open, folder);
-        ui.cell_text("18");
-        ui.cell_text("640 KB");
-      }
-      if (ui_open) ui.table_row (row) {
-        ui.cell () ui.tree_cell("button.c", 2, false, NULL, file);
-        ui.cell_text("1");
-        ui.cell_text("24 KB");
-      }
-      ui.table_row (row) {
-        ui.cell () ui.tree_cell("main.c", 1, false, NULL, file);
-        ui.cell_text("1");
-        ui.cell_text("8 KB");
-      }
-    }
-    ui.table_row (row) {
-      ui.cell () ui.tree_cell("README.md", 0, false, NULL, file_text);
-      ui.cell_text("1");
-      ui.cell_text("12 KB");
+  if (events.drop_count) {
+    root = nodes.move(root, events);
+    if (events.drop_where == CUI_TREE_DROP_INSIDE)
+      nodes[events.drop_target].flags |= CUI_TREE_OPEN;
+  }
+  ui.tree_table_menu ("files", node) {
+    String name = files[node][0];
+    ui.menu_label(name);
+    if (ui.menu_item("Copy name", icon: copy)) ui.set_clipboard_text(name);
+    if (nodes[node].first_child >= 0) {
+      bool expanded = nodes[node].flags & CUI_TREE_OPEN;
+      if (ui.menu_item(expanded ? "Collapse" : "Expand"))
+        nodes[node].flags ^= CUI_TREE_OPEN;
     }
   }
 }

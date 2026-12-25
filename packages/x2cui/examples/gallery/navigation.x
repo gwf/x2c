@@ -11,7 +11,7 @@ void page_navigation(Ui ui) {
   section(ui, "Tabs", "The indicator slides to the active tab.");
   ui.card (gap: 16) {
     List tabs = %("Overview" "Analytics" "Reports" "Settings");
-    ui.tabs("tabs", tabs, tab);
+    ui.tabs("tabs", tabs, tab, size: lg, badges: ["", "", "3", ""]);
     ui.column (gap: 6, pad_y: 4) {
       String current = tabs[tab];
       ui.label(current);
@@ -36,7 +36,7 @@ void page_navigation(Ui ui) {
     ui.stepper(%("Account" "Workspace" "Invite team" "Done"), step);
     ui.row (gap: 8, wrap: true) {
       if (ui.button("Back", disabled: step == 0)) step--;
-      if (ui.button(step >= 3 ? "Finish" : "Next",
+      if (ui.button(step >= 3 ? "Finish###next" : "Next###next",
             variant: primary,
             icon_right: arrow_right)) {
         if (step < 3) step++;

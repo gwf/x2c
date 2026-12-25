@@ -1,44 +1,44 @@
 {
   "schema": 1,
   "name": "cui",
-  "version": "1.4.0-dev.532c9c23fcbc",
+  "version": "1.6.0",
   "profile": "static-app-cocoa-fonts",
   "sources": [
     {
       "name": "cui",
-      "url": "https://github.com/yappologistic/CUI/archive/532c9c23fcbc5c8f916680f8ea9549227998eb68.tar.gz",
-      "sha256": "d547f5c75abcb5152144fc34ce3599c26cfdc873a1c889b329c3c71978a0a7fe",
-      "root": "CUI-532c9c23fcbc5c8f916680f8ea9549227998eb68"
+      "url": "https://github.com/yappologistic/CUI/archive/29d34e4ba6194511325eec8626993536b2118cc8.tar.gz",
+      "sha256": "f75c382b4aab59711530836c40476d387d67f91bf74c262b3d1239131f9f080b",
+      "root": "CUI-29d34e4ba6194511325eec8626993536b2118cc8"
     }
   ],
   "inputs": [
     {
       "path": "patches/edit-commands.patch",
-      "sha256": "b9d8626675ace87c30a7fcbbaad351348d249fa5e6c768b202bbe32a07f22c17"
+      "sha256": "3783ef205676291e602e2c0acdaa5a30bc1325e31873e57397cb6bef2edfd8fd"
     },
     {
       "path": "patches/cut-transfer.patch",
-      "sha256": "9fbb2ced8adecd1a1bcd80962ca7eb184b36a89314e1db49631d1ab3d41a2dbc"
+      "sha256": "72ffbbc8bb3d9efc2f05566454a622341e7dfa7a82c780210bf0594a399c59f8"
     },
     {
       "path": "patches/frameless-cocoa.patch",
-      "sha256": "0b30eb7910df1c56093addb11c5e7bc21ae5049cf3c0de13e9059e7045828a5b"
+      "sha256": "7e858ceb5067e4fd948be7542e68687de8338d79bddc90dcac69587e7b8a5900"
     },
     {
       "path": "patches/table-row-state.patch",
-      "sha256": "66b33b791c7516e57f2a40126a627cadeb859a13d4aebd17d9feaec7bcc05262"
+      "sha256": "c151acf48fd42328053663f2d094c6d76cf98a814b2d3752656d758a09eaf1f6"
     },
     {
       "path": "patches/slanted-text.patch",
-      "sha256": "522c709ae7f1164a603bebd95d859560d3ae2205b0d2bf13621176d0370a40e3"
+      "sha256": "1ee769a578eaec11a36fcfcc6eb200080643c24ab6a22521965f524f0f81bb48"
     },
     {
       "path": "patches/hover-help.patch",
-      "sha256": "5ada25415c433fe6474d454324442c9207a13c2cc11f633b421ab3179a63fb18"
+      "sha256": "3d9ac24c32445693a0589c8d7f7640a5615c01add4f8960c3a5822eb43e13662"
     },
     {
       "path": "patches/external-present.patch",
-      "sha256": "afa7074634c463025e071c8426c13acb28a7f03a0ad3d36b6ba2c6a0b7a42286"
+      "sha256": "8af8b3d4d3302d9be19e194c76275b7309ae02ab14284d74bc35188d39730770"
     }
   ],
   "steps": [

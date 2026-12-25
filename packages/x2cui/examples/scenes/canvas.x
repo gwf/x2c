@@ -75,6 +75,28 @@ static void scene_selection_ring(Ui ui) {
   ui.selection_ring(ui.color_of(CUI_COLOR_INFO), name: "Kate");
 }
 
+static void scene_board(Ui ui) {
+  static cui_node_view view;
+  static cui_rect draft = { 44, 80, 180, 0 }, press = { 398, 180, 180, 0 };
+  static bool approved;
+  ui.board ("proof", view, height: 310, snap: 8) {
+    ui.board_item (1, draft, tone: info) {
+      ui.heading("Proofread", 4);
+      ui.checkbox("Approved", approved);
+    }
+    ui.board_item (2, press, tone: success)
+      ui.heading("Send to print", 4);
+    ui.board_link(1, 1, 2, label: "final PDF", dash: dashed,
+                  end_cap: arrow, tone: info);
+  }
+  cui_board_target target;
+  ui.board_menu ("proof", target) {
+    if (target.item == 1 && ui.menu_item("Approved", checked: approved))
+      approved = !approved;
+    if (ui.menu_item("Reset view")) view = (cui_node_view){};
+  }
+}
+
 static void scene_canvas_controls(Ui ui) {
   static cui_node_view view = { 0, 0, 1 };
   ui.node_editor ( "graph", view, height: 300) {
@@ -124,6 +146,10 @@ static Scene canvas_scenes[] = {
   { "live_cursors", scene_live_cursors },
   { "presence_pill", scene_presence_pill },
   { "selection_ring", scene_selection_ring },
+  { "board_begin", scene_board },
+  { "board_item", scene_board },
+  { "board_link", scene_board },
+  { "board_menu", scene_board },
   { "canvas_controls", scene_canvas_controls },
   { "result_card", scene_result_card },
   { "selection_bar", scene_selection_bar },

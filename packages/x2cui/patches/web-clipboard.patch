@@ -1,6 +1,6 @@
 --- a/src/platform/cui_app_sdl2.c
 +++ b/src/platform/cui_app_sdl2.c
-@@ -28,7 +28,22 @@
+@@ -31,7 +31,22 @@
      s->cursor = c;
      if (s->cursors[c]) SDL_SetCursor(s->cursors[c]);
  }
@@ -26,7 +26,7 @@
      char *t = SDL_GetClipboardText();
 --- a/src/cui_internal.h
 +++ b/src/cui_internal.h
-@@ -644,6 +644,7 @@
+@@ -707,6 +707,7 @@
      bool tree_clicked;
      /* text editing */
      cui_id edit_target;
@@ -36,7 +36,7 @@
      cui_id tab_owner;              /* the focused control types Tab instead of moving focus (code editor); set every frame */
 --- a/src/cui_core.c
 +++ b/src/cui_core.c
-@@ -601,6 +601,8 @@
+@@ -707,6 +707,8 @@
      return repeat;
  }
  static void cui__key_action(cui_ctx *ui, const cui_input_event *event) {
@@ -47,7 +47,7 @@
  }
 --- a/src/cui_textedit.c
 +++ b/src/cui_textedit.c
-@@ -430,9 +430,10 @@
+@@ -655,9 +655,10 @@
      cui_ctx *ui = c->ui;
      cui_edit_state *e = c->e;
      int s0 = CUI_MIN(e->cursor, e->anchor), s1 = CUI_MAX(e->cursor, e->anchor);

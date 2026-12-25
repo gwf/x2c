@@ -46,3 +46,54 @@ env.__ide_widget(input,9,label,0,0,160,0,0,0,200,0,24);
 done(5);
 assert.deepEqual(window.inspectUI().nodes[0].actions,['set_value','submit']);
 console.log('PASS first-frame input actions before layout');
+
+// Only build visible board items. Neither a locked item nor an item on a
+// read-only board accepts position changes. Link endpoints are model IDs.
+const board=put(220,'board:graph'), item=put(240,'board_item:graph');
+const link=put(260,'board_link:graph'), menu=put(280,'board_menu:overlay');
+const table=put(304,'table'), group=put(320,'table_group_row:bool');
+const view=new Float32Array(memory,360,3), xy=new Float32Array(memory,380,2);
+view.set([0,0,1]);
+xy.set([20,30]);
+let frame=5;
+function boardFrame(locked=false, readOnly=false, popup=false) {
+  const widget=env.__ide_widget;
+  widget(board,4,label,0,0,360,0.1,4,+readOnly,0,0,0);
+  widget(item,7,0,0,0,380,2,1,+locked,0,0,0);
+  widget(item,0,0,-1,0,0,0,0,0,0,0,0);
+  widget(link,8,label,0,0,0,42,2,3,0,1,0);
+  widget(board,0,0,-1,0,0,0,0,0,0,0,0);
+  if (popup) {
+    widget(menu,4,label,1,0,0,1,0,0,0,0,0);
+    widget(menu,0,0,-1,0,0,0,0,0,0,0,0);
+  }
+  done(++frame);
+  return window.inspectUI().nodes;
+}
+inspectUI(env,()=>memory,()=>{ boardFrame(); boardFrame(); });
+const nodes=boardFrame();
+assert.equal(nodes[1].id,'board:4/board_item:2');
+assert.equal(nodes[2].parent,nodes[0].id);
+assert.deepEqual([nodes[2].linkId,nodes[2].from,nodes[2].to],[42,2,3]);
+const edit=(node,value)=>window.interactUI({id:node.id,action:'set_value',value},()=>true);
+assert((await edit(nodes[1],[50,60])).retained);
+assert.deepEqual([...xy],[50,60]);
+assert.match((await edit(nodes[0],[0,0,8])).error,/Invalid/);
+assert.deepEqual(boardFrame(true)[1].actions,[]);
+assert.deepEqual(boardFrame(false,true)[1].actions,[]);
+const modal=boardFrame(false,false,true);
+assert(modal[1].disabled);
+assert.deepEqual(modal[3].actions,['dismiss']);
+
+// Implicit row ends must leave the next row and the following control
+// in the correct parent, even when both groups use the same widget key.
+env.__ide_widget(table,0,label,1,0,0,0,0,0,0,0,0);
+for (let i=0;i<2;i++) env.__ide_widget(group,9,0,0,i,400+i,0,0,0,0,0,0);
+env.__ide_widget(table,0,0,-1,0,0,0,0,0,0,0,0);
+submit();
+done(++frame);
+const rows=window.inspectUI().nodes;
+assert.deepEqual(rows.map(n=>n.parent),[null,rows[0].id,rows[0].id,null]);
+assert.deepEqual(rows[1].actions,['set_value']);
+assert.deepEqual(rows[2].actions,[]);
+console.log('PASS board actions, targeted menus and grouped rows');

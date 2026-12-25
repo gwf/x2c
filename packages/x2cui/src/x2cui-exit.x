@@ -6,14 +6,30 @@
 
 static AppExit active_exit;
 
+static struct LiveFrame {
+  void (*draw)(cui_ctx *, void *);
+  void *user;
+  FfiBoundary boundary;
+};
+
 // Window lifetime and the optional exit attachment share one owner.
 
 /** Opens a window. Raises `<init-fail>` when CUI cannot create it. */
 App App.open(cui_app_desc desc) {
   _exit_check_open();
-  App app = cui_app_create(&desc);
+  return _opened(cui_app_create(&desc), "cui_app_create");
+}
+
+/** Opens with a requested material. Query backdrop() for the applied role. */
+App App.open_with_backdrop(cui_app_desc desc, cui_window_backdrop role, uint8_t opacity) {
+  _exit_check_open();
+  return _opened(cui_app_create_with_backdrop(&desc, role, opacity),
+                 "cui_app_create_with_backdrop");
+}
+
+static App _opened(App app, String operation) {
   if (!app)
-    raise %(init-fail (library "cui") (operation "cui_app_create")
+    raise %(init-fail (library "cui") (operation $operation)
             (reason "CUI did not create a window"));
   return app;
 }
@@ -39,6 +55,27 @@ bool App.frame(App app) {
   return running;
 }
 
+/** Runs a resize callback while frame waits in a native resize loop.
+    The callback borrows the Ui and user data for this call only. */
+bool App.frame_live(App app, void (*draw)(cui_ctx *, void *), void *user) {
+  if (!draw) raise %(bad-arg (operation "App.frame_live"));
+  struct LiveFrame call = { .draw = draw, .user = user, .boundary = FfiBoundary.begin() };
+  cui_app_set_live_frame(app, _live_frame, &call);
+  defer cui_app_set_live_frame(app, NULL, NULL);
+  bool running = app.frame();
+  call.boundary.reraise();
+  return running;
+}
+
+static void _live_frame(Ui ui, void *data) {
+  if (!_draw_live_frame(ui, data)) cui_request_redraw(ui);
+}
+
+static bool _draw_live_frame(Ui ui, struct LiveFrame *call) {
+  $ffi.callback(call.boundary, false, { call.draw(ui, call.user); });
+  return true;
+}
+
 /** Closes the window; idempotent on NULL, and returns NULL. */
 App App.close(App app) {
   _exit_check_close(app);
@@ -47,7 +84,7 @@ App App.close(App app) {
 }
 
 /** Reports exit handling supported for this App. Native support is
-    one Cocoa window with CUI owning its window and application delegates.
+    a desktop close request, plus distinct application quit on Cocoa.
     Browser support covers in-application requests and unload notification.
 */
 AppExitSupport App.exit_support(App app) {
@@ -56,8 +93,8 @@ AppExitSupport App.exit_support(App app) {
     available = active_exit.app == app && x2cui_exit_attached(active_exit.attachment);
   else available = app && x2cui_exit_supported(cui_app_native_window(app));
   return (AppExitSupport){
-    .window_close = available && x2cui_exit_has_native_close(),
-    .application_quit = available && x2cui_exit_has_native_close(),
+    .window_close = available && !x2cui_exit_has_unload_notification(),
+    .application_quit = available && x2cui_exit_has_application_quit(),
     .unsaved_notification = available && x2cui_exit_has_unload_notification()
   };
 }
@@ -72,7 +109,7 @@ AppExit AppExit.new(App app) {
   if (active_exit) raise %(bad-state (operation "AppExit.new"));
   AppExit exit = xcalloc(1, sizeof(struct AppExit));
   exit.app = app;
-  exit.attachment = x2cui_exit_attach(cui_app_native_window(app), exit, _exit_requested);
+  exit.attachment = x2cui_exit_attach(app, exit, _exit_requested);
   if (!exit.attachment) {
     xfree(exit);
     raise %(init-fail (operation "AppExit.new")
@@ -89,6 +126,8 @@ $region.effect(AppExit.new, %(summary 1 ((0 result) (0 static))));
 bool AppExit.pending(AppExit exit, AppExitRequest *request) {
   _exit_check(exit);
   if (!request) raise %(bad-arg (operation "AppExit.pending"));
+  // Preserve CUI's one-shot close until the application answers its token.
+  if (cui_app_close_requested(exit.app)) _exit_record(exit, <close>);
   *request = exit.decision;
   return exit.decision.kind != 0;
 }
@@ -146,6 +185,23 @@ void App.set_title(App app, String title) {
   cui_app_set_title(app, title);
 }
 
+/** Enables one-shot close interception for a loop without AppExit. */
+void App.set_intercept_close(App app, bool enabled) {
+  _exit_check_manual(app);
+  cui_app_set_intercept_close(app, enabled);
+}
+
+/** Consumes an intercepted close in a loop without AppExit. */
+bool App.close_requested(App app) {
+  _exit_check_manual(app);
+  return cui_app_close_requested(app);
+}
+
+static void _exit_check_manual(App app) {
+  if (active_exit && active_exit.app == app)
+    raise %(bad-state (operation "AppExit") (reason "AppExit owns close requests"));
+}
+
 // Platform callbacks record state without raising through the OS callback.
 static void _exit_requested(void *user, bool application_quit) {
   _exit_record(user, application_quit ? <quit> : <close>);
@@ -154,7 +210,7 @@ static void _exit_requested(void *user, bool application_quit) {
 static void _exit_record(AppExit exit, Symbol kind) {
   if (exit.decision.kind == kind || exit.decision.kind == <quit>) return;
   exit.decision = (AppExitRequest){ ++exit.sequence, kind };
-  x2cui_exit_wake(exit.attachment);
+  cui_app_wake(exit.app);
 }
 
 static void _exit_check(AppExit exit) {

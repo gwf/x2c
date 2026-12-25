@@ -1,6 +1,6 @@
 --- a/include/cui/cui.h
 +++ b/include/cui/cui.h
-@@ -342,6 +342,8 @@
+@@ -393,6 +393,8 @@
   * They go through the platform's clipboard hooks, as the copy button and text fields do:
   * without a hook, setting does nothing and getting returns "". The returned text stays
   * valid until the next call. */
@@ -8,11 +8,11 @@
 +CUI_API bool cui_cut_clipboard_text(cui_ctx *ui, const char *text);
  CUI_API void cui_set_clipboard_text(cui_ctx *ui, const char *text);
  CUI_API const char *cui_get_clipboard_text(cui_ctx *ui);
-
+ 
 --- a/src/cui_core.c
 +++ b/src/cui_core.c
-@@ -297,6 +297,20 @@
-
+@@ -307,6 +307,20 @@
+ 
  void cui_set_clipboard_text(cui_ctx *ui, const char *text) {
      if (text && ui->platform.set_clipboard) ui->platform.set_clipboard(ui->platform.user, text);
 +}
@@ -30,11 +30,11 @@
 +    cui_set_clipboard_text(ui, text);
 +    return true;
  }
-
+ 
  const char *cui_get_clipboard_text(cui_ctx *ui) {
 --- a/src/cui_textedit.c
 +++ b/src/cui_textedit.c
-@@ -431,11 +431,10 @@
+@@ -656,11 +656,10 @@
      cui_edit_state *e = c->e;
      int s0 = CUI_MIN(e->cursor, e->anchor), s1 = CUI_MAX(e->cursor, e->anchor);
      if (c->prim && (cui_key_pressed(ui, CUI_KEY_C) || cui_key_pressed(ui, CUI_KEY_X)) && s1 > s0 && !c->password) {

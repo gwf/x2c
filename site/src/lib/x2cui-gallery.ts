@@ -31,9 +31,9 @@ export const galleryGroups: GalleryGroup[] = [
   ] },
   { name: "Data", pages: [
     page("data-display", "Data display", "data.x",
-      "A sortable table, a tree, lists you can reorder, an accordion and a virtual list of ten thousand rows."),
+      "A sortable table, groups you can fold, a tree, a list you can reorder and a virtual list of ten thousand rows."),
     page("data-grid", "Data grid", "grid.x",
-      "A filter bar, a data grid and a tree table."),
+      "A filter bar, a sortable data grid and a tree table with drag and drop."),
     page("charts", "Charts", "charts.x",
       "Line, bar, donut and stacked bar charts, with gauges."),
     page("more-charts", "More charts", "viz.x",
@@ -56,8 +56,10 @@ export const galleryGroups: GalleryGroup[] = [
       "A long document with a table of contents that follows the reader."),
     page("planning", "Planning", "planning.x",
       "A kanban board, week and month calendars and a Gantt chart."),
+    page("board", "Board", "board.x",
+      "A publishing plan with movable cards, editable arrows and context menus."),
     page("developer-tools", "Developer tools", "devtools.x",
-      "A trace viewer, a network waterfall, dependency and commit graphs, a pipeline and a key map."),
+      "A trace viewer, a network waterfall, dependency and commit graphs, JSON selection and a key map."),
   ] },
   { name: "Media and motion", pages: [
     page("ai", "AI", "ai.x",
