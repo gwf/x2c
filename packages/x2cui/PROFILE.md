@@ -35,6 +35,10 @@ belongs to CUI. The presenter borrows draw data only during the callback
 and may request another frame by returning false. CUI releases its textures
 before calling the presenter's shutdown function while the window is alive.
 
+The browser build also applies `web-log-knob.patch`. An idle logarithmic
+knob keeps its exact in-range float when no step is configured. Converting
+to dial position and back can otherwise change the value without input.
+
 ## Build profile
 
 For the default builds, CUI's release tool, `tools/amalgamate.py`, writes the library as one

@@ -50,6 +50,11 @@ const hierarchy = {
   node_link_removed: ['node_editor','event','if (!r && a1 && ide_action(u,"disconnect:graph","unlink",0,0,a1,0,0,0,0,0,0)) r=1;'],
   node_deleted: ['node_editor','event','if (!r && a1 && ide_action(u,"delete_node:graph","delete",0,0,a1,0,0,0,0,0,0)) r=1;'],
   canvas: ['canvas','surface',`
+    struct ide_canvas *c=cui_frame_alloc(u,sizeof *c);
+    if (c) {
+      *c=(struct ide_canvas){cui_last_id(u),ide_canvases};
+      ide_canvases=c;
+    }
     float point[2];
     if (ide_action(u,"canvas:graph",a1?a1:"canvas",a1,0,point,r.rect.w,r.rect.h,0,0,0,0)) {
       r.hovered=r.clicked=1; r.mouse.x=point[0]; r.mouse.y=point[1];

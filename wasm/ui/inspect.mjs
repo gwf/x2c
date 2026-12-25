@@ -333,8 +333,8 @@ export function inspectUI(env, memory, wake) {
     } else {
       node.id=role+':'+(key>>>0).toString(16);
       if (role==='canvas') {
-        node.width=a; node.height=b;
-        if (a>0 && b>0) node.actions=['click_at'];
+        canvases.set(key,node);
+        canvasSize(node,a,b);
       } else if (role==='node_editor' || role==='board' || role==='canvas_controls') {
         node.minZoom=a; node.maxZoom=b;
         if (role==='board') Object.assign(node,{readOnly:!!c,noConnect:!!count});
@@ -678,9 +678,19 @@ export function inspectUI(env, memory, wake) {
   // Table rows end implicitly at the next row or table end. Group indexes
   // stay stable when expanding a group changes the number of data rows.
   const tableGroups = new WeakMap();
+  const canvases = new Map();
+  function canvasSize(node,width,height) {
+    node.width=width; node.height=height;
+    node.actions=width>0 && height>0 ? ['click_at'] : [];
+  }
   const tableRow = role => role==='table_row' || role==='table_group_row';
   env.__ide_widget = (rolePtr,key,labelPtr,scope,disabled,address,min,max,step,items,count,cap) => {
     const [role,kind] = string(rolePtr).split(':');
+    if (role==='canvas' && kind==='bounds') {
+      const node=canvases.get(key);
+      if (node) canvasSize(node,min,max);
+      return 0;
+    }
     if (tableRow(parent()?.role) && (tableRow(role) || (role==='table' && scope<0))) parents.pop();
     if (scope<0 && (role==='data_grid' || role==='tree_table')) {
       const grid=grids.pop();
@@ -926,6 +936,7 @@ export function inspectUI(env, memory, wake) {
     return before !== row.value;
   };
   env.__ide_parameters_done = frame => {
+    canvases.clear();
     restrictLayers();
     const ids = new Set();
     const duplicate = new Set();
