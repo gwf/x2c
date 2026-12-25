@@ -51,6 +51,10 @@
     {
       "path": "patches/web-zero-size.patch",
       "sha256": "09957d2ea9c3800f1907044fdada5992919c578b50436764bf30b7c0c7dbd6e7"
+    },
+    {
+      "path": "patches/web-touch.patch",
+      "sha256": "9bbabfad0327b3fb979c00779ee1fb5663c422bd954cf2e99ac072d7e5cc14e0"
     }
   ],
   "steps": [
@@ -142,6 +146,15 @@
         "-p1",
         "-i",
         "{package}/patches/web-zero-size.patch"
+      ]
+    },
+    {
+      "cwd": "{source_cui}",
+      "argv": [
+        "patch",
+        "-p1",
+        "-i",
+        "{package}/patches/web-touch.patch"
       ]
     },
     {

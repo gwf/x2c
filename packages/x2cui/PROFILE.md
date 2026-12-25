@@ -157,6 +157,12 @@ control focused at keydown. It also applies `patches/web-zero-size.patch`.
 When a zero-size surface skips presentation, the frame loop yields to the
 browser so timers and resize events can restore it.
 
+`patches/web-touch.patch` maps SDL2 finger IDs to CUI touch slots and
+scales the normalized positions to window points. The first slot drives
+the usual left-button interaction. SDL2's own mouse emulation can stay
+pressed when a page hides before a finger lifts, so the backend turns it
+off and releases the pointer with the touches on hide or focus loss.
+
 A program links with `-sJSPI -sASYNCIFY_IGNORE_INDIRECT=1`, so that waiting
 for input returns control to the browser without marking synchronous
 `invoke_*` exception wrappers as suspending. Nested wrappers otherwise
