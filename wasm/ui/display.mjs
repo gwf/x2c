@@ -109,8 +109,95 @@ window.launch = async ({module, offset, asm, interruptible, embedded}, report, r
     if (!e.main && !e.__main_argc_argv) throw Error('Missing main function.');
     ready(e.main ? instance : {exports:{...e, main:e.__main_argc_argv}});
   }
-  canvas.onpointerdown = () => canvas.focus();
-  const options = {canvas, instantiateWasm, noInitialRun:!!restore,
+  // iOS grants software keyboard access during the touch gesture. Use the
+  // last painted field for that decision, then let CUI confirm focus before
+  // delivering edits. A new textarea isolates late composition events.
+  function x2cuiKeyboard(state, fieldAt, type) {
+    const {signal} = state.controller;
+    const viewport = window.visualViewport;
+    const maxHeight = canvas.style.maxHeight;
+    function resize() {
+      const before = canvas.clientHeight;
+      canvas.style.maxHeight = state.input && viewport?.scale === 1
+        ? Math.max(0, viewport.height - canvas.getBoundingClientRect().top) + 'px' : maxHeight;
+      if (canvas.clientHeight !== before) window.dispatchEvent(new Event('resize'));
+    }
+    function close() {
+      const input = state.input;
+      if (!input) return;
+      delete state.input;
+      delete state.target;
+      delete state.focusField;
+      input.remove();
+      resize();
+    }
+    viewport?.addEventListener('resize', resize, {signal});
+    signal.addEventListener('abort', close);
+    canvas.addEventListener('pointerup', event => {
+      if (event.pointerType !== 'touch' || !event.isPrimary) return;
+      const rect = canvas.getBoundingClientRect();
+      const target = fieldAt((event.clientX - rect.left) / rect.width,
+                             (event.clientY - rect.top) / rect.height);
+      if (!target) return canvas.focus({preventScroll:true});
+      if (state.target === target) return state.input.focus({preventScroll:true});
+      close();
+      const input = document.createElement('textarea');
+      state.input = input;
+      state.target = target;
+      const pending = [];
+      let confirmed = false;
+      state.focusField = id => {
+        if (id !== target) return close();
+        confirmed = true;
+        for (const edit of pending.splice(0)) edit();
+      };
+      input.tabIndex = -1;
+      input.autocapitalize = 'off';
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.setAttribute('autocorrect', 'off');
+      input.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;font-size:16px';
+      input.onblur = close;
+      // SDL keeps navigation and shortcuts. Printable keys, including IME
+      // commits and keys without a key code, arrive through input only.
+      for (const name of ['keydown','keypress','keyup']) {
+        input.addEventListener(name, e => {
+          if (e.isComposing || (!e.metaKey && !e.ctrlKey &&
+              (e.key.length === 1 || ['Unidentified','Process','Enter','Backspace'].includes(e.key))))
+            e.stopPropagation();
+          else e.preventDefault();
+        });
+      }
+      // Keep one character behind the caret so Backspace generates input.
+      const reset = () => { input.value = '\u200b'; };
+      function commit(e) {
+        if (e.isComposing || input !== state.input) return;
+        const text = input.value.replace(/^\u200b/, '');
+        reset();
+        const edit = () => {
+          if (e.inputType === 'deleteContentBackward' || e.inputType === 'deleteWordBackward')
+            type(target, null, 'Backspace');
+          else if (e.inputType === 'insertLineBreak' || e.inputType === 'insertParagraph')
+            type(target, null, 'Enter');
+          else if (text.length > 60 || /[\r\n\t]/.test(text)) state.paste(text, target);
+          else if (text) type(target, text);
+        };
+        if (confirmed) edit();
+        else pending.push(edit);
+      }
+      input.addEventListener('compositionend', commit);
+      input.addEventListener('input', commit);
+      reset();
+      document.body.append(input);
+      input.focus({preventScroll:true});
+      resize();
+    }, {signal});
+  }
+  canvas.onpointerdown = event => {
+    if (event.pointerType !== 'touch' || !options.x2cuiClipboard?.input)
+      canvas.focus({preventScroll:true});
+  };
+  const options = {canvas, instantiateWasm, x2cuiKeyboard, noInitialRun:!!restore,
     // Report touchscreen availability at startup, including on hybrid laptops.
     preRun: [({ENV}) => {
       if (navigator.maxTouchPoints > 0) ENV.X2C_TOUCH = '1';

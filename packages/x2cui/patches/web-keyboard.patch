@@ -1,0 +1,85 @@
+--- a/src/cui_core.c
++++ b/src/cui_core.c
+@@ -707,6 +707,9 @@
+     return repeat;
+ }
+ static void cui__key_action(cui_ctx *ui, const cui_input_event *event) {
++    /* The modifier can be released before the next editing frame. */
++    if (event->down && event->key == CUI_KEY_V)
++        ui->paste_key_target = (event->mods & CUI_MOD_PRIMARY) ? ui->focus : 0;
+     if (event->down && event->key == CUI_KEY_X)
+         ui->cut_key_target = (event->mods & CUI_MOD_PRIMARY) ? ui->focus : 0;
+     if (event->key > 0 && event->key < CUI_KEY_COUNT && event->down && ui->kpressed[event->key] < 255)
+--- a/src/cui_internal.h
++++ b/src/cui_internal.h
+@@ -469,7 +469,7 @@
+ 
+ /* Hit-only flags for controls whose wheel range is separate from layout scroll.
+  * They share cui_hit.flags with the CUI_NF_* node flags, so they sit above all of them. */
+-enum { CUI_HIT_WHEEL_UP = 1 << 20, CUI_HIT_WHEEL_DOWN = 1 << 21 };
++enum { CUI_HIT_WHEEL_UP = 1 << 20, CUI_HIT_WHEEL_DOWN = 1 << 21, CUI_HIT_EDITABLE = 1 << 22 };
+ typedef char cui__hit_flags_above_node_flags[(unsigned)CUI_HIT_WHEEL_UP > (unsigned)CUI_NF_OVERLAY ? 1 : -1];
+ 
+ /* A vertical delta reserved for one hit while the normal route handles X. */
+@@ -707,6 +707,7 @@
+     bool tree_clicked;
+     /* text editing */
+     cui_id edit_target;
++    cui_id paste_key_target;  /* focus at primary-V keydown */
+     cui_id cut_key_target;  /* focus at primary-X keydown */
+     unsigned edit_commands;
+     struct cui_edit_state *edit;   /* edit state of the focused text field */
+--- a/src/cui_textedit.c
++++ b/src/cui_textedit.c
+@@ -667,7 +667,7 @@
+             c->edited = true;
+         }
+     }
+-    if (!c->read_only && c->prim && cui_key_pressed(ui, CUI_KEY_V) && ui->platform.get_clipboard) {
++    if (!c->read_only && ui->paste_key_target == ui->focus && cui_key_pressed(ui, CUI_KEY_V) && ui->platform.get_clipboard) {
+         const char *clip = ui->platform.get_clipboard(ui->platform.user);
+         if (clip && *clip) {
+             cui__undo_push(ui, e, c->buf);
+@@ -976,6 +976,7 @@
+         }
+     }
+     bn->opacity = disabled ? CUI__DISABLED : 1.0f;
++    if (!disabled && !o->read_only) bn->flags |= CUI_HIT_EDITABLE;
+     cui__mark_interactive(ui, box, CUI_IF_FOCUSABLE);
+     cui__open(ui, box);
+     const char *icon = o->icon ? o->icon : search_icon;
+--- a/src/platform/cui_app.c
++++ b/src/platform/cui_app.c
+@@ -365,12 +365,32 @@
+     return frame;
+ }
+ 
++/* During a touch gesture the host needs the last painted, clipped target
++ * before the browser will grant keyboard focus. Respect covering controls. */
++cui_id cui__web_field_at(float x, float y) {
++    cui_ctx *ui = cui_app_ui(NULL);
++    if (!ui) return 0;
++    const cui_hit *hits = ui->in_frame ? ui->prev_hits : ui->hits;
++    int count = ui->in_frame ? ui->prev_hit_count : ui->hit_count;
++    for (int i = count - 1; i >= 0; i--) {
++        const cui_hit *h = &hits[i];
++        if (!(h->flags & (CUI_NF_INTERACTIVE | CUI_NF_BLOCKER | CUI_NF_HIT_OPAQUE))) continue;
++        if (cui__rect_contains(h->rect, x * ui->vw, y * ui->vh))
++            return (h->flags & CUI_HIT_EDITABLE) ? h->id : 0;
++    }
++    return 0;
++}
++
++extern void x2cui_web_keyboard_focus(cui_id id) __attribute__((weak));
++
+ void cui__app_render(cui_app *app) {
+     if (app->in_frame) {
+         cui_end_frame(app->ui);
+         app->in_frame = false;
+     }
+     if (app->discard_frame) return;
++    if (x2cui_web_keyboard_focus)
++        x2cui_web_keyboard_focus((cui_edit_commands(app->ui) & CUI_EDIT_PASTE) ? cui_focused_id(app->ui) : 0);
+     cui_draw_data frame = cui__app_draw_data(app);
+     const cui_draw_data *dd = &frame;
+     int w = dd->width_px, h = dd->height_px;
