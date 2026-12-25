@@ -74,6 +74,36 @@ Emscripten cache, prepare stage zero and run
 The [execution worker](execute.mjs) can also keep a Lisp program running
 between expressions. No current page offers that session.
 
+## Build a workspace in the SDK
+
+Pass `files` alongside the translator's `input` and `source`. Use a map
+from workspace paths to source text. Include the entry, its project files
+and the shared library only when that app uses it. For example,
+
+```js
+const input = 'local/Sketch/main.x';
+const files = {
+  [input]: '#include "lib/colors.x"\nint main(void) { return color(); }',
+  'local/lib/colors.x': 'int color(void);\nint color(void) => 0;'
+};
+translator.postMessage({input, source:files[input], files, host, ui, packaged:true});
+```
+
+On success, forward `files`, `sources` and `checks` from the **result** to
+the execution worker with the same `ui` setting. The result's `files`
+holds generated C and headers by path. The worker compiles and links
+`sources` in order. It also compiles `checks`, the rest of the library,
+without linking those objects. The result's `dependencies` lists the
+source files used by the app, including spliced module members.
+
+Each translated unit gets fresh compiler state. The execution worker
+retains one library object set for each backend. Changing generated
+library code, headers or compiler flags invalidates that set. Stopping
+the worker releases it.
+
+Check the staged SDK with
+`node wasm/editor/check-workspace.mjs /path/to/browser-sdk`.
+
 ## What runs where
 
 At build time [build.py](../compiler/build.py) compiles the stage zero C and runtime

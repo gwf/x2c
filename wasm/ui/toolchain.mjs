@@ -1,4 +1,4 @@
-import {archive, decode, sysroot, tools} from '../engine.mjs';
+import {archive, compileUnits, decode, sysroot, tools} from '../engine.mjs';
 
 // The translator reads x2c sources. Both C compilations use the package
 // headers, but only the final application links against SDL and WebGL.
@@ -299,7 +299,9 @@ export async function prepareUI() {
   const {archives, libraries, imports, exports, offset, adapters} = sdk;
   for (const [name, data] of Object.entries(archives)) archives[name] = decode(data);
   const asm = decode(sdk.asm);
-  return (files, [source], reactor, progress, interruptible, inspect = false) => {
+  const library = {};
+  return (files, sources, reactor, progress, interruptible, inspect = false, checks) => {
+    const [source] = sources;
     const {llvm, executable} = tools(runLLVM);
     // x2cui's web archives use Emscripten longjmp. The project helper
     // and ordinary console programs use Wasm exceptions.
@@ -308,15 +310,19 @@ export async function prepareUI() {
       '-fsanitize-coverage-type=3', '-fsanitize-coverage-trace-pc', '-fsanitize-coverage-no-prune'
     ] : [];
     if (inspect) coverage.push('-DX2C_IDE_PARAMETERS');
-    if (interruptible) files = {...files, [source]:files[source] + '\n' + checkpoint + (inspect ? instrumentation(adapters) : "")};
-    const object = llvm([
+    // Every unit gets coverage calls. The entry owns their definitions once.
+    if (interruptible) {
+      const hooks = inspect ? '#include "x2cui.h"\n' + instrumentation(adapters) : '';
+      files = {...files, [source]:files[source] + '\n' + checkpoint + hooks};
+    }
+    const objects = compileUnits(llvm, [
       'clang', '-cc1', '-triple', 'wasm64-unknown-emscripten', '-Os', '-emit-obj',
       '-target-feature', '+multivalue', '-target-feature', '+reference-types',
       '-mllvm', '-enable-emscripten-sjlj', '-fgnuc-version=4.2.1',
       ...coverage,
       '-iquote', 'runtime', '-isystem', 'builtin', '-isystem', 'sys',
-      '-ferror-limit', '6', '-o', 'app.o', '-x', 'c', source
-    ], {...includes, ...files})['app.o'];
+      '-ferror-limit', '6', '-x', 'c'
+    ], includes, files, sources, checks, library);
     progress('Linking');
     const allowed = interruptible ? [...imports, '__ide_poll', '__ide_yield'] : imports;
     if (inspect) allowed.push('__ide_sequence', '__ide_datum', '__ide_widget', '__ide_inspector', '__ide_parameters_done', '__ide_property');
@@ -331,9 +337,9 @@ export async function prepareUI() {
         '--wrap=cui_end_frame', '--wrap=cui_inspector_begin_ex', '--wrap=cui_inspector_end',
         ...adapters.map(a => `--wrap=${a.fn}`)] : []),
       ...exports.filter(name => name !== 'main').map(name => '--export=' + name),
-      'app.o', 'libx2cui.a', '--whole-archive', 'libx2c.a', '--no-whole-archive',
+      ...Object.keys(objects), 'libx2cui.a', '--whole-archive', 'libx2c.a', '--no-whole-archive',
       'libcui.a', ...libraries
-    ], {...archives, 'imports.txt':allowed.join('\n'), 'app.o':object})['app.wasm'];
+    ], {...archives, 'imports.txt':allowed.join('\n'), ...objects})['app.wasm'];
     // WebAssembly.Module has no API to recover bytes for a later export.
     return {...executable(linked), binary:linked, offset, asm};
   };

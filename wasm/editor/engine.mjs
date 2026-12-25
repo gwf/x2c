@@ -5,7 +5,7 @@ const compile = [
   '-target-feature', '+reference-types', '-exception-model=wasm',
   '-mllvm', '-wasm-enable-sjlj', '-mllvm', '-wasm-use-legacy-eh=0',
   '-fgnuc-version=4.2.1', '-iquote', 'runtime', '-isystem', 'builtin',
-  '-isystem', 'sys', '-ferror-limit', '6', '-o', 'main.o', '-x', 'c'
+  '-isystem', 'sys', '-ferror-limit', '6', '-x', 'c'
 ];
 const link = [
   'wasm-ld', '-mwasm64', '--strip-debug', '-z', 'stack-size=8388608',
@@ -67,19 +67,46 @@ export function tools(runLLVM) {
   return {llvm, executable};
 }
 
+// YoWASP expects nested directories. Keep generated headers beside their
+// owners, including units in different directories with the same stem.
+export function compileUnits(llvm, flags, includes, files, sources, checks = [], library) {
+  const tree = Object.create(null);
+  for (const [path, text] of Object.entries(files)) {
+    const parts = path.split('/');
+    const name = parts.pop();
+    let dir = tree;
+    for (const part of parts) dir = dir[part] ??= Object.create(null);
+    dir[name] = text;
+  }
+  const args = sources[0].startsWith('local/') ? [...flags, '-iquote', 'local'] : flags;
+  // One compatible library per loaded backend. A changed header, source,
+  // target flag or inspection setting invalidates the complete object set.
+  const shared = name => name.startsWith('local/lib/');
+  const names = Object.keys(files).filter(shared).sort();
+  const key = names.length && JSON.stringify([flags, names.map(name => [name, files[name]])]);
+  const previous = key && library.key === key ? library.objects : {};
+  const inputs = {}, objects = {};
+  for (const name of [...sources, ...checks]) {
+    const mount = shared(name) ? {local:{lib:tree.local.lib}} : tree;
+    const object = previous[name] ??
+      llvm([...args, '-o', 'main.o', name], {...includes, ...mount})['main.o'];
+    if (shared(name)) objects[name] = object;
+    if (sources.includes(name)) inputs[encodeURIComponent(name) + '.o'] = object;
+  }
+  if (key) Object.assign(library, {key, objects});
+  return inputs;
+}
+
 export async function prepare(extend) {
   const {includes, objects, runLLVM} = await sysroot(extend);
   for (const [name, data] of Object.entries(objects)) objects[name] = decode(data);
   const {'loop.o':loop, 'guest.o':guest, 'crt1_reactor.o':crt, 'crt1.o':start, ...libs} = objects;
 
-  return function build(files, sources, reactor, progress = () => {}) {
+  const library = {};
+  return function build(files, sources, reactor, progress = () => {}, interactive, inspect, checks) {
     const {llvm, executable} = tools(runLLVM);
     progress('Compiling C');
-    const inputs = {};
-    for (const name of sources) {
-      const object = llvm([...compile, name], {...includes, ...files});
-      inputs[name + '.o'] = object['main.o'];
-    }
+    const inputs = compileUnits(llvm, compile, includes, files, sources, checks, library);
     if (reactor === 'project') Object.assign(inputs, {'loop.o':loop, 'guest.o':guest});
     if (reactor) inputs['crt1_reactor.o'] = crt;
     else inputs['crt1.o'] = start;
