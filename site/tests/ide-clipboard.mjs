@@ -64,3 +64,35 @@ await guest(source, async page => {
   }
   console.log('PASS exported app, Copy button, keyboard and clipboard denial');
 }, {inspect:false});
+
+// Exercise the asynchronous path before any click or keyboard event.
+await guest(`
+import "x2cui" with App, Ui;
+int main(void) {
+  App app = auto App.open(title: "Startup copy", width: 360, height: 240);
+  bool first = true;
+  while (app.frame()) {
+    Ui ui = app.ui();
+    if (first) {
+      first = false;
+      ui.set_clipboard_text("Startup");
+    }
+  }
+  return 0;
+}`, async page => {
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], {origin:'http://localhost'});
+  await page.addInitScript(() => {
+    const write = navigator.clipboard.writeText.bind(navigator.clipboard);
+    navigator.clipboard.writeText = async text => {
+      const active = navigator.userActivation.isActive;
+      await write(text);
+      window.written = {text, active};
+    };
+    document.execCommand = () => false;
+  });
+  await page.reload();
+  await page.waitForFunction(() => window.written, null, {timeout:6000});
+  assert.deepEqual(await page.evaluate(() => window.written), {text:'Startup', active:false});
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'Startup');
+  console.log('PASS browser-granted clipboard write without activation');
+}, {inspect:false});

@@ -403,7 +403,8 @@ Custom editors should use `cui_cut_clipboard_text(ui, selected_text)` for
 Cut and remove their selection only if it returns true. A browser that denies
 the transfer retains both the text and the selection.
 `App.open` connects the browser clipboard even without an AppMenu.
-Call `ui.set_clipboard_text(text)` from a user action on the focused canvas.
+Call `ui.set_clipboard_text(text)` to copy. The browser decides whether
+the write needs a user action or focus.
 An embedded page needs the browser's `clipboard-write` permission. If Copy
 fails the canvas emits `x2cui-copy-error` with a reason in `detail` and
 the page displays a brief explanation. Installing these handlers does not

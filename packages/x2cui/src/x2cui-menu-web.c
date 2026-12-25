@@ -178,19 +178,11 @@ EM_JS(void, x2cui_web_clipboard_write, (const char *bytes), {
     const text = UTF8ToString(Number(bytes));
     if (state.event && state.event.type !== 'paste') {
         state.event.clipboardData.setData('text/plain', text);
-    } else if (!state.owns(document.activeElement) ||
-               (navigator.userActivation && !navigator.userActivation.isActive)) {
-        state.failed('User activation required');
     } else {
-        const policy = document.permissionsPolicy || document.featurePolicy;
-        if (policy && !policy.allowsFeature('clipboard-write')) {
-            state.failed('Clipboard write denied');
-            return;
-        }
-        // A sandboxed app may have a writable copy event but no permission
-        // to use the asynchronous system clipboard.
+        // Prefer a synchronous copy event when available. Let the browser
+        // decide whether the asynchronous write needs a gesture or focus.
         if (state.transfer(text)) return;
-        if (!navigator.clipboard) state.failed('Clipboard unavailable');
+        if (!navigator.clipboard?.writeText) state.failed('Clipboard unavailable');
         else navigator.clipboard.writeText(text).catch(error => state.failed(error.name));
     }
 });
