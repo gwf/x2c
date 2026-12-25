@@ -958,6 +958,50 @@ A program of your own builds the same way as the gallery does in the
 `tools/wasm-cc` links them with the package's browser archive, x2c's
 browser runtime, and CUI's browser archive.
 
+### Browser cameras, photos and sensors
+
+Start each request from a button. Poll while pending and stop when leaving
+the view. The SDK releases live sensors and camera tracks when the page
+becomes hidden. A new request needs another user gesture. Native builds
+report `<unavail>`. Browser permission and embedding policy still apply.
+The sandboxed shared player can report `<unavail>` for camera access even
+when its frame policy permits it. See [player issue 23](https://github.com/gwf/x2c-build/issues/23).
+
+Import `App`, `LocationFix`, `MotionSample` and `DeviceImage` as needed.
+Each application owns one session of each kind.
+
+```x2c
+if (ui.button("Locate")) App.location_start(false);
+LocationFix fix;
+Symbol state = App.location_read(fix);
+if (state == <pending>) ui.request_wakeup(0.1);
+if (state == <active>)
+  ui.text(String.format("%.5f°, %.5f° ±%.0f m", fix.latitude, fix.longitude, fix.accuracy));
+if (ui.button("Clear")) App.location_stop();
+```
+
+- Pass true to `location_start` for continuous readings. Course follows travel.
+- Call `App.motion_start()` and poll `App.motion_read(sample)`. Check each
+  field for NaN. Use roll and pitch for a level. Show a compass only when
+  reference is nonzero and heading is finite. Call `App.motion_stop()` on exit.
+- Keep a `static DeviceImage image` outside the stack. Call
+  `App.camera_start(true)` to prefer the rear lens or pass false for front.
+  Check `App.camera_facing()`. While `App.camera_status()` is active,
+  `App.camera_frame(image)` copies each new frame once. Call `App.camera_stop()`
+  to release the camera. The last copy remains in the caller's buffer.
+- `App.photo_start()` requests one JPEG or PNG up to 16 MiB, 8192 pixels per
+  edge and 16,777,216 pixels total. When `App.photo_status()` is active,
+  call `App.photo_read(image)` and then `App.photo_stop()`. The original
+  dimensions account for image orientation. DevicePicker remains metadata-only.
+- Both paths produce packed RGBA8 previews that fit 640 × 640. Create a
+  texture with `ui.image_create(image.width, image.height, image.rgba)`.
+  Reuse it with `ui.image_update` at matching dimensions and a stride of
+  `image.width * 4`. Release it with `ui.image_destroy`.
+
+Handle `<denied>`, `<interrupt>`, `<timeout>`, `<unavail>` and `<invalid>`
+before displaying data. Photos can also return `<cancelled>`, `<format>`
+or `<too-large>`. Clear any private data retained in the application on exit.
+
 ### File and folder metadata in the browser SDK
 
 Open [file-sizes.x](examples/file-sizes.x) in a graphical project built

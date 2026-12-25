@@ -7,6 +7,9 @@ import {gunzipSync, gzipSync} from 'node:zlib';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {deviceFileImports} from '../../packages/x2cui/web/file-picker.mjs';
 import {microphoneImports} from './microphone.mjs';
+import {cameraImports} from './camera.mjs';
+import {photoImports} from './photo.mjs';
+import {sensorImports} from './sensors.mjs';
 import {generateWebMCP} from '../../packages/x2cui/tools/gen-webmcp.mjs';
 import {application} from './export.mjs';
 import {writeManifest} from './manifest.mjs';
@@ -124,6 +127,9 @@ function bindings(web = false) {
     captureBindings(read(join(work, 'host.mjs')).toString()),
     read(join(pkg, 'web/file-picker.mjs')),
     read(join(here, 'microphone.mjs')),
+    read(join(here, 'camera.mjs')),
+    read(join(here, 'photo.mjs')),
+    read(join(here, 'sensors.mjs')),
     read(join(here, 'display.mjs'))
   ].join('\n');
   const base = new WebAssembly.Module(read(join(work, 'host.wasm')));
@@ -215,7 +221,7 @@ async function packageSDK(site) {
     .update(JSON.stringify(adapters)).update(JSON.stringify(headers)).digest('hex');
   pack('headers.gz', headers);
   pack('libraries.gz', {
-    imports:imports.map(i => i.name).concat(deviceFileImports, microphoneImports),
+    imports:imports.map(i => i.name).concat(deviceFileImports, microphoneImports, cameraImports, photoImports, sensorImports),
     exports:exports.filter(e => e.kind === 'function' || /^__(start|stop)_/.test(e.name)).map(e => e.name),
     adapters, archives, libraries, offset, asm:asm.toString('base64')
   });

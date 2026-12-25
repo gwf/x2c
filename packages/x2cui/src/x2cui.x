@@ -182,6 +182,97 @@ cui_canvas_result Ui.canvas_input(Ui ui, String id, cui_size width, cui_size hei
 /** Returns the window's borrowed `Ui`, valid until the window closes. */
 inline Ui App.ui(App app) => cui_app_ui(app);
 
+/** Packed top-down RGBA8. Keep this large buffer off the stack. Only the
+    first width * height pixels are valid after a successful read. */
+typedef struct DeviceImage {
+  int width, height, original_width, original_height;
+  uint8_t rgba[640 * 640 * 4];
+} DeviceImage;
+
+/** WGS84 degrees, horizontal accuracy radius in metres, Unix milliseconds.
+    Optional altitude and accuracy (m), speed (m/s) and course (degrees
+    clockwise from north) are NaN when absent. */
+typedef struct LocationFix {
+  double latitude, longitude, accuracy, timestamp;
+  double altitude, altitude_accuracy, speed, course;
+} LocationFix;
+
+/** Screen right, top and outward acceleration including gravity (m/s²)
+    and angular rates (degrees/s). Positive roll lowers the right edge,
+    positive pitch raises the top. Heading measures clockwise degrees from
+    north. Reference is 0 absent, 1 magnetic, 3 absolute with unspecified
+    north reference. Missing readings are NaN. Timestamp uses Unix ms. */
+typedef struct MotionSample {
+  double ax, ay, az, gx, gy, gz;
+  double roll, pitch, heading, heading_accuracy, reference, timestamp;
+} MotionSample;
+
+inline Symbol App.device_state(int state) {
+  switch (state) {
+    case 0: return <stopped>;
+    case 1: return <pending>;
+    case 2: return <active>;
+    case -2: return <denied>;
+    case -3: return <interrupt>;
+    case -4: return <invalid>;
+    case -5: return <timeout>;
+    case -6: return <cancelled>;
+    case -7: return <too-large>;
+    case -8: return <format>;
+    default: return <unavail>;
+  }
+}
+
+/** Start from a button press. Rear is a preference. Check camera_facing
+    for the actual lens. Stop on leaving the view. */
+inline Symbol App.camera_start(bool rear) => App.device_state(x2c_camera_start(rear));
+inline Symbol App.camera_status(void) => App.device_state(x2c_camera_status());
+inline void App.camera_stop(void) => x2c_camera_stop();
+inline Symbol App.camera_facing(void) {
+  switch (x2c_camera_facing()) {
+    case 1: return <front>;
+    case 2: return <rear>;
+    default: return <unknown>;
+  }
+}
+
+/** True only when a new frame was copied. Check camera_status on failure. */
+inline bool App.camera_frame(DeviceImage &image) {
+  int size[2];
+  if (x2c_camera_frame(image.rgba, 640, 640, size) != 1) return false;
+  image.original_width = image.original_height = 0;
+  image.width = size[0];
+  image.height = size[1];
+  return true;
+}
+
+/** Request one user-selected JPEG or PNG from a button press. Poll
+    photo_status until active, copy once and stop to release decoded data. */
+inline Symbol App.photo_start(void) => App.device_state(x2c_photo_start());
+inline Symbol App.photo_status(void) => App.device_state(x2c_photo_status());
+inline void App.photo_stop(void) => x2c_photo_stop();
+inline bool App.photo_read(DeviceImage &image) {
+  int size[4];
+  if (x2c_photo_read(image.rgba, 640, 640, size) != 1) return false;
+  image.width = size[0];
+  image.height = size[1];
+  image.original_width = size[2];
+  image.original_height = size[3];
+  return true;
+}
+
+/** Start from a button press. Pass false for a single fix. Use readings
+    only when location_read returns <active>. Stop on leaving the view. */
+inline Symbol App.location_start(bool watch) => App.device_state(x2c_location_start(watch));
+inline Symbol App.location_read(LocationFix &fix) => App.device_state(x2c_location_read(&fix));
+inline void App.location_stop(void) => x2c_location_stop();
+
+/** Start from a button press. Test individual fields for NaN even when
+    motion_read returns <active>. Stop on leaving the view. */
+inline Symbol App.motion_start(void) => App.device_state(x2c_motion_start());
+inline Symbol App.motion_read(MotionSample &sample) => App.device_state(x2c_motion_read(&sample));
+inline void App.motion_stop(void) => x2c_motion_stop();
+
 /** Reports the browser SDK's current SDL microphone request. A live
     track is <active> even when quiet. An ended or muted track or an
     interrupted audio context reports <interrupt>. Native builds and
@@ -1001,7 +1092,7 @@ expand %(
   cui_table_begin_ex cui_table_row cui_table_row_hovered cui_table_row_pressed
   cui_table_reveal_row cui_table_group_row_ex cui_table_cell
   cui_table_cell_text cui_table_end cui_gauge
-  cui_image_create cui_image_load cui_image_destroy
+  cui_image_create cui_image_update cui_image_load cui_image_destroy
   cui_image_ex cui_image_viewer_ex cui_cropper_ex cui_command_palette
   cui_command_palette_query cui_radio_cards_ex cui_tag_input_ex
   cui_button_group_begin
