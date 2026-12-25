@@ -6,6 +6,10 @@ window.launch = async ({module, offset, asm, interruptible, embedded}, report, r
   const inspect = embedded && interruptible && WebAssembly.Module.exports(module).some(e=>e.name==='ide_snapshot');
   const inspector = inspect ? await import('./inspect.mjs') : null;
   if (!canvas.getContext('webgl2', {preserveDrawingBuffer:!!inspect})) throw Error('x2cui requires WebGL 2.');
+  const devices = [];
+  function releaseDevices() {
+    for (const release of devices.splice(0)) release();
+  }
   function instantiateWasm(imports, ready) {
     // User data changes the address of SDL's embedded JavaScript. The
     // host indexes those functions by address in the original link.
@@ -39,6 +43,11 @@ window.launch = async ({module, offset, asm, interruptible, embedded}, report, r
       bindDeviceFiles(imports.env, canvas, () => e.memory.buffer);
     if (required.some(({module, name}) => module === 'env' && microphoneImports.includes(name)))
       options.x2cMic = bindMicrophone(imports.env, () => e.memory.buffer, () => options.SDL2);
+    const needs = names => required.some(i => i.module === 'env' && names.includes(i.name));
+    const memory = () => e.memory.buffer;
+    if (needs(cameraImports)) devices.push(bindCamera(imports.env, memory));
+    if (needs(photoImports)) devices.push(bindPhoto(imports.env, memory, canvas));
+    if (needs(sensorImports)) devices.push(bindSensors(imports.env, memory));
     // A program may call only the functions provided here. An ordinary
     // lookup would also find names that these objects inherit.
     for (const {module:from, name, kind} of required) {
@@ -205,13 +214,18 @@ window.launch = async ({module, offset, asm, interruptible, embedded}, report, r
     }],
     print:line => report({stdout:line + '\n'}),
     onRuntimeInitialized:() => { if (!restore) report({ready:true}); },
-    onAbort:message => report({error:String(message)}),
-    onExit:code => report({code})
+    onAbort:message => { releaseDevices(); report({error:String(message)}); },
+    onExit:code => { releaseDevices(); report({code}); }
   };
-  const runtime = await Module(options);
-  if (restore) {
-    await restore(runtime);
-    report({ready:true});
-    await runtime.callMain();
+  try {
+    const runtime = await Module(options);
+    if (restore) {
+      await restore(runtime);
+      report({ready:true});
+      await runtime.callMain();
+    }
+  } catch (error) {
+    releaseDevices();
+    throw error;
   }
 };
