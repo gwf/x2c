@@ -395,6 +395,26 @@ int candidate_value(void) { return 1; }
             "interactive history was not saved")
     print("native terminal input, forced stop, edit cancellation, and history pass",
           flush=True)
+
+    # A line-oriented terminal (Emacs comint sets TERM=dumb) can queue a
+    # pasted definition as several lines before the REPL reads any of them.
+    # The worker must not consume those queued source lines as native input.
+    terminal = Terminal([], dict(environment, TERM="dumb"))
+    try:
+        terminal.until(rb"x2c> ", timeout=15)
+        terminal.send("int pasted_double(int v) {\n  return v + v;\n}\n")
+        terminal.until(rb"defined pasted_double", timeout=15)
+        terminal.until(rb"x2c> ", timeout=15)
+        terminal.send(":source pasted_double\n")
+        terminal.until(rb"return v \+ v;", timeout=15)
+        terminal.until(rb"x2c> ", timeout=15)
+        terminal.send(":quit\n")
+        require(terminal.finish() == 0,
+                terminal.output.decode(errors="replace"))
+    finally:
+        terminal.close()
+    print("queued pasted source stays intact on a line-oriented terminal",
+          flush=True)
     leftovers = sorted(path.name for path in scratch.iterdir())
     require(not leftovers, leftovers)
 
