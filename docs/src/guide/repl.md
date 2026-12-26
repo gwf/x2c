@@ -264,8 +264,8 @@ library calls. A hanging cleanup can also be stopped explicitly.
 
 Native standard output and standard error keep their usual streams.
 Interactive native standard input uses the terminal while a call runs. With
-piped playground input, native standard input gets EOF; it cannot consume later
-source submissions.
+piped or line-oriented playground input (for example `TERM=dumb`), native
+standard input gets EOF; it cannot consume later source submissions.
 
 Syntax, type, and link errors publish no new definitions. A failed
 initializer publishes none of its declaration's new names. Mutations already

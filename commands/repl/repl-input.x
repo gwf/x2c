@@ -1454,6 +1454,12 @@ ReplInput ReplInput.new(void) {
   return input;
 }
 
+/** Reports whether reads use the inline terminal editor. The worker owns a
+    native standard-input terminal only in that mode; a plain line reader
+    keeps queued source lines for the REPL instead. */
+int ReplInput.editing(ReplInput r) =>
+  r && r.open && !_unsupported_terminal();
+
 /** Reads one accepted line, EOF, or cancellation. Supported terminals use
     inline editing; other terminal types use the basic line reader. Terminal
     mode is restored before return or transfer of an allocation, size, or I/O

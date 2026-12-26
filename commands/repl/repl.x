@@ -164,7 +164,7 @@ static int _replace(
     (ReplWorkerStart) {
       .arguments = client.options.arguments, .roots = roots,
       .requested = requested, .snapshot = snapshot, .directory = artifact,
-      .interactive = client.interactive,
+      .interactive = client.interactive && ReplInput.editing(client.input),
       .previous = client.worker, .input = client.input
     });
   if (candidate.failure) {
