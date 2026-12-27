@@ -55,7 +55,9 @@ action. Compile includes any time still needed to load the toolchain
 after translation. Link includes
 preparing the WebAssembly module. Run includes instantiation and delivery
 of output. Editing, switching or resetting the example clears both the
-translation and the executable. Reset also drops the cached helper.
+translation and executable in the editor. If the next Run generates
+identical C and headers, the worker can reuse the executable. Compile
+and Run All always request a fresh link. Reset also drops the cached helper.
 
 To build the smaller translator without npm, omit
 `--playground` and supply an HTML filename instead of a directory.
@@ -100,6 +102,11 @@ Each translated unit gets fresh compiler state. The execution worker
 retains one library object set for each backend. Changing generated
 library code, headers or compiler flags invalidates that set. Stopping
 the worker releases it.
+
+The execution worker also keeps its last successful build. The same
+generated files, ordered sources and checks, and build modes return
+that result with `reused:true` and no compilation or linking stages.
+Pass `fresh:true` to bypass this reuse. Each Run starts a fresh instance.
 
 Check the staged SDK with
 `node wasm/editor/check-workspace.mjs /path/to/browser-sdk`.

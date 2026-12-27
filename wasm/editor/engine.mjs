@@ -54,9 +54,9 @@ export async function sysroot(extend) {
 export function tools(runLLVM) {
   let diagnostics = '';
   const decoder = new TextDecoder();
-  function llvm(args, tree) {
+  function llvm(args, tree, stdout) {
     try {
-      return runLLVM(args, tree, {synchronously:true, decodeASCII:false,
+      return runLLVM(args, tree, {synchronously:true, decodeASCII:false, stdout,
         stderr:chunk => { diagnostics += decoder.decode(chunk || undefined, {stream:!!chunk}); }});
     } catch (e) {
       throw Error(diagnostics || String(e));
@@ -66,6 +66,28 @@ export function tools(runLLVM) {
     return {module:new WebAssembly.Module(program), diagnostics, bytes:program.length};
   }
   return {llvm, executable};
+}
+
+// YoWASP copies the entire virtual file on every append. Wasm objects
+// include the bytes of zero-filled arrays, so stream Clang's binary output
+// and join the chunks once. A null chunk signals a flush.
+function compileObject(llvm, args, tree) {
+  const chunks = [];
+  let size = 0;
+  llvm(args, tree, chunk => {
+    if (chunk) {
+      chunks.push(chunk);
+      size += chunk.length;
+    }
+  });
+  if (chunks.length === 1) return chunks[0];
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return bytes;
 }
 
 // YoWASP expects nested directories. Keep generated headers beside their
@@ -90,7 +112,7 @@ export function compileUnits(llvm, flags, includes, files, sources, checks = [],
   for (const name of [...sources, ...checks]) {
     const mount = shared(name) ? {local:{lib:tree.local.lib}} : tree;
     const object = previous[name] ??
-      llvm([...args, '-o', 'main.o', name], {...includes, ...mount})['main.o'];
+      compileObject(llvm, [...args, '-o', '-', name], {...includes, ...mount});
     if (shared(name)) objects[name] = object;
     if (sources.includes(name)) inputs[encodeURIComponent(name) + '.o'] = object;
   }

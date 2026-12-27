@@ -17,10 +17,15 @@ const build = (input, files, ui = false) =>
 
 async function compile(unit, ui = false) {
   assert.ifError(unit.error);
+  const stages = [];
   let result;
-  globalThis.postMessage = data => { if (!data.stage) result = data; };
+  globalThis.postMessage = data => {
+    if (data.stage) stages.push(data.stage);
+    else result = structuredClone(data);
+  };
   await self.onmessage({data:{...unit, ui, interactive:true, inspect:ui}});
   assert.ifError(result.error);
+  assert.deepEqual(stages, result.reused ? [] : ['Compiling C', 'Linking']);
   assert(result.module instanceof WebAssembly.Module);
   return result;
 }
@@ -41,6 +46,16 @@ assert(unit.dependencies.includes('local/Sketch/offset.x'));
 assert(!unit.dependencies.includes('local/lib/unused.x'));
 assert.equal(unit.files[unit.sources[0]], unit.c);
 assert.equal(instantiate((await compile(unit)).module).output, '42\n');
+const edit = await build(input, {...files, [input]:files[input].replace('printf', ' printf')});
+assert.deepEqual(edit.files, unit.files);
+const hit = await compile(edit);
+assert.equal(hit.reused, true);
+assert.equal(instantiate(hit.module).output, '42\n');
+assert(!(await compile({...edit, fresh:true})).reused);
+const header = 'local/Sketch/main.h';
+const changed = {...edit.files, [header]:edit.files[header] + '\n'};
+assert(!(await compile({...edit, files:changed})).reused);
+assert(!(await compile(edit)).reused); // The older match was evicted.
 files['local/lib/value.x'] = 'int color(void);\nint color(void) => 50;';
 assert.equal(instantiate((await compile(await build(input, files))).module).output, '52\n');
 const broken = await build(input, {...files, 'local/lib/unused.x':'int unused( {'});
@@ -67,6 +82,10 @@ const sibling = await build(input, {
 assert.ifError(sibling.error);
 assert.equal(sibling.stats.packaged, true);
 assert.deepEqual(sibling.sources, ['local/Sketch/main.c', 'local/Sketch/drawing/value.c']);
-const graphical = await compile(await build(input, {...files, [input]:palette}, true), true);
+const app = await build(input, {...files, [input]:palette}, true);
+const graphical = await compile(app, true);
 assert(WebAssembly.Module.exports(graphical.module).some(({name}) => name === 'ide_snapshot'));
+const replay = await compile(app, true);
+assert.equal(replay.reused, true);
+assert.deepEqual(replay.binary, graphical.binary);
 console.log('Workspace graphical link and inspection checks passed');
