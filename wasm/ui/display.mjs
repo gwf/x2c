@@ -1,6 +1,6 @@
 // package.mjs appends this to the Emscripten module for both the
 // editor frame and the standalone HTML application.
-window.launch = async ({module, offset, asm, interruptible, embedded, cameraPort}, report, restore) => {
+window.launch = async ({module, offset, asm, interruptible, embedded, cameraPort, locationPort}, report, restore) => {
   const canvas = document.querySelector('canvas');
   if (!WebAssembly.Suspending) throw Error('x2cui requires WebAssembly JSPI.');
   const inspect = embedded && interruptible && WebAssembly.Module.exports(module).some(e=>e.name==='ide_snapshot');
@@ -47,7 +47,7 @@ window.launch = async ({module, offset, asm, interruptible, embedded, cameraPort
     const memory = () => e.memory.buffer;
     if (needs(cameraImports)) devices.push(bindCamera(imports.env, memory, cameraPort));
     if (needs(photoImports)) devices.push(bindPhoto(imports.env, memory, canvas));
-    if (needs(sensorImports)) devices.push(bindSensors(imports.env, memory));
+    if (needs(sensorImports)) devices.push(bindSensors(imports.env, memory, locationPort));
     // A program may call only the functions provided here. An ordinary
     // lookup would also find names that these objects inherit.
     for (const {module:from, name, kind} of required) {
