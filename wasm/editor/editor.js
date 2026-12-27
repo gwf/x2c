@@ -152,9 +152,9 @@ function openEditor({sources, canRun, meta, lispPath, assets = './'}) {
           if (data.stage === 'Linking') record('Compile');
           statusLine.textContent = data.stage + '...';
         } else if (data.module) {
-          record('Link');
+          record(data.reused ? 'Reused executable' : 'Link');
           Object.assign(result, data);
-          result.console = data.diagnostics + 'Compiled and linked ' +
+          result.console = data.diagnostics + (data.reused ? 'Reused ' : 'Compiled and linked ') +
             data.bytes.toLocaleString() + ' bytes. Press Run to execute.';
           if (action === 'compile') return done('Ready to run');
           runProgram();
@@ -188,7 +188,8 @@ function openEditor({sources, canRun, meta, lispPath, assets = './'}) {
       delete result.module;
       delete result.binary;
       statusLine.textContent = 'Loading Clang...';
-      runner.postMessage({name:result.name, c:result.c, h:result.h, ui:isUI(), lisp:isLisp()});
+      runner.postMessage({name:result.name, c:result.c, h:result.h, ui:isUI(),
+                          lisp:isLisp(), fresh:action !== 'run'});
     }
     if (evaluating) return buildOrRun();
     if (result.c && (action === 'compile' || action === 'run')) {

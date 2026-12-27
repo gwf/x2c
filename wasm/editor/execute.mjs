@@ -1,6 +1,6 @@
 import {instantiate, prepare} from './engine.mjs';
 
-let build, buildUI, session;
+let build, buildUI, session, lastBuild;
 const prepareUI = () => import('./ui/toolchain.mjs').then(m => m.prepareUI());
 const preload = new URL(import.meta.url).search;
 if (preload === '?ui')
@@ -59,7 +59,8 @@ function evaluate(source) {
   return {value};
 }
 
-self.onmessage = async ({data:{name, c, h, files, sources, checks, module, lisp, ui, expression, interactive, inspect, line}}) => {
+self.onmessage = async ({data:{name, c, h, files, sources, checks, module, lisp, ui,
+                               expression, interactive, inspect, line, fresh}}) => {
   if (line !== undefined) return;
   let stage = 'Execution';
   size = sent = 0;
@@ -81,11 +82,20 @@ self.onmessage = async ({data:{name, c, h, files, sources, checks, module, lisp,
     else build = await build ?? await prepare();
     files ??= {[name + '.c']:c, [name + '.h']:h};
     sources ??= [name + '.c'];
+    // One successful link per worker. The loaded SDK is fixed, so compare
+    // the complete generated tree, ordered unit lists and all build modes.
+    const key = JSON.stringify([files, sources, checks, ui, interactive, inspect, lisp]);
+    if (!fresh && lastBuild?.key === key) {
+      postMessage({...lastBuild.result, reused:true});
+      return;
+    }
     const compile = ui ? buildUI : build;
-    postMessage(compile(files, sources, lisp && 'lisp', name => {
+    const result = compile(files, sources, lisp && 'lisp', name => {
       stage = name;
       postMessage({stage});
-    }, interactive, inspect, checks));
+    }, interactive, inspect, checks);
+    lastBuild = {key, result};
+    postMessage(result);
   } catch (e) {
     session = null;
     pending += decoder.decode();
