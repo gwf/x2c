@@ -361,6 +361,8 @@ Map repl_native_execute(
   for (int i = 0; i < n.values.len(); i++) captures[i] = n.values[i].pointer();
   FuncArg argument = FuncArg.value(Var.new(<p48>, captures));
   try {
+    // A definition publishes its address without executing its body.
+    if (persistent && session.before_run) session.before_run();
     Map published = factory.apply(1, &argument);
     published["artifact"] = directory;
     return published;

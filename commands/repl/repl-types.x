@@ -25,6 +25,7 @@ typedef struct ReplSession {
   Map names, addresses, descriptions, internal;
   Array declarations, cleanups;
   Scope storage;
+  Func before_run;
   int inspect_depth, inspect_limit;
 } *ReplSession;
 

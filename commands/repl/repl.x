@@ -202,8 +202,8 @@ static int _recover(struct ReplClient &client, String reason) {
   return 0;
 }
 
-static Map _call(struct ReplClient &client, Map message, int input) {
-  Map response = repl_worker_call(client.worker, message, input);
+static Map _call(struct ReplClient &client, Map message) {
+  Map response = repl_worker_call(client.worker, message);
   if (response) return response;
   String why = client.worker && client.worker.failure
              ? client.worker.failure : "no running native session";
@@ -240,11 +240,11 @@ static int _show_response(struct ReplClient &client, Map response) {
   return 0;
 }
 
-static int _query(struct ReplClient &client, Map message, int input) =>
-  _show_response(client, _call(client, message, input)) ? 1 : -1;
+static int _query(struct ReplClient &client, Map message) =>
+  _show_response(client, _call(client, message)) ? 1 : -1;
 
 static int _submit(struct ReplClient &client, String source) {
-  Map result = _call(client, {operation: <submit>, text: source}, 1);
+  Map result = _call(client, {operation: <submit>, text: source});
   if (!result) return 0;
   if (client.options.dump) {
     String syntax = result[<syntax>];
@@ -288,7 +288,7 @@ static int _symbols(struct ReplClient &client, String argument) {
   return _query(
     client,
     {operation: <symbols>, text: "", prefix: prefix, kind: kind, path: path,
-     all: all}, 0);
+     all: all});
 }
 
 static int _number(String word, int &value) {
@@ -311,7 +311,7 @@ static int _inspect(struct ReplClient &client, String argument) {
   if (!argument) return 0;
   return _query(
     client,
-    {operation: <inspect>, text: argument, depth: depth, limit: limit}, 1);
+    {operation: <inspect>, text: argument, depth: depth, limit: limit});
 }
 
 static int _save(struct ReplClient &client, String argument) {
@@ -373,7 +373,7 @@ static int _control(
   if (operation == ":help") return _help(argument) ? 1 : -1;
   if (operation == ":files") {
     if (client.worker && client.worker.pid > 0)
-      return _query(client, {operation: <files>, text: ""}, 0);
+      return _query(client, {operation: <files>, text: ""});
     foreach (String path, client.roots) printf("last successful root: %s\n", path);
     printf("launch arguments: %s\n", client.options.arguments.repr());
     return 1;
@@ -402,11 +402,11 @@ static int _control(
     if (argument && argument != "verbose") return 0;
     return _query(
       client,
-      {operation: <stats>, text: "", verbose: argument == "verbose"}, 0);
+      {operation: <stats>, text: "", verbose: argument == "verbose"});
   }
   if (!argument) return 0;
   Symbol query = Symbol.new(operation[1:]);
-  return _query(client, {operation: query, text: argument}, 0);
+  return _query(client, {operation: query, text: argument});
 }
 
 static int _line(struct ReplClient &client, String line) {
@@ -520,7 +520,7 @@ static ReplInputCompletion _argument_completion(
   }
   Map result = _call(
     client,
-    {operation: <complete>, text: argument, cursor: argument.len()}, 0);
+    {operation: <complete>, text: argument, cursor: argument.len()});
   if (!result) return (ReplInputCompletion) {.candidates = NULL};
   return (ReplInputCompletion) {
     .start = start + result[<start>].integer(),
@@ -559,7 +559,7 @@ static ReplInputCompletion _complete_input(
   size_t offset = client.pending.len();
   Map result = _call(
     *client,
-    {operation: <complete>, text: source, cursor: offset + cursor}, 0);
+    {operation: <complete>, text: source, cursor: offset + cursor});
   if (!result || result[<start>].integer() < offset)
     return (ReplInputCompletion) {.candidates = NULL};
   List candidates = result[<candidates>];
@@ -629,7 +629,7 @@ int repl_run(CliRequest request, ReplOptions options) {
       client.worker.pid) {
     Map result = _call(
       client,
-      {operation: <stats>, text: "", verbose: options.verbose_stats}, 0);
+      {operation: <stats>, text: "", verbose: options.verbose_stats});
     if (result && result[<status>] == <ok>)
       fprintf(stderr, "%s", result[<text>]);
   }

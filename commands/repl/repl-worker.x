@@ -137,15 +137,27 @@ static void _worker_reap(ReplWorker worker, int force) {
   _worker_descriptors(worker);
 }
 
-static Map _worker_receive(ReplWorker worker, int input) {
+/* A running notification and the final reply can arrive in one read. */
+static Map _worker_reply(Buffer pending, int &running) {
+  Var value = void;
+  while (_worker_frame(pending, value)) {
+    Map reply = value;
+    if (reply[<status>] != <running>) return reply;
+    running = 1;
+  }
+  return NULL;
+}
+
+static Map _worker_receive(ReplWorker worker) {
+  int running = 0;
   for (;;) {
     if (_worker_interrupted) {
       _worker_reap(worker, 1);
       worker.failure = "interrupted";
       return NULL;
     }
-    Var value = void;
-    if (_worker_frame(worker.pending, value)) return value;
+    Map result = _worker_reply(worker.pending, running);
+    if (result) return result;
     if (waitpid(worker.pid, &worker.status, WNOHANG) == worker.pid) {
       kill((pid_t) -(long) worker.pid, SIGKILL);
       worker.pid = 0;
@@ -158,33 +170,33 @@ static Map _worker_receive(ReplWorker worker, int input) {
         else if (count < 0 && errno == EINTR) continue;
         else break;
       }
-      int complete = _worker_frame(worker.pending, value);
+      result = _worker_reply(worker.pending, running);
       _worker_descriptors(worker);
-      if (complete) return value;
+      if (result) return result;
       worker.failure = _worker_reason(worker);
       return NULL;
     }
     struct pollfd events[2] = {
       { .fd = worker.from, .events = POLLIN },
-      { .fd = input && worker.terminal >= 0 ? STDIN_FILENO : -1,
-        .events = POLLIN }
+      { .fd = running ? STDIN_FILENO : -1, .events = POLLIN }
     };
     int ready = poll(events, 2, 100);
     if (ready < 0 && errno == EINTR) continue;
     if (ready < 0) break;
-    if (events[1].revents & POLLIN) {
-      char bytes[4096];
-      ssize_t count = read(STDIN_FILENO, bytes, sizeof(bytes));
-      if (count > 0)
-        _worker_write(worker.terminal, String.new_len(bytes, count));
-      else if (!count) _worker_write(worker.terminal, "\004");
-    }
+    // Read a ready reply before taking any more input from the prompt.
     if (events[0].revents & (POLLIN | POLLHUP | POLLERR)) {
       char bytes[4096];
       ssize_t count = read(worker.from, bytes, sizeof(bytes));
       if (count > 0) worker.pending.write_len(bytes, count);
       else if (count < 0 && errno == EINTR) continue;
       else break;
+    }
+    else if (events[1].revents & POLLIN) {
+      char bytes[4096];
+      ssize_t count = read(STDIN_FILENO, bytes, sizeof(bytes));
+      if (count > 0)
+        _worker_write(worker.terminal, String.new_len(bytes, count));
+      else if (!count) _worker_write(worker.terminal, "\004");
     }
   }
   _worker_reap(worker, 1);
@@ -195,7 +207,7 @@ static Map _worker_receive(ReplWorker worker, int input) {
 /** Sends source or an inspection query to the worker; no native value
     crosses.
 */
-Map repl_worker_call(ReplWorker worker, Map message, int input) {
+Map repl_worker_call(ReplWorker worker, Map message) {
   if (!worker) return NULL;
   worker.failure = NULL;
   if (worker.pid <= 0) return NULL;
@@ -205,14 +217,14 @@ Map repl_worker_call(ReplWorker worker, Map message, int input) {
     worker.failure = "native worker disconnected";
     return NULL;
   }
-  return _worker_receive(worker, input);
+  return _worker_receive(worker);
 }
 
 /** Retires the worker after session cleanup. The worker exits without
     replying to `<quit>`, and the call reaps it. */
 void repl_worker_close(ReplWorker worker) {
   if (!worker) return;
-  (void) repl_worker_call(worker, {operation: <quit>}, 0);
+  (void) repl_worker_call(worker, {operation: <quit>});
   worker.pending.free();
   xfree(worker);
 }
@@ -346,6 +358,10 @@ static void _worker_serve(
   }
   ReplSession session = ReplSession.new(unit.compiler);
   _worker_session = session;
+  if (start.interactive)
+    session.before_run = %!() => {
+      if (!_worker_send(to, {status: <running>})) _exit(1);
+    };
   session.frontend = frontend;
   session.artifact = start.directory;
   ReplProgram program = NULL;
@@ -472,7 +488,7 @@ ReplWorker repl_worker_start(ReplWorkerStart start) {
   worker.from = replies[0];
   worker.terminal = master;
   worker.pending = Buffer.new();
-  Map ready = _worker_receive(worker, 0);
+  Map ready = _worker_receive(worker);
   if (!ready || ready[<status>] != <ready>) {
     if (ready) worker.failure = ready[<message>];
     _worker_reap(worker, ready == NULL);
