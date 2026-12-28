@@ -31,7 +31,7 @@ check_command() {
 }
 check make
 if [ "$package_check" -eq 1 ]; then check python3; fi
-check /bin/bash
+check bash
 check_command "${CC-cc}"
 check_command "${AR-ar}"
 if [ -n "${X2C_CC-}" ]; then check "$X2C_CC"; fi

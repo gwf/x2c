@@ -5,7 +5,7 @@
 include ../etc/make-command.mk
 .SUFFIXES:
 .PHONY: x2c test selftest stresstest clean
-SHELL := /bin/bash -euo pipefail
+SHELL := bash -euo pipefail
 MAKEFLAGS += -S
 PRINT_LINE = @printf '%80s\n' | tr ' ' '\#'
 

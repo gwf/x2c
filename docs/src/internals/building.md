@@ -5,7 +5,7 @@ checkout and identify the files each step regenerates. You can skip this
 chapter if you only use x2c to write programs.
 
 A source checkout needs a GCC- or Clang-compatible C compiler, `ar`,
-GNU Make, and `/bin/bash`. Optional package preparation and repository
+GNU Make, and `bash` on `PATH`. Optional package preparation and repository
 checks also use Python 3.
 
 ## Check build prerequisites
